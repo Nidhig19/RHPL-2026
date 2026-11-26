@@ -1,0 +1,450 @@
+{
+  "presentations": [
+    {
+      "id": "presentation-001",
+      "title": "Constraint-Guided Synthesis of Image-Integrated QR Codes",
+      "presenterName": "Siddhi Sandesh Pevekar",
+      "affiliation": "CSE, Indian Institute of Technology Bombay",
+      "presentationType": "Poster",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-002",
+      "title": "DiagonaLean: Formalising Undecidability in Lean 4",
+      "presenterName": "Akhilesh Balaji",
+      "affiliation": "Ashoka University",
+      "presentationType": "Poster",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-003",
+      "title": "Formalising Friedman's Completeness Theorem in Agda",
+      "presenterName": "Vivek Rajesh Joshi",
+      "affiliation": "IISER Pune",
+      "presentationType": "Poster",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-004",
+      "title": "Learning Real-Time Controller for Kinodynamic Systems.",
+      "presenterName": "Arkopal Das",
+      "affiliation": "Indian Association for the Cultivation of Science",
+      "presentationType": "Poster",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-005",
+      "title": "Multi-Level Obfuscation from MLIR to LLVM",
+      "presenterName": "Deval Gupta",
+      "affiliation": "Point Blank",
+      "presentationType": "Poster",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-006",
+      "title": "PastaLean: Deterministic Transpilation from Python to Lean for Verification",
+      "presenterName": "Anirudh Gupta",
+      "affiliation": "Indian Institute of Science",
+      "presentationType": "Poster",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-007",
+      "title": "Phase transition thresholds when Finite Automata Play Supergames under Finite Costs for Complexity",
+      "presenterName": "Omar Muhammad",
+      "affiliation": "Indian Institute of Science",
+      "presentationType": "Poster",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-008",
+      "title": "Scalable Optimization Remark Visualization for Performance Engineering with llvm-advisor",
+      "presenterName": "Kamini Banait",
+      "affiliation": "Dayananda Sagar College of Engineering",
+      "presentationType": "Poster",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-009",
+      "title": "SeQLean: Verifying SQL queries using Lean",
+      "presenterName": "Anirudh Gupta",
+      "affiliation": "Indian Institute of Science",
+      "presentationType": "Poster",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-011",
+      "title": "A Dynamic Partial-Order Reduction Algorithm for Verifying Probabilistic Systems",
+      "presenterName": "Arpan Bag",
+      "affiliation": "Chennai Mathematical Institute",
+      "presentationType": "Talk",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-012",
+      "title": "Can LLVM IR Be Correctly Translated to SPIR-V?",
+      "presenterName": "Prajwal K P",
+      "affiliation": "Dayananda Sagar College of Engineering",
+      "presentationType": "Poster",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-013",
+      "title": "CoS-SSA: SSA for Sparse Context-Sensitive Interprocedural Analysis and Optimization",
+      "presenterName": "Supriya Bhide",
+      "affiliation": "Indian Institute of Technology Bombay",
+      "presentationType": "Talk",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-014",
+      "title": "Detecting Linearizability Violations of Concurrent Libraries under Weak Memory Models",
+      "presenterName": "Jay R Rathi",
+      "affiliation": "IIT Madras",
+      "presentationType": "Talk",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-015",
+      "title": "Frameworks and Tactics for Undecidability in Lean 4",
+      "presenterName": "T V H Prathamesh",
+      "affiliation": "Krea University",
+      "presentationType": "Talk",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-016",
+      "title": "JITTune: Static Analysis Guided Adaptive Optimization for Java Runtimes",
+      "presenterName": "Aditya Anand",
+      "affiliation": "Indian Institute of Technology Bombay",
+      "presentationType": "Talk",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-017",
+      "title": "On the Cryptographic high-assurance of ML-KEM",
+      "presenterName": "Shashi Kant Pandey",
+      "affiliation": "SETS",
+      "presentationType": "Talk",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-019",
+      "title": "Static Analysis for Bounds-Check Elision in the Naga WGSL Compiler",
+      "presenterName": "Bhuvan B",
+      "affiliation": "Dayananda Sagar College of Engineering",
+      "presentationType": "Poster",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-020",
+      "title": "Systematic vs. Sampling-Based Dynamic Data Race Detection: RaceHunter, TSan, and KCSAN on an Industrial RTOS",
+      "presenterName": "Vadim Mutilin",
+      "affiliation": "Ivannikov Institute for System Programming, Russian Academy of Sciences",
+      "presentationType": "Talk",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-021",
+      "title": "Topology-Only Nodes: Compressing Dependency Graphs for Query-Based Incremental Compilation",
+      "presenterName": "Tymoteusz Kucharek",
+      "affiliation": "DuckType Ltd., University of Warsaw",
+      "presentationType": "Talk",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-022",
+      "title": "Where Should Test-Time Compute Go for LLVM Bug Repair? A Verifier-First Study on a Compiler Build Farm",
+      "presenterName": "Ashutosh Pandey",
+      "affiliation": "Advanced Micro Devices (AMD)",
+      "presentationType": "Talk",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-023",
+      "title": "Step-by-step Solver for Generalized n^2 x n^2 Sudoku Puzzles and Generator for 9 x 9 Sudoku Puzzles",
+      "presenterName": "Rajkumar K Innani",
+      "affiliation": "HKES",
+      "presentationType": "Poster",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-024",
+      "title": "Emdash: Functorial Type Theory for Computational Mathematics",
+      "presenterName": "Christopher Mary Kouam",
+      "affiliation": "IIT Delhi",
+      "presentationType": "Talk",
+      "workStatus": "Unpublished"
+    },
+    {
+      "id": "presentation-025",
+      "title": "Anvil: An HDL for Safer Yet Expressive Hardware Design",
+      "presenterName": "Aditya Ranjan Jha",
+      "affiliation": "National University of Singapore",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "ASPLOS '26",
+          "url": ""
+        },
+        {
+          "name": "LATTE '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-026",
+      "title": "Beyond Java 6: Reviving Reflection-Aware Static Analysis for Modern JVMs",
+      "presenterName": "Gauravsingh Sisodia",
+      "affiliation": "Sardar Patel Institute of Technology",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "VMIL '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-027",
+      "title": "Complexity of Consistency Testing for the Release-Acquire Semantics",
+      "presenterName": "Sanchari Sil",
+      "affiliation": "Chennai Mathematical Institute",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "FM '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-028",
+      "title": "CPerfSmith: A Randomized C Program Generator for Performance-Oriented Compiler Testing",
+      "presenterName": "Ruchi kumari",
+      "affiliation": "IIT Roorkee",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "CC '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-029",
+      "title": "How Hard Is WCET to Hit? Quantifying WCET Input-Space Density",
+      "presenterName": "Ravindra Metta",
+      "affiliation": "TCS Research",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "RTSS '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-030",
+      "title": "IRIDIUM: A Framework for Statically Optimizing JavaScript Programs",
+      "presenterName": "Meetesh Kalpesh Mehta",
+      "affiliation": "IIT Bombay",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "OOPSLA '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-031",
+      "title": "Liquid Tree Automata: Automata, Refinements and Synthesis",
+      "presenterName": "Ashish Mishra",
+      "affiliation": "IITH",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "CAV '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-032",
+      "title": "LLM-assisted Object-Sensitive Pointer Analysis (LLM-OSPA)",
+      "presenterName": "Bharti Chimdyalwar",
+      "affiliation": "TCS Research",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "ICECCS '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-033",
+      "title": "LLM-Assisted Unsatisfiability Proofs for Satisfiability Modulo Theories, Oracles, and Natural Language",
+      "presenterName": "Sumit Lahiri",
+      "affiliation": "Qualcomm",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "OOPSLA '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-034",
+      "title": "PolyUFC: Polyhedral Compilation Meets Roofline Analysis for Uncore Frequency Capping",
+      "presenterName": "Nilesh Shah",
+      "affiliation": "IIT Hyderabad",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "CGO '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-035",
+      "title": "Recurrence-seeking Tests for Non-termination",
+      "presenterName": "Ravindra Metta",
+      "affiliation": "TCS Research, India",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "SPIN '26 (Best Paper)",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-036",
+      "title": "Selective Value-Object Inlining using Hybrid Static and Dynamic Analysis",
+      "presenterName": "Arjun H Kumar",
+      "affiliation": "Advanced Micro Devices",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "CGO '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-037",
+      "title": "Strategy-Based Verification of Java Programs: From Benchmark Success to Practical Scale",
+      "presenterName": "Priyanka Darke",
+      "affiliation": "TCS Research",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "APSEC '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-038",
+      "title": "Sure-almost-sure Window Mean Payoff in MDPs",
+      "presenterName": "Pranshu Gaba",
+      "affiliation": "TIFR Mumbai",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "CONCUR '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-039",
+      "title": "Sw-BCoT: Program Slicing of Heterogeneous Programs with LLMs",
+      "presenterName": "Raveendra Kumar Medicherla",
+      "affiliation": "TCS Research, Tata Consultancy Services",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "ICSME '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-040",
+      "title": "Synergistic Program Analyzer",
+      "presenterName": "Komondoor V Raghavan",
+      "affiliation": "Indian Institute of Science",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "SCP '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-041",
+      "title": "The Complexity of Coverability-Like Problems in Elementary Object Systems",
+      "presenterName": "Tephilla Prince",
+      "affiliation": "Chennai Mathematical Institute",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "RP '25",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-042",
+      "title": "Verification Modulo Tested Library Contracts",
+      "presenterName": "Abhishek Uppar",
+      "affiliation": "IISc",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "PLDI '26",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "presentation-043",
+      "title": "Yaksha-Prashna: Bridging the Semantic Gap in eBPF Bytecode Analysis and Diagnostics",
+      "presenterName": "Animesh Singh",
+      "affiliation": "Indian Institute of Technology Hyderabad (IITH)",
+      "presentationType": "Talk",
+      "workStatus": "Published",
+      "publicationVenues": [
+        {
+          "name": "CO-NEXT '26",
+          "url": "https://fmindia.cmi.ac.in/rhpl2026/"
+        }
+      ]
+    }
+  ]
+}

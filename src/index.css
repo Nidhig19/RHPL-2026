@@ -1,0 +1,307 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Jost:ital,wght@0,100..900;1,100..900&family=Karla:ital,wght@0,200..800;1,200..800&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Share+Tech&family=Smooch+Sans:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Smooch+Sans:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Karla:ital,wght@0,200..800;1,200..800&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Share+Tech&family=Share+Tech+Mono&family=Smooch+Sans:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+/* Hide scrollbar */
+::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+.contain {
+  padding-inline: 5%;
+}
+
+.listLink a:hover {
+  color: #14248a;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.paraLink a:hover {
+  color: #14248a;
+}
+
+.navmenu a {
+  position: relative;
+  padding: 5px 0;
+}
+
+.navmenu a::before {
+  content: "";
+  width: 100%;
+  height: 2px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: #fff;
+  transition: 0.5s transform ease;
+  transform: scale3d(0, 1, 1);
+  transform-origin: 50% 50%;
+}
+
+.navmenu a:hover::before {
+  transform: scale3d(1, 1, 1);
+}
+
+.navmenu .active::before {
+  content: "";
+  width: 100%;
+  height: 2px;
+  position: absolute;
+  background: #fff;
+  transform: scale3d(1, 1, 1);
+}
+
+.navmenu .navlist {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background-color: #fbfbfb;
+  margin-top: 1.6rem;
+  padding: 1rem;
+  min-width: 12rem;
+  z-index: 50;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+  color: #0e6ba8;
+}
+
+.navmenu .navlist a::before {
+  background: #0e6ba8;
+}
+
+.contact {
+  width: 62px;
+  height: 62px;
+}
+
+.menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 100;
+  height: 100vh;
+  background: #000;
+}
+
+.day {
+  background-color: #c2e0f4;
+}
+
+.nav-link-rhpl {
+  position: relative;
+  padding-bottom: 4px;
+  font-size: 19px !important;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: normal;
+  color: #2b3442;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-link-rhpl::before {
+  content: "";
+  width: 100%;
+  height: 2px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: #ea580c;
+  transition: 0.5s transform ease;
+  transform: scale3d(0, 1, 1);
+  transform-origin: 50% 50%;
+}
+
+.nav-link-rhpl:hover {
+  color: #b43d00;
+}
+
+.nav-link-rhpl:hover::before {
+  transform: scale3d(1, 1, 1);
+}
+
+.nav-link-rhpl.active::before {
+  transform: scale3d(1, 1, 1);
+}
+
+.nav-link-rhpl.active {
+  color: #b43d00;
+}
+
+/* Page Background */
+body, html {
+  background: linear-gradient(180deg, #f4f7fb 0%, #e9eef5 100%) !important;
+  min-height: 100vh;
+}
+
+/* Main Content Box & Typography */
+.content {
+  display: flex;
+  flex-direction: column;
+  text-wrap: wrap;
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 18px !important;
+  line-height: 1.65;
+  color: #374151 !important;
+  background-color: #ffffff !important;
+  border: 1px solid #c6c6cd !important;
+  border-radius: 12px !important;
+  padding: 2.5rem !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+  margin: 4% 12% !important;
+  min-height: 50vh;
+}
+
+.content p,
+.content li {
+  font-size: 18px !important;
+  line-height: 1.65;
+  color: #374151 !important;
+}
+
+.content h1 {
+  font-family: 'Libre Caslon Text', 'Libre Calson Text', serif !important;
+  font-size: 34px !important;
+  font-weight: 700 !important;
+  color: #000000 !important;
+  border-bottom: 1px solid #c6c6cd !important;
+  padding-bottom: 1rem !important;
+  margin-bottom: 1.25rem !important;
+}
+
+.content h2 {
+  font-size: 27px !important;
+  font-weight: 700 !important;
+  color: #06152c !important;
+}
+
+.content hr {
+  display: none !important;
+}
+
+.content a:link {
+  color: #0F1DBC;
+}
+.content a:visited {
+  color: #551A8B;
+}
+.content a:hover {
+  color: #14248a;
+}
+
+/* Organizers Page Styling */
+.max-w-\[820px\] h2 {
+  font-size: 36px !important;
+}
+
+.max-w-\[820px\] .group {
+  padding: 6px 8px !important;
+  border-radius: 6px !important;
+  background: transparent;
+  transition: background-color 0.2s ease;
+  align-items: flex-start !important;
+}
+
+.max-w-\[820px\] .group:hover {
+  background: rgba(255, 140, 0, 0.07) !important;
+}
+
+.max-w-\[820px\] .group>span.shrink-0 {
+  display: inline-block !important;
+  width: 9px !important;
+  height: 9px !important;
+  background-color: #06152c !important;
+  border-radius: 50% !important;
+  color: transparent !important;
+  overflow: hidden !important;
+  margin-right: 6px !important;
+  margin-top: 13px !important;
+}
+
+.max-w-\[820px\] .group a {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  text-decoration: none !important;
+}
+
+.max-w-\[820px\] .group a>span:first-child {
+  color: #06152c !important;
+  font-size: 21px !important;
+  font-weight: 600 !important;
+  text-decoration-color: #cc550088 !important;
+}
+
+.max-w-\[820px\] .group a>span:nth-child(2) {
+  font-size: 17px !important;
+  color: #666 !important;
+  text-decoration: none !important;
+}
+
+/* Dropdown Menu Items */
+.relative ul li {
+  margin: 2px 0 !important;
+}
+
+.relative ul a {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.03em !important;
+  padding: 8px 12px !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+  text-transform: capitalize !important;
+  display: block !important;
+  color: #45464d !important;
+  background: transparent !important;
+}
+
+.relative ul a:hover {
+  background: rgba(255, 140, 0, 0.05) !important;
+  color: #cc5500 !important;
+}
+
+.relative ul a.active {
+  background: rgba(255, 140, 0, 0.1) !important;
+  color: #cc5500 !important;
+  font-weight: 600 !important;
+}
+
+/* Mobile responsive padding */
+@media (max-width: 768px) {
+  .content {
+    margin: 1rem 0.75rem !important;
+    padding: 1.25rem 1rem !important;
+    border-radius: 10px !important;
+  }
+}
+
+/* Page copy, excluding headings */
+.content,
+.content p,
+.content li {
+  font-size: 20px !important; /* currently 18px */
+}
+
+/* Main navigation and dropdown links */
+.navmenu .navlist a {
+  font-size: 21px !important;
+}
+
+.nav-link-rhpl {
+  font-size: 21px !important; /* currently 19px */
+}
+
+.relative ul a {
+  font-size: 18px !important; /* currently 16px */
+}
