@@ -28,12 +28,8 @@ const Navbar = () => {
     location.state?.from === "proposals";
 
   const desktopLinks = [
-    { to: "/registration", label: "Registration" },
-    { to: "/local_information", label: "Local Information" },
-    { to: "/organizers", label: "Organizers" },
     { to: "/accepted_proposals", label: "Accepted Proposals" },
     { to: "/schedule", label: "Schedule" },
-    { to: "/panel_discussion", label: "Panel Discussion" },
     // { to: "/registration", label: "Registration" },
     // { to: "/local_information", label: "Local Information" },
   ];
@@ -41,29 +37,29 @@ const Navbar = () => {
   const desktopDropdown = [
     { to: "/venue", label: "Venue" },
     { to: "/important_dates", label: "Important Dates" },
-    { to: "/schedule", label: "Schedule" },
-    { to: "/organizers", label: "Organizers" },
-    { to: "/previous_editions", label: "Previous Editions" },
-    { to: "/accepted_proposals", label: "Accepted Proposals" },
-    { to: "/submit_proposal", label: "Submit a Proposal" },
-    { to: "/important_dates", label: "Important Dates" },
-    // { to: "/gallery", label: "Gallery" },
+    { to: "/registration", label: "Registration" },
     { to: "/local_information", label: "Local Information" },
+    { to: "/poster_competition", label: "Poster Competition" },
+    { to: "/organizers", label: "Organizers" },
+    { to: "/panel_discussion", label: "Panel Discussion" },
+    { to: "/previous_editions", label: "Previous Editions" },
+    // { to: "/submit_proposal", label: "Submit a Proposal" },
+    // { to: "/gallery", label: "Gallery" },
   ];
 
   const mobileDropdown = [
-    { to: "/venue", label: "Venue" },
-    { to: "/important_dates", label: "Important Dates" },
+    { to: "/registration", label: "Registration" },
     { to: "/accepted_proposals", label: "Accepted Proposals" },
-    { to: "/poster_competition", label: "Poster Competition" },
+    { to: "/schedule", label: "Schedule" },
+    { to: "/venue", label: "Venue" },
     { to: "/panel_discussion", label: "Panel Discussion" },
+    { to: "/important_dates", label: "Important Dates" },
+    { to: "/poster_competition", label: "Poster Competition" },
     { to: "/organizers", label: "Organizers" },
     { to: "/previous_editions", label: "Previous Editions" },
     // { to: "/gallery", label: "Gallery" },
-    // { to: "/local_information", label: "Local Information" },
-    // { to: "/registration", label: "Registration" },
-    //  { to: "/submit_proposal", label: "Submit a Proposal" },
-    //  { to: "/local_information", label: "Local Information" },
+    { to: "/local_information", label: "Local Information" },
+    // { to: "/submit_proposal", label: "Submit a Proposal" },
   ];
 
   return (
