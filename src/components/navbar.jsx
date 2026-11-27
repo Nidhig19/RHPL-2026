@@ -93,7 +93,7 @@ border-[#d6dbe3]/70 py-2 shadow-[0_2px_10px_rgba(15,23,42,0.16)] border-b z-40">
                   const active = fromProposalDetail
                     ? to === "/accepted_proposals"
                     : isActive;
-                  return `nav-link-rhpl text-[21px]${active ? " active" : ""}`;
+                  return `nav-link-rhpl text-[18px]${active ? " active" : ""}`;
                 }}
               >
                 {label}

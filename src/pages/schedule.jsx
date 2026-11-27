@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { scheduleHierarchy, talks } from "../data/talks";
 
@@ -16,6 +16,163 @@ const SunIcon = () => (
       strokeLinecap="round"
       strokeLinejoin="round"
       d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l-1.42-1.42"
+    />
+  </svg>
+);
+const RoundtableSymposiumIcon = ({ className = "w-5 h-5 text-[#ea580c] shrink-0" }) => (
+  <svg
+    className={className}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    viewBox="0 0 24 24"
+  >
+    {/* Shared Roundtable / Dais Arc */}
+    <path d="M4 17c1.5-3 5-5 8-5s6.5 2 8 5" />
+    
+    {/* 3 Interacting Heads */}
+    <circle cx="6" cy="9" r="2.2" />
+    <circle cx="12" cy="6.5" r="2.2" />
+    <circle cx="18" cy="9" r="2.2" />
+
+    {/* Conversational exchange lines connecting the speakers */}
+    <path d="M8.2 8.5c1.1-.8 2.5-1.2 3.8-1.2s2.7.4 3.8 1.2" strokeDasharray="1 2" />
+    <path d="M10 17.5h4" />
+  </svg>
+);
+
+const CleanDiscussionIcon = ({ className = "w-5 h-5 text-[#ea580c] shrink-0" }) => (
+  <svg
+    className={className}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    viewBox="0 0 24 24"
+  >
+    {/* Left speech bubble */}
+    <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" />
+    {/* Intersecting right speech bubble */}
+    <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" />
+  </svg>
+);
+
+const PanelUsersIcon = ({ className = "w-5 h-5 text-[#ea580c] shrink-0" }) => (
+  <svg
+    className={className}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    viewBox="0 0 24 24"
+  >
+    {/* Primary foreground speaker */}
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+
+    {/* Secondary group speaker behind */}
+    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  </svg>
+);
+const PanelGroupDiscussionIcon = ({ className = "w-5 h-5 text-[#ea580c] shrink-0" }) => (
+  <svg
+    className={className}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    viewBox="0 0 24 24"
+  >
+    {/* Dialogue bubble above center */}
+    <path d="M8.5 3h7a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2l-2 2v-2h-3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+    <path d="M11 6h2" />
+
+    {/* Center Speaker */}
+    <circle cx="12" cy="13.5" r="2" />
+    <path d="M9 21v-1.5a3 3 0 0 1 6 0V21" />
+
+    {/* Left Speaker */}
+    <circle cx="5.5" cy="14.5" r="1.8" />
+    <path d="M2.5 21v-1a2.8 2.8 0 0 1 4.5-2.2" />
+
+    {/* Right Speaker */}
+    <circle cx="18.5" cy="14.5" r="1.8" />
+    <path d="M17 17.8a2.8 2.8 0 0 1 4.5 2.2v1" />
+  </svg>
+);
+const PanelDialogueIcon = () => (
+  <svg
+    className="w-5 h-5 text-[#ea580c] shrink-0"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+    />
+  </svg>
+);
+
+const PanelNodesIcon = () => (
+  <svg
+    className="w-5 h-5 text-[#0e6ba8] shrink-0"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="6" r="2.2" />
+    <circle cx="6.5" cy="17" r="2.2" />
+    <circle cx="17.5" cy="17" r="2.2" />
+    <path
+      strokeLinecap="round"
+      d="M10.8 7.9L7.7 15.1m5.5-7.2l3.1 7.2M8.7 17h6.6"
+    />
+  </svg>
+);
+
+const PodiumIcon = () => (
+  <svg
+    className="w-5 h-5 text-[#06152c] shrink-0"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M5 8h14l-1.2 5H6.2L5 8zm3 5v6m8-6v6M6 19h12M9 5h6"
+    />
+  </svg>
+);
+
+const SleekMicIcon = () => (
+  <svg
+    className="w-7 h-5 text-[#ea580c] shrink-0"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.9"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <rect x="9" y="2" width="6" height="11" rx="3" />
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M5 10a7 7 0 0014 0M12 17v4m-4 0h8"
     />
   </svg>
 );
@@ -166,7 +323,7 @@ const Schedule = () => {
   const [activeDayId, setActiveDayId] = useState(
     scheduleMemory.dayId || scheduleHierarchy[0]?.id || "day-1"
   );
-  
+
   const activeDayData =
     scheduleHierarchy.find((d) => d.id === activeDayId) || scheduleHierarchy[0];
 
@@ -274,8 +431,8 @@ const Schedule = () => {
       );
     }
 
-    // --- 3. Keynotes & Panels (Single Event Card) ---
-    if (item.category === "keynote" || item.category === "panel") {
+    // --- 3. Keynotes Only (Single Event Card) ---
+    if (item.category === "keynote") {
       return (
         <div
           key={item.id}
@@ -293,18 +450,8 @@ const Schedule = () => {
                   className="font-serif text-lg sm:text-xl font-semibold text-[#06152c] leading-snug"
                   style={{ fontFamily: "'Libre Caslon Text', Georgia, serif" }}
                 >
-                  {item.category === "panel" ? (
-                    <Link
-                      to={item.link || "/panel_discussion"}
-                      className="hover:text-[#0e6ba8] hover:underline transition-colors"
-                    >
-                      {item.title}
-                    </Link>
-                  ) : (
-                    item.title
-                  )}
+                  {item.title}
                 </h3>
-                {/* Presenter / Panelists */}
                 {item.speaker && (
                   <p className="text-base text-slate-700 mt-2 font-normal leading-relaxed">
                     {item.speaker}
@@ -312,7 +459,7 @@ const Schedule = () => {
                 )}
               </div>
             </div>
-            {/* Right Side in Keynote/Panel card */}
+            {/* Right Side in Keynote card */}
             <div className="flex flex-wrap sm:flex-col sm:items-end items-center gap-2 shrink-0">
               {item.track && (
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 border border-amber-300 shadow-xs">
@@ -328,46 +475,20 @@ const Schedule = () => {
               )}
             </div>
           </div>
-
-
-
-          {/* Link to Panel Discussion Page in the Panel Discussion Card */}
-          {item.category === "panel" && (
-            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-              <Link
-                to={item.link || "/panel_discussion"}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0e6ba8] hover:text-[#0a4b75] hover:underline group"
-              >
-                <span>View Panel Discussion details</span>
-                <svg
-                  className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M14 5l7 7m0 0l-7 7m7-7H3"
-                  />
-                </svg>
-              </Link>
-            </div>
-          )}
         </div>
       );
     }
 
-    // --- 4. Main Session Card with Indented Sub-Talks Inside ---
+
+    // --- 4. Main Session & Panel Card with Indented Sub-Talks Inside ---
+    const isPanel = item.category === "panel";
+
     return (
       <div
         key={item.id}
         className="bg-white rounded-xl border border-slate-200/90 border-l-[4px] border-l-[#ea580c] p-4 sm:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-md transition-all duration-200"
       >
-        {/* Session Track Tag */}
-        {/* Prominent Track Eyebrow Badge */}
-        {/* Session Main Row: Time | Session Details */}
+        {/* Session / Panel Main Row: Time | Details */}
         <div className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-4 pb-3 border-b border-slate-100">
           {/* Time Column */}
           <span className="font-mono sm:font-sans font-bold text-[#06152c] text-sm sm:text-base whitespace-nowrap pt-0.5">
@@ -377,13 +498,22 @@ const Schedule = () => {
 
           {/* Main Content Area */}
           <div className="flex-1 min-w-0 space-y-2">
-            {/* Row 1: Session Title (left) & Track Tag (right) */}
+            {/* Row 1: Title (left) & Track Tag (right) */}
             <div className="flex items-start justify-between gap-3">
               <h3
                 className="font-serif text-lg sm:text-xl font-semibold text-[#06152c] leading-snug flex-1 min-w-0"
                 style={{ fontFamily: "'Libre Caslon Text', Georgia, serif" }}
               >
-                {item.title}
+                {isPanel ? (
+                  <Link
+                    to={item.link || "/panel_discussion"}
+                    className="hover:text-[#0e6ba8] hover:underline transition-colors"
+                  >
+                    {item.title}
+                  </Link>
+                ) : (
+                  item.title
+                )}
               </h3>
 
               {item.track && (
@@ -394,37 +524,50 @@ const Schedule = () => {
               )}
             </div>
 
-            {/* Row 2: Session Chair (left) & Venue (right) - Perfectly Inline */}
-            {(item.chair || item.venue) && (
+            {/* Row 2: Session Chair / Moderator (left) & Venue (right) */}
+            {(item.chair || item.moderator || item.venue) && (
               <div className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-                {/* Left: Session Chair */}
-                {item.chair ? (
+                {/* Left: Session Chair or Moderator */}
+                {item.chair || item.moderator ? (
                   <div className="text-slate-600 flex flex-wrap items-center gap-1.5">
-                    <span className="font-semibold text-slate-500">Session Chair:</span>
-                    {item.chairWebsite &&
-                      item.chairWebsite !== "TBA" &&
-                      item.chairWebsite.trim() !== "" ? (
-                      <a
-                        href={
-                          item.chairWebsite.startsWith("http")
-                            ? item.chairWebsite
-                            : `https://${item.chairWebsite}`
-                        }
-                        target="_blank"
-                        rel="noreferrer"
-                        className="font-medium text-[#0e6ba8] hover:underline"
-                      >
-                        {item.chair}
-                      </a>
-                    ) : (
-                      <span>{item.chair}</span>
-                    )}
+                    <span className="font-semibold text-slate-500">
+                      {isPanel ? "Moderator:" : "Session Chair:"}
+                    </span>
+
+                    {(() => {
+                      const personName = isPanel ? item.moderator : item.chair;
+                      const personSite = isPanel ? item.moderatorWebsite : item.chairWebsite;
+                      const hasSite =
+                        personSite && personSite !== "TBA" && personSite.trim() !== "";
+
+                      return (
+                        <>
+                          {hasSite ? (
+                            <a
+                              href={
+                                personSite.startsWith("http")
+                                  ? personSite
+                                  : `https://${personSite}`
+                              }
+                              target="_blank"
+                              rel="noreferrer"
+                              className="font-medium text-[#0e6ba8] hover:underline"
+                            >
+                              {personName}
+                            </a>
+                          ) : (
+                            <span>{personName}</span>
+                          )}
+                          {isPanel && item.affiliation && (
+                            <span className="text-slate-500">· {item.affiliation}</span>
+                          )}
+                        </>
+                      );
+                    })()}
                   </div>
                 ) : (
                   <div />
                 )}
-
-                {/* Right: Venue */}
                 {item.venue && (
                   <div className="text-slate-500 flex items-center gap-1.5 shrink-0 ml-auto">
                     <SleekPinIcon />
@@ -436,9 +579,9 @@ const Schedule = () => {
           </div>
         </div>
 
-        {/* Sub-Talks Nested Inside This Card */}
+        {/* Sub-Talks / Panel Topic Nested Inside This Card */}
         {item.talks && item.talks.length > 0 ? (
-          <div className="mt-4 space-y-4 pl-2 sm:pl-5 border-l-2 border-slate-200 sm:ml-2">
+          <div className="mt-4 space-y-4 sm:ml-2">
             {item.talks.map((subTalk) => {
               const pubItems = getPublicationDetails(subTalk);
 
@@ -447,18 +590,33 @@ const Schedule = () => {
                   key={subTalk.id}
                   className="flex items-start justify-between gap-3 group pt-1"
                 >
-                  <div className="flex flex-col sm:flex-row items-start gap-1.5 sm:gap-4 flex-1 min-w-0">
-                    {/* Sub-timing tag */}
-                    <span className="font-mono text-xs sm:text-sm font-semibold text-[#0e6ba8] whitespace-nowrap px-1.5 py-0.5 bg-blue-50 sm:bg-transparent rounded sm:rounded-none">
-                      {subTalk.time}
-                    </span>
+                  <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
+                    {/* Left Column: Mic Icon for Panel OR Timestamp for Regular Talks */}
+                    {isPanel ? (
+                      <div
+                        className="flex items-center justify-center sm:w-[6.5rem] shrink-0"
+                        title="Panel Discussion -mt-1.5"
+                      >
+                        <div className="p-1.5 rounded-lg bg-orange-50/90 border border-orange-200/80">
+                          {/* <SleekMicIcon /> */}
+                          <PanelUsersIcon/>
+                        </div>
+                      </div>
+                    ) : (
+                      subTalk.time && (
+                        <span className="font-mono text-xs sm:text-sm font-semibold text-[#0e6ba8] whitespace-nowrap px-1.5 py-0.5 bg-blue-50 sm:bg-transparent rounded sm:rounded-none sm:w-[6.5rem] shrink-0">
+                          {subTalk.time}
+                        </span>
+                      )
+                    )}
 
-                    <div className="flex-1 min-w-0">
-                      {/* Sub-talk Two-Column Header: Title (left) & Tag(s) (pinned top-right) */}
+                    {/* Vertical Divider + Content */}
+                    <div className="flex-1 min-w-0 pl-3 sm:pl-5 border-l-2 border-slate-200">
+                      {/* Title & Optional Tag Row */}
                       <div className="flex items-start justify-between gap-3 sm:gap-4 mb-1">
                         <Link
-                          to={`/schedule/${subTalk.id}`}
-                          state={{ from: "schedule" }}
+                          to={isPanel ? item.link || "/panel_discussion" : `/schedule/${subTalk.id}`}
+                          state={isPanel ? undefined : { from: "schedule" }}
                           className="font-serif text-base sm:text-lg font-medium text-[#06152c] hover:text-[#0e6ba8] hover:underline leading-snug flex-1 min-w-0"
                           style={{
                             fontFamily: "'Libre Caslon Text', Georgia, serif",
@@ -467,42 +625,37 @@ const Schedule = () => {
                           {subTalk.title}
                         </Link>
 
-                        {/* Pinned publication tags */}
-                        {pubItems.length > 0 && (
+                        {/* Publication tags (for regular talks) */}
+                        {!isPanel && pubItems.length > 0 && (
                           <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0 mt-0.5">
                             {pubItems.map((pub, pubIdx) => {
                               const hasLink = Boolean(pub.url && pub.url.trim());
-
-                              if (hasLink) {
-                                return (
-                                  <a
-                                    key={pubIdx}
-                                    href={pub.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={(e) => e.stopPropagation()}
-                                    title={`View publication at ${pub.name}`}
-                                    className="inline-flex items-center gap-1 text-xs px-2.5 py-0.5 rounded-md font-sans font-medium bg-blue-50 text-[#0e6ba8] border border-blue-200 hover:bg-[#6ABBF1] hover:text-white hover:border-[#0e6ba8] transition-all duration-150 shrink-0 whitespace-nowrap group/tag"
+                              return hasLink ? (
+                                <a
+                                  key={pubIdx}
+                                  href={pub.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={(e) => e.stopPropagation()}
+                                  title={`View publication at ${pub.name}`}
+                                  className="inline-flex items-center gap-1 text-xs px-2.5 py-0.5 rounded-md font-sans font-medium bg-blue-50 text-[#0e6ba8] border border-blue-200 hover:bg-[#6ABBF1] hover:text-white hover:border-[#0e6ba8] transition-all duration-150 shrink-0 whitespace-nowrap group/tag"
+                                >
+                                  <span>{pub.name}</span>
+                                  <svg
+                                    className="w-2.5 h-2.5 opacity-70 group-hover/tag:opacity-100 transition-opacity"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.5"
+                                    viewBox="0 0 24 24"
                                   >
-                                    <span>{pub.name}</span>
-                                    <svg
-                                      className="w-2.5 h-2.5 opacity-70 group-hover/tag:opacity-100 transition-opacity"
-                                      fill="none"
-                                      stroke="currentColor"
-                                      strokeWidth="2.5"
-                                      viewBox="0 0 24 24"
-                                    >
-                                      <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                                      />
-                                    </svg>
-                                  </a>
-                                );
-                              }
-
-                              return (
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                                    />
+                                  </svg>
+                                </a>
+                              ) : (
                                 <span
                                   key={pubIdx}
                                   className="text-xs px-2.5 py-0.5 rounded-md font-sans font-medium bg-slate-100 text-slate-600 border border-slate-200 shrink-0 whitespace-nowrap"
@@ -515,10 +668,15 @@ const Schedule = () => {
                         )}
                       </div>
 
-                      {/* Presenter & Affiliation */}
-                      {(subTalk.speaker || subTalk.presenter) && (
+                      {/* Moderator (for Panel) OR Presenter (for Talks) & Affiliation */}
+                      {(subTalk.moderator || subTalk.speaker || subTalk.presenter) && (
                         <p className="text-base text-slate-700 font-normal mt-0.5 leading-relaxed">
-                          {subTalk.speaker || subTalk.presenter}
+                          {subTalk.moderator && (
+                            <span className="font-normal text-slate-600">
+                              Moderator:{" "}
+                            </span>
+                          )}
+                          {subTalk.moderator || subTalk.speaker || subTalk.presenter}
                           {subTalk.affiliation && (
                             <span className="text-slate-500">
                               {" "}
@@ -546,10 +704,9 @@ const Schedule = () => {
             Talks to be announced.
           </p>
         )}
-      </div >
+      </div>
     );
-  };
-
+  }
   return (
     <main className="content">
       {/* Matching Local Information's container padding */}

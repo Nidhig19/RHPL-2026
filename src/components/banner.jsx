@@ -63,14 +63,14 @@ text-lg
                 </p>
 
                 {/* Venue */}
-                <p class="
+                <p className="
                 mt-6 text-center font-[IBM_Plex_Serif] font-semibold
                 lg:text-[1.6rem]
                 md:text-[1.45rem]
                 text-xl
                 text-[#e2e8f0] navmenu
             ">
-                    <a href="https://home.iitd.ac.in/" class="hover:text-white transition-colors duration-200">
+                    <a href="https://home.iitd.ac.in/" className="hover:text-white transition-colors duration-200">
                         IIT Delhi, New Delhi Campus</a></p>
 
                 {/* Co-located */}

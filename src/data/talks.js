@@ -370,7 +370,7 @@ export const scheduleHierarchy = [
                 "id": "d2-mdp-talk-1",
                 "time": "15:30 \u2013 15:50",
                 "title": "Liquid Tree Automata: Automata, Refinements and Synthesis",
-                "speaker": "Presenter: Ashish Mishra",
+                "speaker": "Ashish Mishra",
                 "affiliation": "IITH",
                 "publishedAt": "CAV '26",
                 "venue": "LH 114"
@@ -379,7 +379,7 @@ export const scheduleHierarchy = [
                 "id": "d2-mdp-talk-2",
                 "time": "15:50 \u2013 16:10",
                 "title": "Sure-almost-sure Window Mean Payoff in MDPs",
-                "speaker": "Presenter: Pranshu Gaba",
+                "speaker": "Pranshu Gaba",
                 "affiliation": "TIFR Mumbai",
                 "publishedAt": "CONCUR '26",
                 "venue": "LH 114"
@@ -387,14 +387,25 @@ export const scheduleHierarchy = [
             ]
           },
           {
-            "id": "day-2-slot-9",
-            "category": "panel",
-            "time": "16:15 \u2013 17:15",
-            "title": "Panel discussion: Formal Verification in the Age of AI",
-            "venue": "LH 114",
-            "speaker": "Invited Panelists from Industry & Academia",
-            "track": "RHPL in Track B"
-          },
+  "id": "day-2-slot-9",
+  "category": "panel",
+  "time": "16:15 \u2013 17:15",
+  "title": "Panel Discussion",
+  "venue": "LH 114",
+  "track": "RHPL in Track B",
+  "moderator": "Ashish Mishra",
+  "moderatorWebsite": "",
+  "link": "/panel_discussion",
+  "affiliation": "IITH",
+  "talks": [
+    {
+      "id": "d2-panel-1",
+      "title": "Formal Verification in the Age of AI",
+      // "moderator": "Ashish Mishra",
+      "affiliation": "IITH"
+    }
+  ]
+},
           {
             "id": "day-2-slot-10",
             "category": "ceremony",

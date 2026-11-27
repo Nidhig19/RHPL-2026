@@ -59,9 +59,6 @@ const getInitials = (name = "") => {
 };
 
 const Organizers = () => {
-  const coChairs = organizers.filter((org) => org.role === "Co-Chair");
-  const committee = organizers.filter((org) => org.role !== "Co-Chair");
-
   return (
     <main className="content">
       <div className="contain py-8 sm:py-10 space-y-4">
@@ -69,92 +66,75 @@ const Organizers = () => {
         <h1 className="text-[27px] font-bold">Organizers</h1>
         <hr className="border-black pb-4" />
 
-        {/* Workshop Co-Chairs Section */}
-        <section className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-            {coChairs.map((person) => (
-              <div
-                key={person.name}
-                className="relative group bg-orange-50/25 border border-orange-200/80 rounded-xl p-3.5 sm:p-4.5 flex items-center gap-3.5 sm:gap-4 hover:border-orange-300 hover:shadow-md transition-all duration-200"
-              >
-                {/* Pinned Co-Chair tag */}
-                <span className="absolute top-3 right-3 text-[10px] sm:text-[11px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-orange-100 text-[#ea580c] border border-orange-200/60 shadow-2xs">
-                  Co-Chair
-                </span>
+        {/* Unified Organizers Grid (Co-Chairs first, identical card sizing for all) */}
+        <section>
+          {/* Grid: 1 column until 1280px (xl), 2 columns above 1280px */}
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-5">
+            {organizers.map((person) => {
+              const isCoChair = person.role === "Co-Chair";
 
-                {/* Avatar */}
-                {person.image ? (
-                  <img
-                    src={person.image}
-                    alt={person.name}
-                    className="w-14 h-14 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0 bg-orange-100/50 border border-orange-200/60 shadow-xs group-hover:scale-102 transition-transform duration-200"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-xl shrink-0 font-medium flex items-center justify-center text-sm sm:text-base bg-orange-100 text-[#ea580c] border border-orange-200/60 shadow-xs group-hover:scale-102 transition-transform duration-200">
-                    {getInitials(person.name)}
-                  </div>
-                )}
+              return (
+                <div
+                  key={person.name}
+                  className={`group rounded-xl p-3.5 sm:p-4.5 flex items-center gap-3.5 sm:gap-4 transition-all duration-200 hover:shadow-md border ${isCoChair
+                      ? "bg-orange-50/25 border-orange-200/80 hover:border-orange-300"
+                      : "bg-white border-slate-200 hover:border-slate-300"
+                    }`}
+                >
+                  {/* Avatar */}
+                  {person.image ? (
+                    <img
+                      src={person.image}
+                      alt={person.name}
+                      className={`w-14 h-14 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0 shadow-xs group-hover:scale-102 transition-transform duration-200 border ${isCoChair
+                          ? "bg-orange-100/50 border-orange-200/60"
+                          : "bg-slate-100 border-slate-100"
+                        }`}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div
+                      className={`w-14 h-14 sm:w-20 sm:h-20 rounded-xl shrink-0 font-medium flex items-center justify-center text-sm sm:text-base shadow-xs group-hover:scale-102 transition-transform duration-200 border ${isCoChair
+                          ? "bg-orange-100 text-[#ea580c] border-orange-200/60"
+                          : "bg-slate-100 text-slate-700 border-slate-200"
+                        }`}
+                    >
+                      {getInitials(person.name)}
+                    </div>
+                  )}
 
-                {/* Name & Affiliation */}
-                <div className="min-w-0 flex-1 ">
-                  <a
-                    href={person.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block font-serif text-base sm:text-lg lg:text-xl font-medium text-[#06152c] hover:text-[#ea580c] underline decoration-orange-200 underline-offset-3 transition-colors break-normal leading-snug"
-                    style={{ fontFamily: "'Libre Caslon Text', Georgia, serif" }}
-                  >
-                    {person.name}
-                  </a>
-                  <div className="text-xs sm:text-sm text-slate-600 mt-1 leading-snug break-words">
-                    {person.affiliation}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+                  {/* Name, Responsive Co-Chair Tag, & Affiliation */}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-2.5">
+                      {isCoChair && (
+                        <span className="self-start sm:order-last shrink-0 sm:mt-0.5 text-[10px] sm:text-[11px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-orange-100 text-[#ea580c] border border-orange-200/60 shadow-2xs">
+                          Co-Chair
+                        </span>
+                      )}
 
-        {/* Organizing Committee Section */}
-        <section className="space-y-4 pt-1">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-            {committee.map((person) => (
-              <div
-                key={person.name}
-                className="group bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4.5 flex items-center gap-3.5 sm:gap-4 hover:border-slate-300 hover:shadow-md transition-all duration-200"
-              >
-                {/* Avatar */}
-                {person.image ? (
-                  <img
-                    src={person.image}
-                    alt={person.name}
-                    className="w-14 h-14 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0 bg-slate-100 border border-slate-100 shadow-xs group-hover:scale-102 transition-transform duration-200"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-xl shrink-0 font-medium flex items-center justify-center text-sm sm:text-base bg-slate-100 text-slate-700 border border-slate-200 shadow-xs group-hover:scale-102 transition-transform duration-200">
-                    {getInitials(person.name)}
-                  </div>
-                )}
+                      <a
+                        href={person.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`font-serif text-base sm:text-lg lg:text-xl font-medium text-[#06152c] underline underline-offset-3 transition-colors leading-snug ${isCoChair
+                            ? "hover:text-[#ea580c] decoration-orange-200"
+                            : "hover:text-[#0e6ba8] decoration-slate-300"
+                          }`}
+                        style={{
+                          fontFamily: "'Libre Caslon Text', Georgia, serif",
+                        }}
+                      >
+                        {person.name}
+                      </a>
+                    </div>
 
-                {/* Name & Affiliation */}
-                <div className="min-w-0 flex-1">
-                  <a
-                    href={person.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block font-serif text-base sm:text-lg lg:text-xl font-medium text-[#06152c] hover:text-[#0e6ba8] underline decoration-slate-300 underline-offset-3 transition-colors break-words leading-snug"
-                    style={{ fontFamily: "'Libre Caslon Text', Georgia, serif" }}
-                  >
-                    {person.name}
-                  </a>
-                  <div className="text-xs sm:text-sm text-slate-600 mt-1 leading-snug break-words">
-                    {person.affiliation}
+                    <div className="text-xs sm:text-sm text-slate-600 mt-1 leading-snug">
+                      {person.affiliation}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       </div>
