@@ -3,7 +3,7 @@ import { useParams, useNavigate, Link, useLocation } from "react-router-dom";
 import { useEffect } from 'react';
 import { talks, scheduleHierarchy } from "../data/talks";
 import proposalData from "../data/conference_presentations.json";
-
+import AddToCalendar from "./add_to_calendar.jsx"
 // Normalizes titles/IDs to match across whitespace, casing, and punctuation
 const normalize = (str = "") =>
   str
@@ -147,16 +147,18 @@ const TalkDetails = () => {
     <main className="content">
       <div className="contain px-4 py-6 sm:px-10 sm:py-8 paraLink">
         {/* Dynamic Back Link */}
-        <div className="mb-4">
-          <button
-            type="button"
-            onClick={handleBack}
-            className="text-base font-semibold hover:underline inline-flex items-center gap-1.5 text-[#0e6ba8] cursor-pointer bg-transparent border-0 p-0"
-          >
-            ← {fromProposals ? "Back to Accepted Proposals" : "Back to Schedule"}
-          </button>
-        </div>
+{/* Top Navigation & Calendar Action */}
+<div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+  <button
+    type="button"
+    onClick={handleBack}
+    className="text-base font-semibold hover:underline inline-flex items-center gap-1.5 text-[#0e6ba8] cursor-pointer bg-transparent border-0 p-0"
+  >
+    ← {fromProposals ? "Back to Accepted Proposals" : "Back to Schedule"}
+  </button>
 
+  {/* <AddToCalendar talk={talk} /> */}
+</div>
         <h1>{talk.title}</h1>
         <hr className="border-black pb-4" />
 
@@ -193,46 +195,6 @@ const TalkDetails = () => {
               <span>{talk.type}</span>
             </div>
           )}
-          {/* {talk.publishedAt && (<div>
-            <span className="font-bold text-[#06152c]">Publication: </span>
-            <span className="font-medium"> {talk.publicationUrl ? (
-                <a
-                  href={talk.publicationUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline"
-                >
-                  {talk.publishedAt}
-                </a>
-              ) : (
-                talk.publishedAt
-              )}</span>
-            </div>)
-          } */}
-          {/* {talk.publishedAt && (
-            <div>
-              <span className="font-bold text-[#06152c]">Publication: </span>
-              <span className="font-medium">
-                {Array.isArray(talk.publicationUrl) ? (
-                  talk.publicationUrl.map((pub, index) => (
-                    <React.Fragment key={pub.url}>
-                      <a
-                        href={pub.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="underline"
-                      >
-                        {pub.name}
-                      </a>
-                      {index < talk.publicationUrl.length - 1 && ", "}
-                    </React.Fragment>
-                  ))
-                ) : (
-                  talk.publishedAt
-                )}
-              </span>
-            </div>
-          )} */}
           {talk.publishedAt && (
             <div>
               <span className="font-bold text-[#06152c]">

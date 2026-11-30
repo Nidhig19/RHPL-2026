@@ -161,8 +161,8 @@ body, html {
   min-height: 50vh;
 }
 
-.content p,
-.content li {
+.content p:not([class*="text-"]),
+.content li:not([class*="text-"]) {
   font-size: 18px !important;
   line-height: 1.65;
   color: #374151 !important;
@@ -278,19 +278,17 @@ body, html {
 }
 
 /* Mobile responsive padding */
+/* Mobile responsive padding */
 @media (max-width: 768px) {
   .content {
-    margin: 1rem 0.75rem !important;
-    padding: 1.25rem 1rem !important;
+    margin: 0.75rem 0.5rem !important;
+    padding: 1rem 0.65rem !important;
     border-radius: 10px !important;
   }
-}
 
-/* Page copy, excluding headings */
-.content,
-.content p,
-.content li {
-  font-size: 18px !important; 
+  .contain {
+    padding-inline: 1% !important;
+  }
 }
 
 /* Main navigation and dropdown links */
