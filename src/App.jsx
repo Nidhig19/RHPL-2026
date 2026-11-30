@@ -12,7 +12,9 @@ import Accepted_Proposals from './pages/accepted_proposals.jsx'
 import Contact from './pages/contact.jsx';
 import Previous_Editions from './pages/prev_editions.jsx';
 import Registration from './pages/registration.jsx';
-import Schedule from './pages/schedule.jsx';
+// import Schedule from './pages/schedule.jsx';
+// import Schedule from './pages/global_toggle_merged_schedule.jsx';
+import Schedule from './pages/slot_toggle_merged_schedule.jsx';
 import Talk_Details from './pages/talk_details.jsx' 
 import Organizers from './pages/organizers.jsx';
 import Important_dates from './pages/imp_dates.jsx';

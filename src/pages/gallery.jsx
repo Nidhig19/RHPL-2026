@@ -2,11 +2,11 @@ import { useState, useEffect } from 'react';
 import { IoClose, IoArrowBack, IoArrowForward, IoSearch } from 'react-icons/io5';
 
 // Import local images
-import imgSession from '../images/random-person.jpeg';
-import imgPanel from '../images/random-person.jpeg';
-import imgGroup from '../images/random-person.jpeg';
-import imgCampus from '../images/random-person.jpeg';
-import imgNetworking from '../images/random-person.jpeg';
+import imgSession from '../images/iitd.jpg';
+import imgPanel from '../images/iitd.jpg';
+import imgGroup from '../images/iitd.jpg';
+import imgCampus from '../images/iitd.jpg';
+import imgNetworking from '../images/iitd.jpg';
 
 const galleryImages = [
   {
