@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { scheduleHierarchy, talks } from "../data/talks";
-
+import { trackBSchedule, trackBTalks } from "../data/trackBTalks";
 // --- Sleek Single-Color Icons ---
 const SunIcon = () => (
   <svg
@@ -256,20 +256,24 @@ const SleekPinIcon = () => (
   </svg>
 );
 
+const talksById = new Map([...talks, ...trackBTalks].map((t) => [t.id, t]));
+const FSTTCS_2026_URL = "https://www.fsttcs.org.in/2026/";
+const isFsttcs26 = (label = "") => /fsttcs\s*'?26/i.test(label);
+const resolveVenueUrl = (venue, url) =>
+  url || (isFsttcs26(venue) ? FSTTCS_2026_URL : "");
 
-const talksById = new Map(talks.map((t) => [t.id, t]));
-// Helper to extract clean publication venue tag(s)
 const getPublicationDetails = (subTalk) => {
-  // Merge data from scheduleHierarchy and detailed talks list
+  // Merge data from scheduleHierarchy/trackBSchedule and detailed talks list
   const detailed = talksById.get(subTalk.id) || {};
   const talk = { ...detailed, ...subTalk };
 
   // 1. Array of structured publication objects: [{ name, url }]
   if (Array.isArray(talk.publications) && talk.publications.length > 0) {
-    return talk.publications.map((p) => ({
-      name: typeof p === "string" ? p : p.name || p.venue,
-      url: typeof p === "object" ? p.url || p.link || "" : "",
-    }));
+    return talk.publications.map((p) => {
+      const name = typeof p === "string" ? p : p.name || p.venue;
+      const rawUrl = typeof p === "object" ? p.url || p.link || "" : "";
+      return { name, url: resolveVenueUrl(name, rawUrl) };
+    });
   }
 
   // 2. Separate publicationVenues and publicationUrls arrays
@@ -278,10 +282,14 @@ const getPublicationDetails = (subTalk) => {
       ? talk.publicationUrls
       : [talk.publicationUrl].filter(Boolean);
 
-    return talk.publicationVenues.map((venue, idx) => ({
-      name: venue,
-      url: urls[idx] || (urls.length === 1 && talk.publicationVenues.length === 1 ? urls[0] : ""),
-    }));
+    return talk.publicationVenues.map((venue, idx) => {
+      const rawUrl =
+        urls[idx] ||
+        (urls.length === 1 && talk.publicationVenues.length === 1
+          ? urls[0]
+          : "");
+      return { name: venue, url: resolveVenueUrl(venue, rawUrl) };
+    });
   }
 
   // 3. Comma/semicolon-separated string in publishedAt
@@ -299,7 +307,6 @@ const getPublicationDetails = (subTalk) => {
   const fallbackUrl = talk.publicationUrl || "";
 
   return venues.map((venue, idx) => {
-    // If multiple URLs exist in an array or comma-separated
     let url = "";
     if (Array.isArray(talk.publicationUrls)) {
       url = talk.publicationUrls[idx] || "";
@@ -308,7 +315,7 @@ const getPublicationDetails = (subTalk) => {
     } else {
       url = fallbackUrl;
     }
-    return { name: venue, url };
+    return { name: venue, url: resolveVenueUrl(venue, url) };
   });
 };
 
@@ -324,8 +331,20 @@ const Schedule = () => {
     scheduleMemory.dayId || scheduleHierarchy[0]?.id || "day-1"
   );
 
-  const activeDayData =
-    scheduleHierarchy.find((d) => d.id === activeDayId) || scheduleHierarchy[0];
+  const baseDay =
+  scheduleHierarchy.find((d) => d.id === activeDayId) || scheduleHierarchy[0];
+const trackBDay = trackBSchedule.find((d) => d.id === baseDay.id);
+
+const activeDayData = {
+  ...baseDay,
+  blocks: baseDay.blocks.map((block, bIdx) => {
+    const tbItems = trackBDay?.blocks?.[bIdx]?.items || [];
+    return {
+      ...block,
+      items: [...block.items, ...tbItems],
+    };
+  }),
+};
 
   // 2. Remember day changes
   const handleDayChange = (id) => {

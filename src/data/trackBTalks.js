@@ -78,11 +78,7 @@ export const trackBSchedule = [
       {
         blockName: "Afternoon & Evening Session",
         timeRange: "14:00 \u2013 17:30",
-        items: [
-          // Shared keynotes, breaks, and blended sessions ("Track B in RHPL" / "RHPL in Track B")
-          // such as Formal Verification (15:30 - 17:00) and RHPL: Formal Verification (17:00 - 17:30)
-          // are merged automatically from talks.js!
-        ],
+        items: [],
       },
     ],
   },
@@ -164,11 +160,7 @@ export const trackBSchedule = [
       {
         blockName: "Afternoon & Evening Session",
         timeRange: "14:00 \u2013 22:00",
-        items: [
-          // RHPL: Automata and MDPs (15:30 - 16:10), Panel Discussion (16:15 - 17:15),
-          // IARCS Business Meet (17:30 - 19:00), and Conference Dinner (19:00 - 22:00)
-          // are merged from talks.js!
-        ],
+        items: [],
       },
     ],
   },
@@ -259,6 +251,8 @@ export const trackBSchedule = [
   },
 ];
 
+const FSTTCS_2026_URL = "https://www.fsttcs.org.in/2026/";
+
 // Detailed talk entries for /schedule/:id pages
 export const trackBTalks = [
   // Day 1 - Games
@@ -273,9 +267,9 @@ export const trackBTalks = [
     affiliation: "TBA",
     authors: "Léonard Brice, Thomas A. Henzinger, K. S. Thejaswini",
     publishedAt: "FSTTCS '26",
-    publicationUrl: "",
-    abstract: "Abstract to be added once confirmed.",
-    references: [],
+    publicationUrl: FSTTCS_2026_URL,
+    abstract: "TBA",
+    references: ["TBA"],
   },
   {
     id: "tb-d1-t2",
@@ -289,9 +283,9 @@ export const trackBTalks = [
     affiliation: "TBA",
     authors: "Guy Avni, Fatima Murra",
     publishedAt: "FSTTCS '26",
-    publicationUrl: "",
-    abstract: "Abstract to be added once confirmed.",
-    references: [],
+    publicationUrl: FSTTCS_2026_URL,
+    abstract: "TBA",
+    references: ["TBA"],
   },
 
   // Day 1 - Petri Nets and VASS
@@ -306,9 +300,9 @@ export const trackBTalks = [
     affiliation: "TBA",
     authors: "Caroline Lemke, Heike Wehrheim",
     publishedAt: "FSTTCS '26",
-    publicationUrl: "",
-    abstract: "Abstract to be added once confirmed.",
-    references: [],
+    publicationUrl: FSTTCS_2026_URL,
+    abstract: "TBA",
+    references: ["TBA"],
   },
   {
     id: "tb-d1-t4",
@@ -322,9 +316,9 @@ export const trackBTalks = [
     affiliation: "TBA",
     authors: "Piotr Hofman, Tymoteusz Kucharek",
     publishedAt: "FSTTCS '26",
-    publicationUrl: "",
-    abstract: "Abstract to be added once confirmed.",
-    references: [],
+    publicationUrl: FSTTCS_2026_URL,
+    abstract: "TBA",
+    references: ["TBA"],
   },
 
   // Day 2 - Logic
@@ -339,9 +333,9 @@ export const trackBTalks = [
     affiliation: "TBA",
     authors: "Patricia Bouyer, B Srivathsan, Vaishnavi Vishwanath",
     publishedAt: "FSTTCS '26",
-    publicationUrl: "",
-    abstract: "Abstract to be added once confirmed.",
-    references: [],
+    publicationUrl: FSTTCS_2026_URL,
+    abstract: "TBA",
+    references: ["TBA"],
   },
   {
     id: "tb-d2-t2",
@@ -354,9 +348,9 @@ export const trackBTalks = [
     affiliation: "TBA",
     authors: "Sravanthi Chede, Vaibhav Krishan, Anil Shukla",
     publishedAt: "FSTTCS '26",
-    publicationUrl: "",
-    abstract: "Abstract to be added once confirmed.",
-    references: [],
+    publicationUrl: FSTTCS_2026_URL,
+    abstract: "TBA",
+    references: ["TBA"],
   },
 
   // Day 2 - Concurrency
@@ -371,9 +365,9 @@ export const trackBTalks = [
     affiliation: "TBA",
     authors: "Gaspard Reghem, Constantin Enea",
     publishedAt: "FSTTCS '26",
-    publicationUrl: "",
-    abstract: "Abstract to be added once confirmed.",
-    references: [],
+    publicationUrl: FSTTCS_2026_URL,
+    abstract: "TBA",
+    references: ["TBA"],
   },
   {
     id: "tb-d2-t4",
@@ -388,9 +382,9 @@ export const trackBTalks = [
     affiliation: "TBA",
     authors: "Béatrice Bérard, Benjamin Monmege, B Srivathsan, Arnab Sur",
     publishedAt: "FSTTCS '26",
-    publicationUrl: "",
-    abstract: "Abstract to be added once confirmed.",
-    references: [],
+    publicationUrl: FSTTCS_2026_URL,
+    abstract: "TBA",
+    references: ["TBA"],
   },
 
   // Day 3 - Complexity in NNs and Cryptography
@@ -406,9 +400,9 @@ export const trackBTalks = [
     affiliation: "TBA",
     authors: "Olivier Bournez, Johanne Cohen, Laura Cohen, Adrian Wurm",
     publishedAt: "FSTTCS '26",
-    publicationUrl: "",
-    abstract: "Abstract to be added once confirmed.",
-    references: [],
+    publicationUrl: FSTTCS_2026_URL,
+    abstract: "TBA",
+    references: ["TBA"],
   },
   {
     id: "tb-d3-t2",
@@ -422,9 +416,9 @@ export const trackBTalks = [
     affiliation: "TBA",
     authors: "Ugo Dal Lago, Giulia Giusti",
     publishedAt: "FSTTCS '26",
-    publicationUrl: "",
-    abstract: "Abstract to be added once confirmed.",
-    references: [],
+    publicationUrl: FSTTCS_2026_URL,
+    abstract: "TBA",
+    references: ["TBA"],
   },
 
   // Day 3 - Weighted Automata
@@ -439,9 +433,9 @@ export const trackBTalks = [
     affiliation: "TBA",
     authors: "Smayan Agarwal, Aalok Thakkar",
     publishedAt: "FSTTCS '26",
-    publicationUrl: "",
-    abstract: "Abstract to be added once confirmed.",
-    references: [],
+    publicationUrl: FSTTCS_2026_URL,
+    abstract: "TBA",
+    references: ["TBA"],
   },
   {
     id: "tb-d3-t4",
@@ -457,8 +451,8 @@ export const trackBTalks = [
     authors:
       "Dmitry Chistikov, Radosław Piórkowski, Neha Rino, Brink van der Merwe",
     publishedAt: "FSTTCS '26",
-    publicationUrl: "",
-    abstract: "Abstract to be added once confirmed.",
-    references: [],
+    publicationUrl: FSTTCS_2026_URL,
+    abstract: "TBA",
+    references: ["TBA"],
   },
 ];

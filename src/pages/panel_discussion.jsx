@@ -39,6 +39,12 @@ const SleekClockIcon = () => (
 
 // Panelist Data
 const panelists = [
+    {
+    name: "Suresh Jagannathan",
+    affiliation: "Purdue University, USA",
+    link: "https://www.cs.purdue.edu/homes/suresh/",
+    image: SureshImage,
+  },
   {
     name: "Siddhartha Gadgil",
     affiliation: "IISc Bengaluru, India",
@@ -57,12 +63,7 @@ const panelists = [
     link: "https://ranjitjhala.github.io/",
     image: RanjitImage,
   },
-  {
-    name: "Suresh Jagannathan",
-    affiliation: "Purdue University, USA",
-    link: "https://www.cs.purdue.edu/homes/suresh/",
-    image: SureshImage,
-  },
+
 ];
 
 // Moderator Data
@@ -184,7 +185,7 @@ const Panel = () => {
             </div>
           </div>
         </section>
-        {/* Description Section */}
+        {/* Description Section
         <section className="space-y-3">
           <div className="flex items-center gap-2.5">
             <span className="w-1 h-5 bg-[#0e6ba8] rounded-full inline-block" />
@@ -192,7 +193,7 @@ const Panel = () => {
               Description
             </h3>
           </div>
-          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 text-sm sm:text-base text-slate-700 leading-relaxed space-y-3">
+          <div className="text-justifybg-white border border-slate-200 rounded-xl p-4 sm:p-5 text-sm sm:text-base text-slate-700 leading-relaxed space-y-3">
             <p>
               As artificial intelligence and large language models rapidly
               reshape how software is synthesized, analyzed, and verified, the
@@ -207,7 +208,7 @@ const Panel = () => {
               software systems.
             </p>
           </div>
-        </section>
+        </section> */}
       </div>
     </main>
   );
