@@ -455,7 +455,8 @@ const activeDayData = {
       return (
         <div
           key={item.id}
-          className="bg-white rounded-xl border border-slate-200/90 border-l-[4px] border-l-[#ea580c] p-4 sm:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-md transition-all duration-200"
+          style={{ borderLeftColor: "#0e6ba8" }}
+          className="bg-white rounded-xl border border-slate-200/90 border-l-[4px] border-l-[#0e6ba8] p-4 sm:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-md transition-all duration-200"
         >
           {/* Main Time | Title Row */}
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-4">
@@ -663,7 +664,7 @@ const activeDayData = {
                       <Link
                         to={isPanel ? item.link || "/panel_discussion" : `/schedule/${subTalk.id}`}
                         state={isPanel ? undefined : { from: "schedule" }}
-                        className="font-serif text-[1.02rem] sm:text-lg font-medium text-[#06152c] hover:text-[#0e6ba8] hover:underline leading-snug flex-1 min-w-0"
+                        className="font-serif text-sm sm:text-[0.95rem]font-medium text-[#06152c] hover:text-[#0e6ba8] hover:underline leading-snug flex-1 min-w-0"
                         style={{
                           fontFamily: "'Libre Caslon Text', Georgia, serif",
                         }}

@@ -98,40 +98,40 @@ const TalkDetails = () => {
   const talk =
     propRecord || talkRecord || scheduleMatch
       ? {
-          id: talkRecord?.id || propRecord?.id || talkId,
-          title: talkRecord?.title || propRecord?.title || "Talk Details",
-          speaker:
-            talkRecord?.speaker ||
-            talkRecord?.presenter ||
-            propRecord?.presenterName ||
-            "TBA",
-          affiliation:
-            talkRecord?.affiliation || propRecord?.affiliation || "TBA",
-          type: propRecord?.presentationType || talkRecord?.type,
-          workStatus: propRecord?.workStatus || talkRecord?.workStatus,
-          abstract: talkRecord?.abstract || propRecord?.abstract || "TBA",
-          publishedAt: talkRecord?.publishedAt || propRecord?.publishedAt,
-          publicationUrl:
-            talkRecord?.publicationUrl ||
-            propRecord?.publicationUrl ||
-            (isFsttcs26(talkRecord?.publishedAt || propRecord?.publishedAt)
-              ? FSTTCS_2026_URL
-              : ""),
-          publications:
-            talkRecord?.publications || propRecord?.publications || [],
-          references:
-            Array.isArray(talkRecord?.references) &&
+        id: talkRecord?.id || propRecord?.id || talkId,
+        title: talkRecord?.title || propRecord?.title || "Talk Details",
+        speaker:
+          talkRecord?.speaker ||
+          talkRecord?.presenter ||
+          propRecord?.presenterName ||
+          "TBA",
+        affiliation:
+          talkRecord?.affiliation || propRecord?.affiliation || "TBA",
+        type: propRecord?.presentationType || talkRecord?.type,
+        workStatus: propRecord?.workStatus || talkRecord?.workStatus,
+        abstract: talkRecord?.abstract || propRecord?.abstract || "TBA",
+        publishedAt: talkRecord?.publishedAt || propRecord?.publishedAt,
+        publicationUrl:
+          talkRecord?.publicationUrl ||
+          propRecord?.publicationUrl ||
+          (isFsttcs26(talkRecord?.publishedAt || propRecord?.publishedAt)
+            ? FSTTCS_2026_URL
+            : ""),
+        publications:
+          talkRecord?.publications || propRecord?.publications || [],
+        references:
+          Array.isArray(talkRecord?.references) &&
             talkRecord.references.length > 0
-              ? talkRecord.references
-              : Array.isArray(propRecord?.references) &&
-                  propRecord.references.length > 0
-                ? propRecord.references
-                : ["TBA"],
-          dateLabel: scheduleMatch?.dateLabel || talkRecord?.dateLabel,
-          time: scheduleMatch?.time || talkRecord?.time,
-          venue: scheduleMatch?.venue || talkRecord?.venue || "IIT Delhi",
-          theme: scheduleMatch?.theme || talkRecord?.theme,
-        }
+            ? talkRecord.references
+            : Array.isArray(propRecord?.references) &&
+              propRecord.references.length > 0
+              ? propRecord.references
+              : ["TBA"],
+        dateLabel: scheduleMatch?.dateLabel || talkRecord?.dateLabel,
+        time: scheduleMatch?.time || talkRecord?.time,
+        venue: scheduleMatch?.venue || talkRecord?.venue || "IIT Delhi",
+        theme: scheduleMatch?.theme || talkRecord?.theme,
+      }
       : null;
 
   const handleBack = () => {
@@ -276,7 +276,7 @@ const TalkDetails = () => {
           </p>
         </div>
 
-        {/* References */}
+        {/* References
         <div className="mb-6">
           <h2 className="mb-2">References</h2>
           {talk.references &&
@@ -303,7 +303,14 @@ const TalkDetails = () => {
           ) : (
             <p className="leading-relaxed">TBA</p>
           )}
+        </div> */}
+
+        {/* References */}
+        <div className="mb-6">
+          <h2 className="mb-2">References</h2>
+          <p className="leading-relaxed">TBA</p>
         </div>
+
       </div>
     </main>
   );

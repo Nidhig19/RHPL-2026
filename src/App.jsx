@@ -52,8 +52,7 @@ function App() {
 
   return (
     
-    // <Router basename='/rhpl2026'>
-    <Router>
+    <Router basename='/rhpl2026'>
       <Banner />
       <Navbar/>
       <Routes>
@@ -67,7 +66,6 @@ function App() {
         <Route path="/accepted_proposals" element={<Accepted_Proposals />}/>
         <Route path="/contact" element={<Contact />}/>
         <Route path="/previous_editions" element={<Previous_Editions />}/>
-        {/* <Route path="/programme" element={<Programme />}/>  */}
         <Route path="/registration" element={<Registration />}/>
         <Route path="/important_dates" element={<Important_dates />}/>
         <Route path="/gallery" element={<Gallery />}/>
