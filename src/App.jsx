@@ -52,7 +52,8 @@ function App() {
 
   return (
     
-    <Router basename='/rhpl2026'>
+    // <Router basename='/rhpl2026'>
+      <Router>
       <Banner />
       <Navbar/>
       <Routes>
