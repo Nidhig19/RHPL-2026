@@ -299,7 +299,8 @@ const Schedule = () => {
             return (
                 <div
                     key={rhplItem.id}
-                    className="flex flex-col sm:flex-row items-start sm:items-center justify-between py-3.5 px-4 bg-white border border-slate-200 border-l-[4px] border-l-[#ea580c] rounded-xl text-slate-800 text-sm sm:text-base gap-2 hover:shadow-md transition-all duration-200"
+                    className={`flex flex-col sm:flex-row items-start sm:items-center justify-between py-3.5 px-4 bg-white border border-slate-200 border-l-[4px] ${rhplItem.borderTheme === "blue" ? "border-l-[#0e6ba8]" : "border-l-[#ea580c]"
+                        } rounded-xl text-slate-800 text-sm sm:text-base gap-2 hover:shadow-md transition-all duration-200`}
                 >
                     <div className="font-mono font-bold text-sm sm:text-base text-[#06152c] whitespace-nowrap">
                         {rhplItem.time}
@@ -741,7 +742,10 @@ const Schedule = () => {
                 </p>
 
                 {/* Responsive Segmented Day Tabs */}
-                <div className="flex justify-center mb-6 sm:mb-8">
+                <div
+                    className="flex justify-center"
+                    style={{ marginTop: "2.0rem", marginBottom: "2.0rem" }}
+                >
                     <div className="grid grid-cols-1 sm:flex border border-gray-400 w-full sm:w-auto shadow-xs rounded-lg sm:rounded-none overflow-hidden">
                         {scheduleHierarchy.map((tab, index) => {
                             const isActive = activeDayId === tab.id;

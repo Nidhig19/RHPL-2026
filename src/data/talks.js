@@ -422,6 +422,7 @@ export const scheduleHierarchy = [
             id: "day-2-slot-10",
             category: "ceremony",
             time: "17:30 \u2013 19:00",
+            borderTheme: "blue",
             title: "IARCS Business Meet",
             venue: "TBA",
           },
