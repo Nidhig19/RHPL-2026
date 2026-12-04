@@ -384,15 +384,14 @@ const Schedule = () => {
 
         // Detect blended sessions ("Track B in RHPL" or "RHPL in Track B")
         const trackText = (activeItem.track || "").toLowerCase();
+        const isTrackBInRhpl = !hasParallel && trackText.includes("track b in rhpl");
+        const isRhplInTrackB = !hasParallel && trackText.includes("rhpl in track b");
         const isBlended =
             !hasParallel &&
-            (trackText.includes("track b in rhpl") ||
-                trackText.includes("rhpl in track b") ||
-                trackText.includes("blended"));
-        // Blue theme for Track B content: toggled to Track B, or a "Track B in RHPL" blended card
-        const isTrackBInRhpl = !hasParallel && trackText.includes("track b in rhpl");
-        const useBlueTheme = isShowingTrackB || isTrackBInRhpl;
+            (isTrackBInRhpl || isRhplInTrackB || trackText.includes("blended"));
 
+        // Blue theme for Track B content: toggled to Track B, or a "Track B in RHPL" blended card
+        const useBlueTheme = isShowingTrackB || isTrackBInRhpl;
 
         // Left pill label in the top strip
         const leftStripLabel = hasParallel
@@ -404,8 +403,12 @@ const Schedule = () => {
                     : "Workshop session";
 
         // Right pill label for non-parallel cards (defaults to "RHPL")
-        const singleTrackLabel = activeItem.track?.trim() || "RHPL";
-
+        const singleTrackLabel = isTrackBInRhpl
+            ? "Track B"
+            : isRhplInTrackB
+                ? "RHPL"
+                : activeItem.track?.trim() || "RHPL";
+                
         const cardSurfaceClass = useBlueTheme
             ? "bg-white border-slate-200/90 border-l-[#0e6ba8]"
             : "bg-white border-slate-200/90 border-l-[#ea580c]";
