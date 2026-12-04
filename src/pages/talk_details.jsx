@@ -1,7 +1,11 @@
 import React, { useEffect } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
+import ReactMarkdown from "react-markdown";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import { talks, scheduleHierarchy } from "../data/talks";
 import { trackBTalks, trackBSchedule } from "../data/trackBTalks";
+// Make sure this path matches the JSON file where you added the poster abstracts:
 import proposalData from "../data/conference_presentations.json";
 
 const FSTTCS_2026_URL = "https://www.fsttcs.org.in/2026/";
@@ -13,6 +17,26 @@ const normalize = (str = "") =>
     .trim();
 
 const isFsttcs26 = (label = "") => /fsttcs\s*'?26/i.test(label);
+
+const isPlaceholderAbstract = (text = "") =>
+  !text ||
+  !text.trim() ||
+  text.trim().toLowerCase() === "tba" ||
+  text.trim().toLowerCase().startsWith("abstract to be added");
+
+const normalizeLatexText = (text = "") =>
+  text
+    .replace(/\\emph\{([^}]*)\}/g, "*$1*")
+    .replace(/\\textbf\{([^}]*)\}/g, "**$1**")
+    .replace(/\\texttt\{([^}]*)\}/g, "`$1`");
+
+const formatDoiUrl = (doi = "") => {
+  const clean = String(doi).trim();
+  if (!clean || clean.toUpperCase() === "NA") return "";
+  if (clean.startsWith("http://") || clean.startsWith("https://")) return clean;
+  const stripped = clean.replace(/^doi[:/]\s*/i, "");
+  return `https://doi.org/${stripped}`;
+};
 
 const findInSchedule = (hierarchies, talkId, targetTitle) => {
   for (const hierarchy of hierarchies) {
@@ -94,44 +118,51 @@ const TalkDetails = () => {
     targetTitle
   );
 
+  // Resolve abstract without letting placeholder text block a real abstract
+  const resolvedAbstract = !isPlaceholderAbstract(talkRecord?.abstract)
+    ? talkRecord.abstract
+    : !isPlaceholderAbstract(propRecord?.abstract)
+    ? propRecord.abstract
+    : "TBA";
+
   // 4. Merge all sources into one unified talk object
   const talk =
     propRecord || talkRecord || scheduleMatch
       ? {
-        id: talkRecord?.id || propRecord?.id || talkId,
-        title: talkRecord?.title || propRecord?.title || "Talk Details",
-        speaker:
-          talkRecord?.speaker ||
-          talkRecord?.presenter ||
-          propRecord?.presenterName ||
-          "TBA",
-        affiliation:
-          talkRecord?.affiliation || propRecord?.affiliation || "TBA",
-        type: propRecord?.presentationType || talkRecord?.type,
-        workStatus: propRecord?.workStatus || talkRecord?.workStatus,
-        abstract: talkRecord?.abstract || propRecord?.abstract || "TBA",
-        publishedAt: talkRecord?.publishedAt || propRecord?.publishedAt,
-        publicationUrl:
-          talkRecord?.publicationUrl ||
-          propRecord?.publicationUrl ||
-          (isFsttcs26(talkRecord?.publishedAt || propRecord?.publishedAt)
-            ? FSTTCS_2026_URL
-            : ""),
-        publications:
-          talkRecord?.publications || propRecord?.publications || [],
-        references:
-          Array.isArray(talkRecord?.references) &&
+          id: talkRecord?.id || propRecord?.id || talkId,
+          title: talkRecord?.title || propRecord?.title || "Talk Details",
+          speaker:
+            talkRecord?.speaker ||
+            talkRecord?.presenter ||
+            propRecord?.presenterName ||
+            "TBA",
+          affiliation:
+            talkRecord?.affiliation || propRecord?.affiliation || "TBA",
+          type: propRecord?.presentationType || talkRecord?.type,
+          workStatus: propRecord?.workStatus || talkRecord?.workStatus,
+          abstract: resolvedAbstract,
+          publishedAt: talkRecord?.publishedAt || propRecord?.publishedAt,
+          publicationUrl:
+            talkRecord?.publicationUrl ||
+            propRecord?.publicationUrl ||
+            (isFsttcs26(talkRecord?.publishedAt || propRecord?.publishedAt)
+              ? FSTTCS_2026_URL
+              : ""),
+          publications:
+            talkRecord?.publications || propRecord?.publications || [],
+          references:
+            Array.isArray(talkRecord?.references) &&
             talkRecord.references.length > 0
-            ? talkRecord.references
-            : Array.isArray(propRecord?.references) &&
-              propRecord.references.length > 0
+              ? talkRecord.references
+              : Array.isArray(propRecord?.references) &&
+                propRecord.references.length > 0
               ? propRecord.references
               : ["TBA"],
-        dateLabel: scheduleMatch?.dateLabel || talkRecord?.dateLabel,
-        time: scheduleMatch?.time || talkRecord?.time,
-        venue: scheduleMatch?.venue || talkRecord?.venue || "IIT Delhi",
-        theme: scheduleMatch?.theme || talkRecord?.theme,
-      }
+          dateLabel: scheduleMatch?.dateLabel || talkRecord?.dateLabel,
+          time: scheduleMatch?.time || talkRecord?.time,
+          venue: scheduleMatch?.venue || talkRecord?.venue || "IIT Delhi",
+          theme: scheduleMatch?.theme || talkRecord?.theme,
+        }
       : null;
 
   const handleBack = () => {
@@ -166,6 +197,10 @@ const TalkDetails = () => {
 
   const resolvedPubUrl =
     talk.publicationUrl || (isFsttcs26(talk.publishedAt) ? FSTTCS_2026_URL : "");
+
+  const validReferences = (talk.references || []).filter(
+    (ref) => !(typeof ref === "string" && ref.trim().toUpperCase() === "TBA")
+  );
 
   return (
     <main className="content">
@@ -268,49 +303,58 @@ const TalkDetails = () => {
           )}
         </div>
 
-        {/* Abstract */}
+        {/* Abstract with LaTeX support */}
         <div className="mb-6">
           <h2 className="mb-2">Abstract</h2>
-          <p className="whitespace-pre-line leading-relaxed">
-            {talk.abstract || "TBA"}
-          </p>
+          <div className="space-y-3 leading-relaxed">
+            <ReactMarkdown
+              remarkPlugins={[remarkMath]}
+              rehypePlugins={[[rehypeKatex, { strict: false }]]}
+            >
+              {normalizeLatexText(talk.abstract || "TBA")}
+            </ReactMarkdown>
+          </div>
         </div>
-
-        {/* References
-        <div className="mb-6">
-          <h2 className="mb-2">References</h2>
-          {talk.references &&
-          talk.references.length > 0 &&
-          !(talk.references.length === 1 && talk.references[0] === "TBA") ? (
-            <ul className="list-disc pl-6 space-y-1.5 leading-relaxed">
-              {talk.references.map((ref, idx) => (
-                <li key={idx}>
-                  {typeof ref === "string" ? (
-                    ref
-                  ) : (
-                    <a
-                      href={ref.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="underline"
-                    >
-                      {ref.title || ref.url}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="leading-relaxed">TBA</p>
-          )}
-        </div> */}
 
         {/* References */}
         <div className="mb-6">
           <h2 className="mb-2">References</h2>
-          <p className="leading-relaxed">TBA</p>
+          {validReferences.length > 0 ? (
+            <ul className="list-none pl-0 space-y-2 leading-relaxed">
+              {validReferences.map((ref, idx) => {
+                if (typeof ref === "string") {
+                  return <li key={idx}>{ref}</li>;
+                }
+                const doiHref = formatDoiUrl(ref.doi || ref.url);
+                const venueName =
+                  ref.venue && ref.venue.toUpperCase() !== "NA" ? ref.venue : "";
+                return (
+                  <li key={ref.id ?? idx}>
+                    {ref.id != null && (
+                      <span className="font-semibold mr-1.5">[{ref.id}]</span>
+                    )}
+                    {ref.authors && <span>{ref.authors}. </span>}
+                    {ref.title && <span className="italic">{ref.title}. </span>}
+                    {venueName && <span>{venueName}</span>}
+                    {ref.year ? <span> ({ref.year}). </span> : <span>. </span>}
+                    {doiHref && (
+                      <a
+                        href={doiHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline break-all"
+                      >
+                        {ref.doi || ref.url}
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="leading-relaxed">TBA</p>
+          )}
         </div>
-
       </div>
     </main>
   );

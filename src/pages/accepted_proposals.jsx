@@ -14,6 +14,9 @@ const tabs = [
   { id: "posters", label: "Accepted Posters" },
 ];
 
+const TAB_STORAGE_KEY = "acceptedProposalsActiveTab";
+const SCROLL_STORAGE_KEY = "acceptedProposalsScrollY";
+
 // Safely extracts a string URL from strings, objects, or returns empty string
 const cleanUrl = (raw) => {
   if (!raw) return "";
@@ -88,7 +91,9 @@ const getPublicationDetails = (proposal, matched) => {
 const getStatusOrder = (proposal) => {
   const status = String(
     proposal.workStatus || proposal.publishedAt || proposal.publicationDetails || ""
-  ).trim().toLowerCase();
+  )
+    .trim()
+    .toLowerCase();
   return status.includes("unpublished") ? 1 : 0;
 };
 
@@ -118,11 +123,12 @@ const sortPublishedFirst = (a, b) => {
   return nameA.localeCompare(nameB, undefined, { sensitivity: "base" });
 };
 
-const saveProposalsScroll = () => {
-  sessionStorage.setItem("acceptedProposalsScrollY", String(window.scrollY));
+const saveProposalsState = (currentTab) => {
+  sessionStorage.setItem(TAB_STORAGE_KEY, currentTab);
+  sessionStorage.setItem(SCROLL_STORAGE_KEY, String(window.scrollY));
 };
 
-const ProposalList = ({ proposals }) => {
+const ProposalList = ({ proposals, activeTab }) => {
   if (proposals.length === 0) {
     return (
       <p className="rounded-lg border border-gray-200 bg-gray-50 px-5 py-4 text-base sm:text-[17px] text-gray-600">
@@ -147,8 +153,8 @@ const ProposalList = ({ proposals }) => {
               <div className="flex items-start justify-between gap-3 sm:gap-4 mb-1.5">
                 <Link
                   to={`/schedule/${proposal.id}`}
-                  onClick={saveProposalsScroll}
-                  state={{ from: "proposals" }}
+                  onClick={() => saveProposalsState(activeTab)}
+                  state={{ from: "proposals", activeTab }}
                   className="flex-1 min-w-0 font-serif text-lg sm:text-xl font-medium text-[#06152c] hover:text-[#0e6ba8] hover:underline leading-snug"
                   style={{ fontFamily: "'Libre Caslon Text', Georgia, serif" }}
                 >
@@ -159,8 +165,12 @@ const ProposalList = ({ proposals }) => {
                 {publicationTags.length > 0 && (
                   <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0 mt-0.5">
                     {publicationTags.map((pub, pubIdx) => {
-                      const pubName = typeof pub === "string" ? pub : pub?.name || "";
-                      const pubUrl = typeof pub === "object" && pub !== null ? cleanUrl(pub.url || pub.href) : "";
+                      const pubName =
+                        typeof pub === "string" ? pub : pub?.name || "";
+                      const pubUrl =
+                        typeof pub === "object" && pub !== null
+                          ? cleanUrl(pub.url || pub.href)
+                          : "";
                       const hasLink = Boolean(pubUrl);
 
                       if (hasLink) {
@@ -221,18 +231,42 @@ const ProposalList = ({ proposals }) => {
 };
 
 const Accepted_Proposals = () => {
-  const [activeTab, setActiveTab] = useState("talks");
   const location = useLocation();
 
+  const [activeTab, setActiveTab] = useState(() => {
+    const stateTab = location.state?.activeTab;
+    if (stateTab && TYPE_BY_TAB[stateTab]) return stateTab;
+
+    const savedTab = sessionStorage.getItem(TAB_STORAGE_KEY);
+    if (savedTab && TYPE_BY_TAB[savedTab]) return savedTab;
+
+    return "talks";
+  });
+
+  const handleTabChange = (nextTab) => {
+    setActiveTab(nextTab);
+    sessionStorage.setItem(TAB_STORAGE_KEY, nextTab);
+  };
+
   useEffect(() => {
-    const savedY = sessionStorage.getItem("acceptedProposalsScrollY");
+    const stateTab = location.state?.activeTab;
+    if (stateTab && TYPE_BY_TAB[stateTab]) {
+      setActiveTab(stateTab);
+      sessionStorage.setItem(TAB_STORAGE_KEY, stateTab);
+    }
+  }, [location.state]);
+
+  useEffect(() => {
+    const savedY = sessionStorage.getItem(SCROLL_STORAGE_KEY);
     if (savedY === null) return;
+
     const frame = requestAnimationFrame(() => {
-      window.scrollTo(0, Number(savedY));
-      sessionStorage.removeItem("acceptedProposalsScrollY");
+      window.scrollTo({ top: Number(savedY), behavior: "instant" });
+      sessionStorage.removeItem(SCROLL_STORAGE_KEY);
     });
+
     return () => cancelAnimationFrame(frame);
-  }, [location.key]);
+  }, [activeTab, location.key]);
 
   // Lookups indexed by id (first priority) and lowercase trimmed title (fallback)
   const talkById = useMemo(() => {
@@ -275,7 +309,11 @@ const Accepted_Proposals = () => {
         <h1>Accepted Proposals</h1>
         <hr className="border-black pb-4" />
         <div className="mb-6">
-          <Tabs tabs={tabs} activeTab={activeTab} setActiveTab={setActiveTab} />
+          <Tabs
+            tabs={tabs}
+            activeTab={activeTab}
+            setActiveTab={handleTabChange}
+          />
         </div>
         <section className="pt-2 sm:pt-4" aria-labelledby={`${activeTab}-heading`}>
           <h2
@@ -284,7 +322,7 @@ const Accepted_Proposals = () => {
           >
             {activeTabLabel}
           </h2>
-          <ProposalList proposals={proposals} />
+          <ProposalList proposals={proposals} activeTab={activeTab} />
         </section>
       </div>
     </main>

@@ -397,7 +397,7 @@ const Schedule = () => {
         const leftStripLabel = hasParallel
             ? "Parallel sessions"
             : isBlended
-                ? "Blended session"
+                ? "Unified session"
                 : isPanel
                     ? "Panel session"
                     : "Workshop session";
