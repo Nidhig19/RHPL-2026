@@ -386,11 +386,11 @@ const Schedule = () => {
         const trackText = (activeItem.track || "").toLowerCase();
         const isBlended =
             !hasParallel &&
-            (trackText.includes("track b in rhpl") ||
-                trackText.includes("rhpl in track b") ||
+            (trackText.includes("track b") ||
+                trackText.includes("rhpl") ||
                 trackText.includes("blended"));
         // Blue theme for Track B content: toggled to Track B, or a "Track B in RHPL" blended card
-        const isTrackBInRhpl = !hasParallel && trackText.includes("track b in rhpl");
+        const isTrackBInRhpl = !hasParallel && trackText.includes("track b");
         const useBlueTheme = isShowingTrackB || isTrackBInRhpl;
 
 
