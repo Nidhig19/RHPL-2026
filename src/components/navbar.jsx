@@ -4,10 +4,12 @@ import { IoClose } from "react-icons/io5";
 import { useEffect, useRef, useState } from 'react';
 import logo from '../images/logo.png';
 
+
 const navLinkClass = (isActive, mobile = false) =>
   `block px-4 py-2.5 font-medium tracking-[0.04em] uppercase no-underline transition-colors whitespace-nowrap
   ${mobile ? "text-[18px]" : "text-[18px]"}
   ${isActive ? "text-[#b43d00] bg-[#ced9e6]/80" : "text-[#2b3442] hover:bg-[#cfd8e3]/70 hover:text-[#b43d00]"}`;
+
 
 const DropdownItem = ({ to, label, mobile = false, onClick }) => (
   <li>
@@ -17,6 +19,7 @@ const DropdownItem = ({ to, label, mobile = false, onClick }) => (
     </NavLink>
   </li>
 );
+
 
 const Navbar = () => {
   const [isBGClicked, setIsBGClicked] = useState(false);
@@ -28,8 +31,10 @@ const Navbar = () => {
     location.pathname.startsWith("/schedule/") &&
     location.state?.from === "proposals";
 
+
   useEffect(() => {
     if (!isBGClicked) return;
+
 
     const handleOutsideClick = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -37,9 +42,11 @@ const Navbar = () => {
       }
     };
 
+
     document.addEventListener("mousedown", handleOutsideClick);
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, [isBGClicked]);
+
 
   const desktopLinks = [
     { to: "/accepted_proposals", label: "Accepted Proposals" },
@@ -51,17 +58,20 @@ const Navbar = () => {
     { to: "/organizers", label: "Organizers" },
   ];
 
+
   const desktopDropdown = [
+    { to: "/submit_proposal", label: "Submit a Proposal" },
     { to: "/important_dates", label: "Important Dates" },
     { to: "/venue", label: "Venue" },
     { to: "/previous_editions", label: "Previous Editions" },
-    { to: "/submit_proposal", label: "Submit a Proposal" },
   ];
+
 
   const mobileDropdown = [
     ...desktopLinks,
     ...desktopDropdown,
   ];
+
 
   return (
     <nav className="sticky top-0 bg-[#e9eef7]/85 backdrop-blur-md text-[#2b3442]
@@ -72,20 +82,24 @@ border-[#d6dbe3]/70 py-2 shadow-[0_2px_10px_rgba(15,23,42,0.16)] border-b z-50">
     flex
     justify-between
     items-center
-    px-6
+    px-4
     xl:px-10
-    gap-6
+    gap-4
+    xl:gap-6
 ">
+
 
         <NavLink to="/" onClick={handleLinkClick} className="flex items-center shrink-0">
           <img src={logo} alt="RHPL Logo" className="h-8 xl:h-10 w-auto max-w-full object-contain" />
         </NavLink>
 
-        {/* Increased spacing between the links block and hamburger button (gap-6 2xl:gap-8) */}
-        <div className="flex justify-center items-center gap-6 2xl:gap-8 text-center shrink-0">
 
-          {/* Increased spacing between the 7 links (gap-6 2xl:gap-8) */}
-          <div className='hidden min-[1380px]:flex gap-6 2xl:gap-8 items-center'>
+        {/* Spacing between the links block and hamburger button tightens on smaller laptops */}
+        <div className="flex justify-center items-center gap-3 xl:gap-6 2xl:gap-8 text-center min-w-0">
+
+
+          {/* The 7 links: visible from 1024px (lg) up. Gaps scale with screen width. */}
+          <div className='hidden lg:flex gap-3 xl:gap-5 2xl:gap-8 items-center'>
             {desktopLinks.map(({ to, label }) => (
               <NavLink key={to} to={to} onClick={handleLinkClick}
                 className={({ isActive }) => {
@@ -100,6 +114,7 @@ border-[#d6dbe3]/70 py-2 shadow-[0_2px_10px_rgba(15,23,42,0.16)] border-b z-50">
             ))}
           </div>
 
+
           {/* Hamburger + dropdowns */}
           <div ref={dropdownRef} className='relative inline-block shrink-0'>
             <button
@@ -110,9 +125,10 @@ border-[#d6dbe3]/70 py-2 shadow-[0_2px_10px_rgba(15,23,42,0.16)] border-b z-50">
               {isBGClicked ? <IoClose className="text-xl" /> : <GiHamburgerMenu className="text-lg" />}
             </button>
 
-            {/* Wide desktop hamburger dropdown */}
+
+            {/* Desktop hamburger dropdown (1024px and up) */}
             <ul
-              className={` max-h-[calc(100dvh-88px)] overflow-y-auto hidden min-[1380px]:block w-[calc(100vw-32px)] fixed right-4 top-[72px] bg-white/95 backdrop-blur-md border border-black/5 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.1)] p-1.5 transition ease-in-out duration-200 ${isBGClicked
+              className={` max-h-[calc(100dvh-88px)] overflow-y-auto hidden lg:block w-[calc(100vw-32px)] fixed right-4 top-[72px] bg-white/95 backdrop-blur-md border border-black/5 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.1)] p-1.5 transition ease-in-out duration-200 ${isBGClicked
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 -translate-y-2 pointer-events-none"
                 }`}
@@ -127,9 +143,10 @@ border-[#d6dbe3]/70 py-2 shadow-[0_2px_10px_rgba(15,23,42,0.16)] border-b z-50">
               ))}
             </ul>
 
-            {/* Mobile/tablet hamburger dropdown */}
+
+            {/* Mobile/tablet hamburger dropdown (below 1024px) */}
             <ul
-              className={`max-h-[calc(100dvh-88px)] overflow-y-auto block min-[1380px]:hidden w-[calc(100vw-32px)] fixed right-4 top-[72px] bg-white/95 backdrop-blur-md border border-black/5 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.1)] p-1.5 transition ease-in-out duration-200 ${isBGClicked
+              className={`max-h-[calc(100dvh-88px)] overflow-y-auto block lg:hidden w-[calc(100vw-32px)] fixed right-4 top-[72px] bg-white/95 backdrop-blur-md border border-black/5 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.1)] p-1.5 transition ease-in-out duration-200 ${isBGClicked
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 -translate-y-2 pointer-events-none"
                 }`}
@@ -146,10 +163,12 @@ border-[#d6dbe3]/70 py-2 shadow-[0_2px_10px_rgba(15,23,42,0.16)] border-b z-50">
             </ul>
           </div>
 
+
         </div>
       </div>
     </nav>
   );
 };
+
 
 export default Navbar;

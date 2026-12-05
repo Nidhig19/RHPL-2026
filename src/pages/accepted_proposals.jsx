@@ -37,7 +37,7 @@ const getPublicationDetails = (proposal, matched) => {
     source.workStatus || proposal?.workStatus || source.publishedAt || ""
   ).toLowerCase();
   if (statusStr.includes("unpublished")) {
-    return [{ name: "Unpublished", url: "" }];
+    return [{ name: "New Ideas", url: "" }];
   }
 
   // 1. If publicationUrl is an array of { name, url } objects (e.g. multiple links like Anvil)
@@ -144,7 +144,7 @@ const ProposalList = ({ proposals, activeTab }) => {
         const publicationTags =
           proposal.publicationVenues && proposal.publicationVenues.length > 0
             ? proposal.publicationVenues
-            : [{ name: "Unpublished", url: "" }];
+            : [{ name: "New Ideas", url: "" }];
 
         return (
           <li key={proposal.id} className="py-5 first:pt-0 last:pb-0">

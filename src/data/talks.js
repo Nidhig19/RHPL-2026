@@ -206,7 +206,7 @@ export const scheduleHierarchy = [
                 time: "17:00 \u2013 17:15",
                 title: "On the Cryptographic High-Assurance of ML-KEM",
                 speaker: "Shashi Kant Pandey",
-                affiliation: "SETS",
+                affiliation: "SETS, Chennai",
                 publishedAt: "Unpublished",
                 venue: "TBA",
               },
@@ -383,7 +383,7 @@ export const scheduleHierarchy = [
                 title:
                   "Liquid Tree Automata: Automata, Refinements and Synthesis",
                 speaker: "Ashish Mishra",
-                affiliation: "IIT Hyderabad,",
+                affiliation: "IIT Hyderabad",
                 publishedAt: "CAV '26",
                 venue: "TBA",
               },
@@ -408,13 +408,13 @@ export const scheduleHierarchy = [
             moderator: "Ashish Mishra",
             moderatorWebsite: "",
             link: "/panel_discussion",
-            affiliation: "IIT Hyderabad,",
+            affiliation: "IIT Hyderabad",
             talks: [
               {
                 id: "d2-panel-1",
                 title: "Formal Verification in the Age of AI",
                 // "moderator": "Ashish Mishra",
-                affiliation: "IIT Hyderabad,",
+                affiliation: "IIT Hyderabad",
               },
             ],
           },
@@ -789,7 +789,7 @@ export const talks = [
     authors:
       "Priyanka Darke, Sahil Sulakhe, Abhishek Londhe, Supratik Chakraborty",
     publishedAt: "ICECCS '26",
-    publicationUrl: "",
+    publicationUrl: "https://formal-analysis.com/iceccs/2026/",
     abstract: "Abstract to be added once confirmed.",
     references: [
       "Bharti Chimdyalwar et al. 30th International Conference on Engineering of Complex Computer Systems (ICECCS 2026).",
@@ -901,7 +901,7 @@ export const talks = [
     affiliation: "TCS Research",
     authors: "Ravindra Metta",
     publishedAt: "RTSS '26",
-    publicationUrl: "",
+    publicationUrl: "https://2026.rtss.org/program/program/",
     abstract: "Abstract to be added once confirmed.",
     references: [
       "Work-in-Progress: How Hard Is WCET to Hit? Quantifying WCET Input-Space Density. RTSS 2026.",
@@ -919,7 +919,7 @@ export const talks = [
     affiliation: "TCS Research",
     authors: "Bharti Chimdyalwar, Sahil Sulakhe, Manoj Alladawar",
     publishedAt: "APSEC '26",
-    publicationUrl: "",
+    publicationUrl: "https://conf.researchr.org/details/apsec-2026/apsec-2026-software-engineering-in-practices/19/On-Strategy-Based-Verification-of-Java-Programs",
     abstract: "Abstract to be added once confirmed.",
     references: [
       "Chimdyalwar, B., Darke, P., Sulakhe, S., & Alladawar, M. (2026). On strategy-based verification of Java programs. APSEC.",
@@ -1055,7 +1055,7 @@ export const talks = [
     authors:
       "Aishwarya Malvade, Raveendra Kumar Medicherla, Shrishti Pradhan, Manasi Patwardhan",
     publishedAt: "ICSME '26",
-    publicationUrl: "",
+    publicationUrl: "https://conf.researchr.org/details/icsme-2026/icsme-2026-nier/6/PolySlice-Towards-LLM-Agents-for-Program-Slicing-of-Heterogeneous-Code-Repository",
     abstract: "Abstract to be added once confirmed.",
     references: [
       "PolySlice: Towards LLM Agents for Program Slicing of Heterogeneous Code Repository. ICSME 2026, ERA track.",
@@ -1091,7 +1091,7 @@ export const talks = [
     authors:
       "Hrishikesh Karmarkar, Ravindra Metta, Kumar Madhukar, Supratik Chakraborty and Samarjit Chakraborty",
     publishedAt: "SPIN '26 (Best Paper)",
-    publicationUrl: "",
+    publicationUrl: "https://spin-web.github.io/SPIN2026/program",
     abstract: "Abstract to be added once confirmed.",
     references: [
       "Recurrence-seeking Tests for Non-termination. 32nd International SPIN symposium on Model Checking of Software (SPIN 2026).",
@@ -1223,7 +1223,7 @@ export const talks = [
     affiliation: "Chennai Mathematical Institute",
     authors: "R Govind, S Krishna, Sanchari Sil and B Srivathsan",
     publishedAt: "FM '26",
-    publicationUrl: "",
+    publicationUrl: "https://link.springer.com/chapter/10.1007/978-3-032-26220-2_12",
     abstract: "Abstract to be added once confirmed.",
     references: [
       "R Govind, S Krishna, Sanchari Sil, B Srivathsan. Complexity of Consistency Testing for the Release-Acquire Semantics. FM '26.",

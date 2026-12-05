@@ -65,8 +65,11 @@ const Home = () => {
 
       {/* <div className="paraLink">We invite you to participate in the workshop. The <Link to="/registration" className="underline hover:text-[#14248a]">registration</Link> for the workshop is open.</div> */}
 
-        <div className="paraLink text-justify">
-          We invite <Link to="/submit_proposal" className="underline hover:#14248a">talk and poster proposals</Link> for RHPL. We also welcome students to participate in the <Link to="/poster_competition" className="underline hover:#14248a">Student Poster Competition</Link> to be held during the workshop. The awards for the competition are sponsored by <a href="https://www.tcs.com/what-we-do/research" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#14248a]">TCS Research</a>.
+        <div className="paraLink">
+          We invite you to participate in the workshop. The <Link to="/registration" className="underline hover:#14248a">registration</Link> for the workshop is open. 
+
+        {/* <div className="paraLink text-justify">
+          We invite <Link to="/submit_proposal" className="underline hover:#14248a">talk and poster proposals</Link> for RHPL. We also welcome students to participate in the <Link to="/poster_competition" className="underline hover:#14248a">Student Poster Competition</Link> to be held during the workshop. The awards for the competition are sponsored by <a href="https://www.tcs.com/what-we-do/research" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#14248a]">TCS Research</a>. */}
           
           {/* <Link to="https://www.tcs.com/what-we-do/research" className="underline hover:#14248a">TCS Research</Link>. */}
           

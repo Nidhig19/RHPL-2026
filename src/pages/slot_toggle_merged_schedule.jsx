@@ -147,7 +147,7 @@ const getPublicationDetails = (subTalk) => {
     const raw = talk.publishedAt || talk.publicationDetails;
     if (!raw || !raw.trim()) return [];
     if (raw.toLowerCase().includes("unpublished")) {
-        return [{ name: "Unpublished", url: "" }];
+        return [{ name: "New Ideas", url: "" }];
     }
 
     const venues = raw
@@ -395,12 +395,12 @@ const Schedule = () => {
 
         // Left pill label in the top strip
         const leftStripLabel = hasParallel
-            ? "Parallel sessions"
+            ? "Parallel Sessions"
             : isBlended
-                ? "Unified session"
+                ? "Unified Session"
                 : isPanel
-                    ? "Panel session"
-                    : "Workshop session";
+                    ? "Panel Session"
+                    : "Workshop Session";
 
         // Right pill label for non-parallel cards (defaults to "RHPL")
         const singleTrackLabel = isTrackBInRhpl
@@ -730,18 +730,18 @@ const Schedule = () => {
                 <h1>Workshop Schedule</h1>
                 <hr className="border-black pb-4" />
 
-                <p className="mb-6 sm:mb-8 text-gray-700 leading-relaxed">
-                    RHPL 2026 will be held at{" "}
+                <p className="text-[17.5px] mb-6 sm:mb-8 text-gray-700 leading-relaxed">
+                    RHPL 2026 will run concurrently with {" "}
                     <a
                         className="underline font-semibold"
-                        href="https://home.iitd.ac.in/"
+                        href="https://fsttcs.org.in/2026"
                         target="_blank"
                         rel="noreferrer"
                     >
-                        IIT Delhi, New Delhi Campus
+                        FSTTCS 2026.
                     </a>{" "}
-                    as a co-located workshop of FSTTCS 2026. Click on any talk title to
-                    view its details, abstract, and publication references.
+                    Some of its sessions will run in parallel with Track B of the conference, while others will run in unified Track B + RHPL sessions. The former type of sessions are labelled "Parallel Sessions" in (the top left of) the session cards below. The latter are labelled "Unified Sessions" with the additional label in (the top right of) the session cards, of the event (Track B/RHPL) in which the talks of the session have been accepted. 
+                    {/* Click on any talk title to view its details, including the talk abstract and the publication details. Since the workshop features talks on both published works as well as unpublished works, each talk below is annotated accordingly with the publication venue (to the right of the talk title) if the talk is based on a published work, and "New Ideas" if the talk is based on unpublished work. */}
                 </p>
 
                 {/* Responsive Segmented Day Tabs */}
@@ -783,7 +783,7 @@ const Schedule = () => {
                 {/* Selected Day Subheading */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-6 sm:mb-8 pb-3 border-b border-slate-200">
                     <h2>
-                        {activeDayData.label} — {activeDayData.date} (
+                        {activeDayData.label}: {activeDayData.date} (
                         {activeDayData.weekday})
                     </h2>
                     <span className="text-xs sm:text-sm uppercase tracking-wider font-semibold text-gray-700 bg-gray-100 border border-gray-200 px-3 py-1 rounded w-fit">
