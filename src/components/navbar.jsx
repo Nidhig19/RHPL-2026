@@ -127,9 +127,9 @@ border-[#d6dbe3]/70 py-2 shadow-[0_2px_10px_rgba(15,23,42,0.16)] border-b z-50">
             </button>
 
 
-            {/* Tablet & Desktop dropdown (768px and up): stays compact w-64 */}
+            {/* Below 1024px (phones + portrait tablets): all 11 links, wide on phones, w-64 on tablets */}
             <ul
-              className={`max-h-[calc(100dvh-88px)] overflow-y-auto hidden md:block md:w-64 md:max-w-[16rem] fixed right-4 xl:right-10 top-[64px] bg-white/95 backdrop-blur-md border border-black/10 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.12)] p-1.5 transition ease-in-out duration-200 ${isBGClicked
+              className={`max-h-[calc(100dvh-88px)] overflow-y-auto block lg:hidden w-[calc(100vw-32px)] md:w-64 md:max-w-[16rem] fixed right-4 xl:right-10 top-[64px] bg-white/95 backdrop-blur-md border border-black/10 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.12)] p-1.5 transition ease-in-out duration-200 ${isBGClicked
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 -translate-y-2 pointer-events-none"
                 }`}
@@ -145,19 +145,18 @@ border-[#d6dbe3]/70 py-2 shadow-[0_2px_10px_rgba(15,23,42,0.16)] border-b z-50">
               ))}
             </ul>
 
-            {/* Phone-only dropdown (below 768px): wide layout */}
+            {/* 1024px and up (landscape tablets / laptops / desktops): only the 4 extra links, compact w-64 */}
             <ul
-              className={`max-h-[calc(100dvh-88px)] overflow-y-auto block md:hidden w-[calc(100vw-32px)] fixed right-4 top-[64px] bg-white/95 backdrop-blur-md border border-black/10 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.12)] p-1.5 transition ease-in-out duration-200 ${isBGClicked
+              className={`max-h-[calc(100dvh-88px)] overflow-y-auto hidden lg:block w-64 fixed right-4 xl:right-10 top-[64px] bg-white/95 backdrop-blur-md border border-black/10 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.12)] p-1.5 transition ease-in-out duration-200 ${isBGClicked
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 -translate-y-2 pointer-events-none"
                 }`}
             >
-              {mobileDropdown.map(({ to, label }) => (
+              {desktopDropdown.map(({ to, label }) => (
                 <DropdownItem
                   key={to}
                   to={to}
                   label={label}
-                  mobile
                   onClick={handleLinkClick}
                 />
               ))}
