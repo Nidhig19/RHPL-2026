@@ -5,8 +5,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { talks, scheduleHierarchy } from "../data/talks";
 import { trackBTalks, trackBSchedule } from "../data/trackBTalks";
-// Make sure this path matches the JSON file where you added the poster abstracts:
-import proposalData from "../data/conference_presentations.json";
+import { posters } from "../data/posters";
  
 const FSTTCS_2026_URL = "https://www.fsttcs.org.in/2026/";
  
@@ -95,76 +94,48 @@ const TalkDetails = () => {
  
   const fromProposals = location.state?.from === "proposals";
  
-  const presentations = Array.isArray(proposalData)
-    ? proposalData
-    : proposalData.presentations ?? [];
+  // 1. Look up the talk or poster by ID (title as a fallback)
+  const allRecords = [...talks, ...trackBTalks, ...posters];
+  const talkRecord =
+    allRecords.find((t) => t.id && normalize(t.id) === normalize(talkId)) ||
+    allRecords.find((t) => t.title && normalize(t.title) === normalize(talkId));
+  const targetTitle = normalize(talkRecord?.title || talkId);
  
-  // 1. Look up proposal record
-  const propRecord = presentations.find(
-    (p) =>
-      (p.id && normalize(p.id) === normalize(talkId)) ||
-      (p.title && normalize(p.title) === normalize(talkId))
-  );
- 
-  // 2. Look up rich talk record in talks.js or trackBTalks.js
-  const allDetailedTalks = [...talks, ...trackBTalks];
-  const targetTitle = normalize(propRecord?.title || talkId);
-  const talkRecord = allDetailedTalks.find(
-    (t) =>
-      (t.id && normalize(t.id) === normalize(talkId)) ||
-      (t.title && normalize(t.title) === targetTitle)
-  );
- 
-  // 3. Look up scheduled slot in scheduleHierarchy or trackBSchedule
+  // 2. Look up scheduled slot in scheduleHierarchy or trackBSchedule
   const scheduleMatch = findInSchedule(
     [scheduleHierarchy, trackBSchedule],
     talkId,
     targetTitle
   );
  
-  // Resolve abstract without letting placeholder text block a real abstract
+  // Resolve abstract, treating placeholder text as "TBA"
   const resolvedAbstract = FORCE_TBA_ABSTRACT_AND_REFERENCES
     ? "TBA"
     : !isPlaceholderAbstract(talkRecord?.abstract)
     ? talkRecord.abstract
-    : !isPlaceholderAbstract(propRecord?.abstract)
-    ? propRecord.abstract
     : "TBA";
  
-  // 4. Merge all sources into one unified talk object
+  // 3. Merge record + schedule slot into one talk object
   const talk =
-    propRecord || talkRecord || scheduleMatch
+    talkRecord || scheduleMatch
       ? {
-          id: talkRecord?.id || propRecord?.id || talkId,
-          title: talkRecord?.title || propRecord?.title || "Talk Details",
-          speaker:
-            talkRecord?.speaker ||
-            talkRecord?.presenter ||
-            propRecord?.presenterName ||
-            "TBA",
-          affiliation:
-            talkRecord?.affiliation || propRecord?.affiliation || "TBA",
-          type: propRecord?.presentationType || talkRecord?.type,
-          workStatus: propRecord?.workStatus || talkRecord?.workStatus,
+          id: talkRecord?.id || talkId,
+          title: talkRecord?.title || "Talk Details",
+          speaker: talkRecord?.speaker || talkRecord?.presenter || "TBA",
+          affiliation: talkRecord?.affiliation || "TBA",
+          type: talkRecord?.type,
           abstract: resolvedAbstract,
-          publishedAt: talkRecord?.publishedAt || propRecord?.publishedAt,
+          publishedAt: talkRecord?.publishedAt,
           publicationUrl:
             talkRecord?.publicationUrl ||
-            propRecord?.publicationUrl ||
-            (isFsttcs26(talkRecord?.publishedAt || propRecord?.publishedAt)
-              ? FSTTCS_2026_URL
-              : ""),
-          publications:
-            talkRecord?.publications || propRecord?.publications || [],
+            (isFsttcs26(talkRecord?.publishedAt) ? FSTTCS_2026_URL : ""),
+          publications: talkRecord?.publications || [],
           references: FORCE_TBA_ABSTRACT_AND_REFERENCES
             ? ["TBA"]
             : Array.isArray(talkRecord?.references) &&
-            talkRecord.references.length > 0
-              ? talkRecord.references
-              : Array.isArray(propRecord?.references) &&
-                propRecord.references.length > 0
-              ? propRecord.references
-              : ["TBA"],
+              talkRecord.references.length > 0
+            ? talkRecord.references
+            : ["TBA"],
           dateLabel: scheduleMatch?.dateLabel || talkRecord?.dateLabel,
           time: scheduleMatch?.time || talkRecord?.time,
           venue: scheduleMatch?.venue || talkRecord?.venue || "IIT Delhi",

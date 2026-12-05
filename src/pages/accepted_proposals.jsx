@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Tabs from "../components/tabs.jsx";
-import proposalData from "../data/conference_presentations.json";
 import { talks } from "../data/talks";
+import { posters } from "../data/posters";
 
 const TYPE_BY_TAB = {
   talks: "Talk",
@@ -268,38 +268,21 @@ const Accepted_Proposals = () => {
     return () => cancelAnimationFrame(frame);
   }, [activeTab, location.key]);
 
-  // Lookups indexed by id (first priority) and lowercase trimmed title (fallback)
-  const talkById = useMemo(() => {
-    return new Map((talks || []).filter((t) => t.id).map((t) => [t.id, t]));
-  }, []);
-
-  const talkByTitle = useMemo(() => {
-    return new Map((talks || []).map((t) => [t.title?.trim().toLowerCase(), t]));
-  }, []);
-
+  // Talks come from the talk catalog (via talks.js), posters from posters.js.
+  // A talk is left off this page when its catalog entry has showOnAcceptedPage: false.
   const proposals = useMemo(() => {
-    const selectedType = TYPE_BY_TAB[activeTab];
-    const entries = Array.isArray(proposalData)
-      ? proposalData
-      : proposalData.presentations ?? [];
+    const entries =
+      activeTab === "posters"
+        ? posters
+        : talks.filter((talk) => talk.showOnAcceptedPage !== false);
 
     return entries
-      .filter((proposal) => proposal.presentationType === selectedType)
-      .map((proposal) => {
-        const matched =
-          (proposal.id && talkById.get(proposal.id)) ||
-          talkByTitle.get(proposal.title?.trim().toLowerCase());
-
-        const resolvedVenues = getPublicationDetails(proposal, matched);
-
-        return {
-          ...proposal,
-          affiliation: proposal.affiliation || matched?.affiliation || "",
-          publicationVenues: resolvedVenues,
-        };
-      })
+      .map((entry) => ({
+        ...entry,
+        publicationVenues: getPublicationDetails(entry),
+      }))
       .sort(sortPublishedFirst);
-  }, [activeTab, talkById, talkByTitle]);
+  }, [activeTab]);
 
   const activeTabLabel = tabs.find((tab) => tab.id === activeTab)?.label;
 

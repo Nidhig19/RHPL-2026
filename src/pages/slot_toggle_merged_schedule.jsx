@@ -730,7 +730,7 @@ const Schedule = () => {
                 <h1>Workshop Schedule</h1>
                 <hr className="border-black pb-4" />
 
-                <p className="text-[17.5px] mb-6 sm:mb-8 text-gray-700 leading-relaxed">
+                <p className="text-[17px] mb-6 sm:mb-8 text-gray-700 leading-relaxed text-justify">
                     RHPL 2026 will run concurrently with {" "}
                     <a
                         className="underline font-semibold"

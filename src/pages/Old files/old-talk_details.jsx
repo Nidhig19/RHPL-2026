@@ -3,10 +3,10 @@ import { useParams, useNavigate, useLocation } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
-import { talks, scheduleHierarchy } from "../data/talks";
-import { trackBTalks, trackBSchedule } from "../data/trackBTalks";
+import { talks, scheduleHierarchy } from "../../data/Old Files/old talks";
+import { trackBTalks, trackBSchedule } from "../../data/Old Files/old trackBTalks";
 // Make sure this path matches the JSON file where you added the poster abstracts:
-import proposalData from "../data/conference_presentations.json";
+import proposalData from "../../data/conference_presentations.json";
 
 const FSTTCS_2026_URL = "https://www.fsttcs.org.in/2026/";
 
