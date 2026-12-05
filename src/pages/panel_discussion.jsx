@@ -1,3 +1,5 @@
+
+
 import React, { useEffect } from "react";
 
 // Speaker Portraits
@@ -13,7 +15,7 @@ const panelists = [
     affiliation: "Purdue University, USA",
     link: "https://www.cs.purdue.edu/homes/suresh/",
     // Shifts the crop slightly down so his collar is visible alongside his face
-    imgClass: "object-[center_25%]",
+    imgPosition: "center 25%",
     image: SureshImage,
   },
   {
@@ -28,7 +30,29 @@ const panelists = [
     link: "https://ranjitjhala.github.io/",
     image: RanjitImage,
   },
+  // TODO: 4th panelist – import their photo at the top, then fill this in
+  // {
+  //   name: "",
+  //   affiliation: "",
+  //   link: "",
+  //   image: FourthImage,
+  // },
 ];
+
+// Fixed photo frame: every photo gets the same size and shape, whatever its original dimensions
+const photoFrame = {
+  width: "100%",
+  aspectRatio: "4 / 5",
+  overflow: "hidden",
+};
+
+// Compact grid: fixed-width cards packed left-to-right, wrapping only when the row is full
+const cardGrid = {
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fill, 200px)",
+  gap: "20px 24px",
+  justifyContent: "start",
+};
 
 // Moderator Data
 const moderator = {
@@ -78,33 +102,31 @@ const Panel = () => {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <div style={cardGrid}>
             {panelists.map((person, index) => (
-              <div
+              <a
                 key={index}
-                className="group bg-white border border-slate-200 rounded-xl p-4 sm:p-4.5 flex items-center gap-4 hover:border-slate-300 hover:shadow-md transition-all duration-200"
+                href={person.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col items-center text-center"
               >
-                <img
-                  src={person.image}
-                  alt={person.name}
-                  className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0 bg-slate-100 border border-slate-100 shadow-xs group-hover:scale-102 transition-transform duration-200 ${person.imgClass || "object-top"
-                    }`}
-                  loading="lazy"
-                />
-                <div className="min-w-0 flex-1">
-                  <a
-                    href={person.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-bold text-[#06152c] text-base sm:text-lg leading-snug hover:text-[#0e6ba8] underline decoration-slate-300 underline-offset-3 transition-colors"
-                  >
-                    <span className="truncate">{person.name}</span>
-                  </a>
-                  <p className="text-sm text-slate-600 mt-1 leading-snug">
-                    {person.affiliation}
-                  </p>
+                <div style={photoFrame} className="rounded-xl bg-slate-100 border border-slate-200 shadow-sm group-hover:shadow-md group-hover:border-slate-300 transition-all duration-200">
+                  <img
+                    src={person.image}
+                    alt={person.name}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: person.imgPosition || "center top" }}
+                    className="group-hover:scale-[1.03] transition-transform duration-300"
+                    loading="lazy"
+                  />
                 </div>
-              </div>
+                <p className="mt-2 font-bold text-[#06152c] text-base sm:text-lg leading-snug underline decoration-slate-300 underline-offset-3 group-hover:text-[#0e6ba8] transition-colors">
+                  {person.name}
+                </p>
+                <p className="text-sm text-slate-600 mt-0.5 leading-snug">
+                  {person.affiliation}
+                </p>
+              </a>
             ))}
           </div>
         </section>
@@ -118,33 +140,29 @@ const Panel = () => {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="group bg-orange-50/25 border border-orange-200/80 rounded-xl p-4 sm:p-4.5 flex items-center gap-4 hover:border-orange-300 hover:shadow-md transition-all duration-200">
-              <img
-                src={moderator.image}
-                alt={moderator.name}
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover object-top shrink-0 bg-orange-100/50 border border-orange-200/60 shadow-xs group-hover:scale-102 transition-transform duration-200"
-                loading="lazy"
-              />
-              <div className="min-w-0 flex-1">
-                <span className="inline-block text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-orange-100 text-[#ea580c] border border-orange-200/60 mb-1">
-                  Moderator
-                </span>
-                <div>
-                  <a
-                    href={moderator.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-bold text-[#06152c] text-base sm:text-lg leading-snug hover:text-[#ea580c] underline decoration-orange-200 underline-offset-3 transition-colors"
-                  >
-                    <span className="truncate">{moderator.name}</span>
-                  </a>
-                </div>
-                <p className="text-sm text-slate-600 mt-0.5 leading-snug">
-                  {moderator.affiliation}
-                </p>
+          <div style={cardGrid}>
+            <a
+              href={moderator.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col items-center text-center"
+            >
+              <div style={photoFrame} className="rounded-xl bg-orange-100/50 border border-orange-200/80 shadow-sm group-hover:shadow-md group-hover:border-orange-300 transition-all duration-200">
+                <img
+                  src={moderator.image}
+                  alt={moderator.name}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }}
+                  className="group-hover:scale-[1.03] transition-transform duration-300"
+                  loading="lazy"
+                />
               </div>
-            </div>
+              <p className="mt-2 font-bold text-[#06152c] text-base sm:text-lg leading-snug underline decoration-orange-200 underline-offset-3 group-hover:text-[#ea580c] transition-colors">
+                {moderator.name}
+              </p>
+              <p className="text-sm text-slate-600 mt-0.5 leading-snug">
+                {moderator.affiliation}
+              </p>
+            </a>
           </div>
         </section>
       </div>
@@ -153,3 +171,4 @@ const Panel = () => {
 };
 
 export default Panel;
+

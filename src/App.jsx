@@ -21,7 +21,7 @@ import Important_dates from './pages/imp_dates.jsx';
 import Gallery from './pages/gallery.jsx';
 import ContactButton from './components/contactButton.jsx';
 import Footer from './components/footer.jsx';
-import Panel from './pages/panel_discussion';
+import Panel from './pages/old panel_discussion';
 //import Special_session from './pages/special_session.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
 import { Link, Element } from 'react-scroll';

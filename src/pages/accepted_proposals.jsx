@@ -87,15 +87,6 @@ const getPublicationDetails = (proposal, matched) => {
   return [];
 };
 
-// 0 for Published, 1 for Unpublished
-const getStatusOrder = (proposal) => {
-  const status = String(
-    proposal.workStatus || proposal.publishedAt || proposal.publicationDetails || ""
-  )
-    .trim()
-    .toLowerCase();
-  return status.includes("unpublished") ? 1 : 0;
-};
 
 // Extracts the primary presenter's last name safely
 const getLastName = (presenterName = "") => {
@@ -105,11 +96,7 @@ const getLastName = (presenterName = "") => {
   return nameParts[nameParts.length - 1] || "";
 };
 
-const sortPublishedFirst = (a, b) => {
-  const statusDifference = getStatusOrder(a) - getStatusOrder(b);
-  if (statusDifference !== 0) {
-    return statusDifference;
-  }
+const sortByLastName = (a, b) => {
   const nameA = a.presenterName || a.presenter || "";
   const nameB = b.presenterName || b.presenter || "";
   const lastNameDifference = getLastName(nameA).localeCompare(
@@ -281,7 +268,7 @@ const Accepted_Proposals = () => {
         ...entry,
         publicationVenues: getPublicationDetails(entry),
       }))
-      .sort(sortPublishedFirst);
+      .sort(sortByLastName);
   }, [activeTab]);
 
   const activeTabLabel = tabs.find((tab) => tab.id === activeTab)?.label;

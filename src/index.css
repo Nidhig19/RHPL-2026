@@ -304,7 +304,7 @@ body, html {
 .nav-link-rhpl {
   position: relative;
   padding-bottom: 4px;
-  font-size: 18px !important;
+  font-size: 19px !important;
   font-weight: 600;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -316,7 +316,7 @@ body, html {
   font-size: 16px !important; 
 }
 
-/* Navbar links on smaller laptops: shrink text so all 7 links fit from 1024px up */
+/* Navbar links on smaller laptops: shrink text so all 7 links fit from 1024px up 
 @media (min-width: 1024px) and (max-width: 1100px) {
   .nav-link-rhpl {
     font-size: 14.75px !important;
@@ -324,6 +324,29 @@ body, html {
   }
 }
 @media (min-width: 1101px) and (max-width: 1379px) {
+  .nav-link-rhpl {
+    font-size: 16px !important;
+  }
+}  */
+
+
+/* Smaller laptops (1024px–1379px): wrap multi-word links onto 2 balanced lines */
+@media (min-width: 1024px) and (max-width: 1379px) {
+  .nav-link-rhpl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width:min-content;
+    min-height: 2.5em;
+    line-height: 1.2;
+    white-space: normal;
+    font-size: 15px !important;
+    letter-spacing: 0.01em;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1379px) {
   .nav-link-rhpl {
     font-size: 16px !important;
   }
