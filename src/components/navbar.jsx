@@ -90,7 +90,7 @@ border-[#d6dbe3]/70 py-2 shadow-[0_2px_10px_rgba(15,23,42,0.16)] border-b z-50">
 
 
         <NavLink to="/" onClick={handleLinkClick} className="flex items-center shrink-0">
-          <img src={logo} alt="RHPL Logo" className="h-8 xl:h-10 w-auto max-w-full object-contain" />
+          <img src={logo} alt="RHPL Logo" className="h-7 xl:h-8 2xl:h-10 w-auto max-w-full object-contain" />
         </NavLink>
 
 
