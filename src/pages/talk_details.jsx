@@ -1,40 +1,31 @@
-
-
 import React, { useEffect } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
-import ReactMarkdown from "react-markdown";
-import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
+import MathText from "../components/MathText";
 import { talks, scheduleHierarchy } from "../data/talks";
 import { trackBTalks, trackBSchedule } from "../data/trackBTalks";
 import { posters } from "../data/posters";
- 
+
 const FSTTCS_2026_URL = "https://www.fsttcs.org.in/2026/";
- 
+
 // Temporary: force Abstract and References to show "TBA" for every talk,
 // regardless of what the data contains. Set to false to show real entries again.
-const FORCE_TBA_ABSTRACT_AND_REFERENCES = true;
- 
+const FORCE_TBA_ABSTRACT_AND_REFERENCES = false;
+
 const normalize = (str = "") =>
   str
     .toLowerCase()
     .replace(/[^a-z0-9]/g, "")
     .trim();
- 
+
 const isFsttcs26 = (label = "") => /fsttcs\s*'?26/i.test(label);
- 
+
 const isPlaceholderAbstract = (text = "") =>
   !text ||
   !text.trim() ||
   text.trim().toLowerCase() === "tba" ||
   text.trim().toLowerCase().startsWith("abstract to be added");
- 
-const normalizeLatexText = (text = "") =>
-  text
-    .replace(/\\emph\{([^}]*)\}/g, "*$1*")
-    .replace(/\\textbf\{([^}]*)\}/g, "**$1**")
-    .replace(/\\texttt\{([^}]*)\}/g, "`$1`");
- 
+
+
 const formatDoiUrl = (doi = "") => {
   const clean = String(doi).trim();
   if (!clean || clean.toUpperCase() === "NA") return "";
@@ -42,7 +33,7 @@ const formatDoiUrl = (doi = "") => {
   const stripped = clean.replace(/^doi[:/]\s*/i, "");
   return `https://doi.org/${stripped}`;
 };
- 
+
 // Finds the scheduled slot for a talk. Matches by ID first; only if no ID
 // matches does it fall back to the title (so several talks still titled "TBA",
 // like the invited talks, never pick up each other's date and time).
@@ -86,74 +77,74 @@ const findInSchedule = (hierarchies, talkId, targetTitle) =>
   ) ||
   (targetTitle && targetTitle !== "tba"
     ? searchSchedule(
-        hierarchies,
-        (x) => x.title && normalize(x.title) === targetTitle
-      )
+      hierarchies,
+      (x) => x.title && normalize(x.title) === targetTitle
+    )
     : null);
- 
+console.log("NEW talk_details loaded");
 const TalkDetails = () => {
   const { talkId } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
- 
+
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       window.scrollTo({ top: 300, left: 0, behavior: "auto" });
     });
     return () => cancelAnimationFrame(frame);
   }, [location.key]);
- 
+
   const fromProposals = location.state?.from === "proposals";
- 
+
   // 1. Look up the talk or poster by ID (title as a fallback)
   const allRecords = [...talks, ...trackBTalks, ...posters];
   const talkRecord =
     allRecords.find((t) => t.id && normalize(t.id) === normalize(talkId)) ||
     allRecords.find((t) => t.title && normalize(t.title) === normalize(talkId));
   const targetTitle = normalize(talkRecord?.title || talkId);
- 
+
   // 2. Look up scheduled slot in scheduleHierarchy or trackBSchedule
   const scheduleMatch = findInSchedule(
     [scheduleHierarchy, trackBSchedule],
     talkId,
     targetTitle
   );
- 
+
   // Resolve abstract, treating placeholder text as "TBA"
   const resolvedAbstract = FORCE_TBA_ABSTRACT_AND_REFERENCES
     ? "TBA"
     : !isPlaceholderAbstract(talkRecord?.abstract)
-    ? talkRecord.abstract
-    : "TBA";
- 
+      ? talkRecord.abstract
+      : "TBA";
+
   // 3. Merge record + schedule slot into one talk object
   const talk =
     talkRecord || scheduleMatch
       ? {
-          id: talkRecord?.id || talkId,
-          title: talkRecord?.title || "Talk Details",
-          speaker: talkRecord?.speaker || talkRecord?.presenter || "TBA",
-          affiliation: talkRecord?.affiliation || "TBA",
-          type: talkRecord?.type,
-          abstract: resolvedAbstract,
-          publishedAt: talkRecord?.publishedAt,
-          publicationUrl:
-            talkRecord?.publicationUrl ||
-            (isFsttcs26(talkRecord?.publishedAt) ? FSTTCS_2026_URL : ""),
-          publications: talkRecord?.publications || [],
-          references: FORCE_TBA_ABSTRACT_AND_REFERENCES
-            ? ["TBA"]
-            : Array.isArray(talkRecord?.references) &&
-              talkRecord.references.length > 0
+        id: talkRecord?.id || talkId,
+        title: talkRecord?.title || "Talk Details",
+        speaker: talkRecord?.speaker || talkRecord?.presenter || "TBA",
+        affiliation: talkRecord?.affiliation || "TBA",
+        type: talkRecord?.type,
+        abstract: resolvedAbstract,
+        publishedAt: talkRecord?.publishedAt,
+        publicationUrl:
+          talkRecord?.publicationUrl ||
+          (isFsttcs26(talkRecord?.publishedAt) ? FSTTCS_2026_URL : ""),
+        publications: talkRecord?.publications || [],
+        references: FORCE_TBA_ABSTRACT_AND_REFERENCES
+          ? ["TBA"]
+          : Array.isArray(talkRecord?.references) &&
+            talkRecord.references.length > 0
             ? talkRecord.references
             : ["TBA"],
-          dateLabel: scheduleMatch?.dateLabel || talkRecord?.dateLabel,
-          time: scheduleMatch?.time || talkRecord?.time,
-          venue: scheduleMatch?.venue || talkRecord?.venue || "IIT Delhi",
-          theme: scheduleMatch?.theme || talkRecord?.theme,
-        }
+        dateLabel: scheduleMatch?.dateLabel || talkRecord?.dateLabel,
+        time: scheduleMatch?.time || talkRecord?.time,
+        venue: scheduleMatch?.venue || talkRecord?.venue || "IIT Delhi",
+        theme: scheduleMatch?.theme || talkRecord?.theme,
+      }
       : null;
- 
+
   const handleBack = () => {
     if (window.history.length > 1) {
       navigate(-1);
@@ -161,93 +152,93 @@ const TalkDetails = () => {
       navigate(fromProposals ? "/accepted_proposals" : "/schedule");
     }
   };
- 
+
   if (!talk) {
     return (
-<main className="content">
-<div className="contain px-6 py-8 sm:px-10 sm:py-10 paraLink">
-<h1>Talk Not Found</h1>
-<hr className="border-black pb-4" />
-<p>
+      <main className="content">
+        <div className="contain px-6 py-8 sm:px-10 sm:py-10 paraLink">
+          <h1>Talk Not Found</h1>
+          <hr className="border-black pb-4" />
+          <p>
             The requested presentation could not be found. Return to the{" "}
-<button
+            <button
               type="button"
               onClick={handleBack}
               className="underline text-[#0e6ba8] cursor-pointer bg-transparent border-0 p-0"
->
+            >
               {fromProposals ? "Accepted Proposals" : "Workshop Schedule"}
-</button>
+            </button>
             .
-</p>
-</div>
-</main>
+          </p>
+        </div>
+      </main>
     );
   }
- 
+
   const resolvedPubUrl =
     talk.publicationUrl || (isFsttcs26(talk.publishedAt) ? FSTTCS_2026_URL : "");
- 
+
   const validReferences = (talk.references || []).filter(
     (ref) => !(typeof ref === "string" && ref.trim().toUpperCase() === "TBA")
   );
- 
+
   return (
-<main className="content">
-<div className="contain px-4 py-6 sm:px-10 sm:py-8 paraLink">
-<div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-<button
+    <main className="content">
+      <div className="contain px-4 py-6 sm:px-10 sm:py-8 paraLink">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <button
             type="button"
             onClick={handleBack}
             className="text-base font-semibold hover:underline inline-flex items-center gap-1.5 text-[#0e6ba8] cursor-pointer bg-transparent border-0 p-0"
->
+          >
             ← {fromProposals ? "Back to Accepted Proposals" : "Back to Schedule"}
-</button>
-</div>
- 
+          </button>
+        </div>
+
         <h1>{talk.title}</h1>
-<hr className="border-black pb-4" />
- 
+        <hr className="border-black pb-4" />
+
         {/* Metadata Grid */}
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-b border-gray-200 text-base mb-6 leading-relaxed">
-<div>
-<span className="font-bold text-[#06152c]">Time & Date: </span>
-<span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-b border-gray-200 text-base mb-6 leading-relaxed">
+          <div>
+            <span className="font-bold text-[#06152c]">Time & Date: </span>
+            <span>
               {talk.time || "TBA"}
               {talk.dateLabel ? ` | ${talk.dateLabel}` : ""}
-</span>
-</div>
-<div>
-<span className="font-bold text-[#06152c]">Venue: </span>
-<span>{talk.venue || "IIT Delhi"}</span>
-</div>
-<div>
-<span className="font-bold text-[#06152c]">Presenter: </span>
-<span>{talk.speaker}</span>
-</div>
-<div>
-<span className="font-bold text-[#06152c]">Affiliation: </span>
-<span>{talk.affiliation}</span>
-</div>
+            </span>
+          </div>
+          <div>
+            <span className="font-bold text-[#06152c]">Venue: </span>
+            <span>{talk.venue || "IIT Delhi"}</span>
+          </div>
+          <div>
+            <span className="font-bold text-[#06152c]">Presenter: </span>
+            <span>{talk.speaker}</span>
+          </div>
+          <div>
+            <span className="font-bold text-[#06152c]">Affiliation: </span>
+            <span>{talk.affiliation}</span>
+          </div>
           {talk.theme && (
-<div>
-<span className="font-bold text-[#06152c]">Theme: </span>
-<span className="text-[#0e6ba8] font-semibold">{talk.theme}</span>
-</div>
+            <div>
+              <span className="font-bold text-[#06152c]">Theme: </span>
+              <span className="text-[#0e6ba8] font-semibold">{talk.theme}</span>
+            </div>
           )}
           {talk.type && (
-<div>
-<span className="font-bold text-[#06152c]">Format: </span>
-<span>{talk.type}</span>
-</div>
+            <div>
+              <span className="font-bold text-[#06152c]">Format: </span>
+              <span>{talk.type}</span>
+            </div>
           )}
           {talk.publishedAt && (
-<div>
-<span className="font-bold text-[#06152c]">Publication: </span>
-<span className="font-medium">
+            <div>
+              <span className="font-bold text-[#06152c]">Publication: </span>
+              <span className="font-medium">
                 {talk.publications?.length > 0 ? (
                   talk.publications.map((pub, index) => (
-<React.Fragment key={index}>
-<a
+                    <React.Fragment key={index}>
+                      <a
                         href={
                           pub.url ||
                           (isFsttcs26(pub.name) ? FSTTCS_2026_URL : "#")
@@ -255,61 +246,59 @@ const TalkDetails = () => {
                         target="_blank"
                         rel="noreferrer"
                         className="underline"
->
+                      >
                         {pub.name}
-</a>
+                      </a>
                       {index < talk.publications.length - 1 && ", "}
-</React.Fragment>
+                    </React.Fragment>
                   ))
                 ) : Array.isArray(talk.publicationUrl) ? (
                   talk.publicationUrl.map((pub, index) => (
-<React.Fragment key={index}>
-<a
+                    <React.Fragment key={index}>
+                      <a
                         href={pub.url}
                         target="_blank"
                         rel="noreferrer"
                         className="underline"
->
+                      >
                         {pub.name}
-</a>
+                      </a>
                       {index < talk.publicationUrl.length - 1 && ", "}
-</React.Fragment>
+                    </React.Fragment>
                   ))
                 ) : resolvedPubUrl ? (
-<a
+                  <a
                     href={resolvedPubUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="underline"
->
+                  >
                     {talk.publishedAt}
-</a>
+                  </a>
                 ) : (
                   talk.publishedAt
                 )}
-</span>
-</div>
+              </span>
+            </div>
           )}
-</div>
- 
+        </div>
+
         {/* Abstract with LaTeX support */}
-<div className="mb-6">
-<h2 className="mb-2">Abstract</h2>
-<div className="space-y-3 leading-relaxed">
-<ReactMarkdown
-              remarkPlugins={[remarkMath]}
-              rehypePlugins={[[rehypeKatex, { strict: false }]]}
->
-              {normalizeLatexText(talk.abstract || "TBA")}
-</ReactMarkdown>
-</div>
-</div>
- 
+        <div className="mb-6">
+          <h2 className="mb-2">Abstract</h2>
+          <div className="space-y-3 leading-relaxed text-justify">
+
+
+            <MathText>{talk.abstract || "TBA"}</MathText>
+
+          </div>
+        </div>
+
         {/* References */}
-<div className="mb-6">
-<h2 className="mb-2">References</h2>
+        <div className="mb-6">
+          <h2 className="mb-2">References</h2>
           {validReferences.length > 0 ? (
-<ul className="list-none pl-0 space-y-2 leading-relaxed">
+            <ul className="list-none pl-0 space-y-2 leading-relaxed">
               {validReferences.map((ref, idx) => {
                 if (typeof ref === "string") {
                   return <li key={idx}>{ref}</li>;
@@ -318,36 +307,36 @@ const TalkDetails = () => {
                 const venueName =
                   ref.venue && ref.venue.toUpperCase() !== "NA" ? ref.venue : "";
                 return (
-<li key={ref.id ?? idx}>
+                  <li key={ref.id ?? idx}>
                     {ref.id != null && (
-<span className="font-semibold mr-1.5">[{ref.id}]</span>
+                      <span className="font-semibold mr-1.5">[{ref.id}]</span>
                     )}
                     {ref.authors && <span>{ref.authors}. </span>}
                     {ref.title && <span className="italic">{ref.title}. </span>}
                     {venueName && <span>{venueName}</span>}
                     {ref.year ? <span> ({ref.year}). </span> : <span>. </span>}
                     {doiHref && (
-<a
+                      <a
                         href={doiHref}
                         target="_blank"
                         rel="noreferrer"
                         className="underline break-all"
->
+                      >
                         {ref.doi || ref.url}
-</a>
+                      </a>
                     )}
-</li>
+                  </li>
                 );
               })}
-</ul>
+            </ul>
           ) : (
-<p className="leading-relaxed">TBA</p>
+            <p className="leading-relaxed">TBA</p>
           )}
-</div>
-</div>
-</main>
+        </div>
+      </div>
+    </main>
   );
 };
- 
+
 export default TalkDetails;
 
