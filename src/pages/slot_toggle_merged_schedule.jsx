@@ -37,6 +37,15 @@ const PanelUsersIcon = ({ className = "w-5 h-5 text-[#ea580c] shrink-0" }) => (
         <path d="M16 3.13a4 4 0 0 1 0 7.75" />
     </svg>
 );
+const SleekMicIcon = ({ className = "w-5 h-5 text-[#0e6ba8] shrink-0" }) => (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth="1.8"
+        strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+        <rect x="9" y="2" width="6" height="12" rx="3" />
+        <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+        <path d="M12 18v4" />
+        <path d="M8 22h8" />
+    </svg>
+);
 
 const SunsetIcon = () => (
     <svg
@@ -319,56 +328,57 @@ const Schedule = () => {
             );
         }
 
-        // --- 4. Keynotes ---
-        if (rhplItem.category === "keynote") {
-            return (
-                <div
-                    key={rhplItem.id}
-                    className="bg-white rounded-xl border border-slate-200/90 border-l-[4px] border-l-[#0e6ba8] p-4 sm:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-md transition-all duration-200"
-                >
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-2">
-                        <div className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-4 flex-1 min-w-0">
-                            <span className="font-mono sm:font-sans font-bold text-[#06152c] text-sm sm:text-base whitespace-nowrap pt-0.5">
-                                {rhplItem.time}
-                            </span>
-                            <span className="hidden sm:inline-block w-[1px] h-5 bg-slate-300 mt-1"></span>
-                            <div className="flex-1 min-w-0">
-                                <h3
-                                    className="font-serif text-lg sm:text-xl font-semibold text-[#06152c] leading-snug"
-                                    style={{ fontFamily: "'Libre Caslon Text', Georgia, serif" }}
-                                >
-                                    {rhplItem.title}
-                                </h3>
-                                {rhplItem.speaker && (
-                                    <p className="text-base text-slate-700 mt-2 font-normal leading-relaxed">
-                                        {rhplItem.speaker}
-                                    </p>
-                                )}
-                            </div>
-                        </div>
-                        <div className="flex flex-wrap sm:flex-col sm:items-end items-center gap-2 shrink-0">
-                            {rhplItem.track && (
-                                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 border border-amber-300 shadow-xs">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0"></span>
-                                    {rhplItem.track}
-                                </span>
-                            )}
-                            {rhplItem.venue && (
-                                <div className="text-xs sm:text-sm text-slate-500 flex items-center gap-1.5 pt-0.5">
-                                    <SleekPinIcon />
-                                    <span>{rhplItem.venue}</span>
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                </div>
-            );
-        }
+        // // --- 4. Keynotes ---
+        // if (rhplItem.category === "keynote") {
+        //     return (
+        //         <div
+        //             key={rhplItem.id}
+        //             className="bg-white rounded-xl border border-slate-200/90 border-l-[4px] border-l-[#0e6ba8] p-4 sm:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-md transition-all duration-200"
+        //         >
+        //             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-2">
+        //                 <div className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-4 flex-1 min-w-0">
+        //                     <span className="font-mono sm:font-sans font-bold text-[#06152c] text-sm sm:text-base whitespace-nowrap pt-0.5">
+        //                         {rhplItem.time}
+        //                     </span>
+        //                     <span className="hidden sm:inline-block w-[1px] h-5 bg-slate-300 mt-1"></span>
+        //                     <div className="flex-1 min-w-0">
+        //                         <h3
+        //                             className="font-serif text-lg sm:text-xl font-semibold text-[#06152c] leading-snug"
+        //                             style={{ fontFamily: "'Libre Caslon Text', Georgia, serif" }}
+        //                         >
+        //                             {rhplItem.title}
+        //                         </h3>
+        //                         {rhplItem.speaker && (
+        //                             <p className="text-base text-slate-700 mt-2 font-normal leading-relaxed">
+        //                                 {rhplItem.speaker}
+        //                             </p>
+        //                         )}
+        //                     </div>
+        //                 </div>
+        //                 <div className="flex flex-wrap sm:flex-col sm:items-end items-center gap-2 shrink-0">
+        //                     {rhplItem.track && (
+        //                         <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 border border-amber-300 shadow-xs">
+        //                             <span className="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0"></span>
+        //                             {rhplItem.track}
+        //                         </span>
+        //                     )}
+        //                     {rhplItem.venue && (
+        //                         <div className="text-xs sm:text-sm text-slate-500 flex items-center gap-1.5 pt-0.5">
+        //                             <SleekPinIcon />
+        //                             <span>{rhplItem.venue}</span>
+        //                         </div>
+        //                     )}
+        //                 </div>
+        //             </div>
+        //         </div>
+        //     );
+        // }
 
         // --- 5. Main Session & Panel Card ---
         const rhplRange = parseTimeRange(rhplItem.time);
         const parallelTrackB =
-            (rhplRange &&
+            (rhplItem.category !== "keynote" &&
+                rhplRange &&
                 trackBByDay[activeDayId]?.find(
                     (tb) =>
                         tb._range &&
@@ -381,6 +391,8 @@ const Schedule = () => {
 
         const activeItem = isShowingTrackB ? parallelTrackB : rhplItem;
         const isPanel = activeItem.category === "panel";
+        const isKeynote = activeItem.category === "keynote";
+
 
         // Detect blended sessions ("Track B in RHPL" or "RHPL in Track B")
         const trackText = (activeItem.track || "").toLowerCase();
@@ -391,24 +403,26 @@ const Schedule = () => {
             (isTrackBInRhpl || isRhplInTrackB || trackText.includes("blended"));
 
         // Blue theme for Track B content: toggled to Track B, or a "Track B in RHPL" blended card
-        const useBlueTheme = isShowingTrackB || isTrackBInRhpl;
+        const useBlueTheme = isShowingTrackB || isTrackBInRhpl || isKeynote;
 
         // Left pill label in the top strip
         const leftStripLabel = hasParallel
             ? "Parallel Sessions"
-            : isBlended
+            : isBlended || isKeynote
                 ? "Unified Session"
                 : isPanel
                     ? "Panel Session"
                     : "Workshop Session";
 
         // Right pill label for non-parallel cards (defaults to "RHPL")
-        const singleTrackLabel = isTrackBInRhpl
-            ? "Track B"
-            : isRhplInTrackB
-                ? "RHPL"
-                : activeItem.track?.trim() || "RHPL";
-                
+        const singleTrackLabel = isKeynote
+            ? activeItem.track?.trim() || "FSTTCS"
+            : isTrackBInRhpl
+                ? "Track B"
+                : isRhplInTrackB
+                    ? "RHPL"
+                    : activeItem.track?.trim() || "RHPL";
+
         const cardSurfaceClass = useBlueTheme
             ? "bg-white border-slate-200/90 border-l-[#0e6ba8]"
             : "bg-white border-slate-200/90 border-l-[#ea580c]";
@@ -618,8 +632,8 @@ const Schedule = () => {
                                 return (
                                     <div
                                         key={subTalk.id}
-                                        className={`flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 min-w-0 group ${idx > 0 ? "pt-4 sm:pt-1" : "pt-0.5"
-                                            }`}
+                                        className={`flex flex-col sm:flex-row ${isKeynote ? "sm:items-center" : "sm:items-start"} gap-2 sm:gap-4 min-w-0 group ${idx > 0 ? "pt-4 sm:pt-1" : "pt-0.5"}`}
+
                                     >
                                         {/* Left Column: Panel Icon OR Timestamp (stacks on top on mobile) */}
                                         {isPanel ? (
@@ -634,7 +648,15 @@ const Schedule = () => {
                                                     </span>
                                                 </div>
                                             </div>
+                                        ) : isKeynote ? (
+                                            <div className="flex items-center sm:justify-center sm:w-[6.5rem] shrink-0" title="Invited Talk">
+                                                <div className="inline-flex items-center gap-2 px-2.5 py-1 sm:p-1.5 rounded-lg bg-sky-50/90 border border-sky-200/80">
+                                                    <SleekMicIcon />
+                                                    <span className="sm:hidden text-xs font-semibold text-[#0e6ba8]">Invited Talk</span>
+                                                </div>
+                                            </div>
                                         ) : (
+
                                             subTalk.time && (
                                                 <div className="flex items-center sm:block sm:w-[6.5rem] shrink-0">
                                                     <span className="font-mono text-xs sm:text-sm font-semibold text-[#0e6ba8] whitespace-nowrap px-2 py-0.5 bg-blue-50/80 border border-blue-100 sm:border-0 sm:px-0 sm:py-0 sm:bg-transparent rounded">
@@ -740,7 +762,7 @@ const Schedule = () => {
                     >
                         FSTTCS 2026.
                     </a>{" "}
-                    Some of its sessions will run in parallel with Track B of the conference, while others will run in unified Track B + RHPL sessions. The former type of sessions are labelled "Parallel Sessions" in (the top left of) the session cards below. The latter are labelled "Unified Sessions" with the additional label in (the top right of) the session cards, of the event (Track B/RHPL) in which the talks of the session have been accepted. 
+                    Some of its sessions will run in parallel with Track B of the conference, while others will run in unified Track B + RHPL sessions. The former type of sessions are labelled "Parallel Sessions" in (the top left of) the session cards below. The latter are labelled "Unified Sessions" with the additional label in (the top right of) the session cards, of the event (Track B/RHPL) in which the talks of the session have been accepted.
                     {/* Click on any talk title to view its details, including the talk abstract and the publication details. Since the workshop features talks on both published works as well as unpublished works, each talk below is annotated accordingly with the publication venue (to the right of the talk title) if the talk is based on a published work, and "New Ideas" if the talk is based on unpublished work. */}
                 </p>
 

@@ -45,19 +45,13 @@ const scheduleLayout = [
             category: "keynote",
             time: "09:00 – 10:00",
             title: "FSTTCS Invited talk",
+            chair: "TBA",
+            chairWebsite: "",
             venue: "TBA",
+            track: "FSTTCS",
+            talkIds: ["d1-invited-1"],
+            times: ["09:00 – 10:00"],
           },
-          // Example in scheduleLayout inside src/data/talks.js
-          // {
-          //   id: "day-1-slot-1",
-          //   category: "keynote",
-          //   time: "09:00 – 10:00",
-          //   title: "Actual Invited Talk Title Here",
-          //   speaker: "Speaker Name",
-          //   affiliation: "Speaker Institution / Affiliation",
-          //   track: "FSTTCS", // Optional: defaults to "FSTTCS" in the top-right pill if omitted
-          //   venue: "TBA",
-          // },
           {
             id: "day-1-slot-2",
             category: "break",
@@ -105,7 +99,12 @@ const scheduleLayout = [
             category: "keynote",
             time: "14:00 – 15:00",
             title: "FSTTCS Invited talk",
+            chair: "TBA",
+            chairWebsite: "",
             venue: "TBA",
+            track: "FSTTCS",
+            talkIds: ["d1-invited-2"],
+            times: ["14:00 – 15:00"],
           },
           {
             id: "day-1-slot-8",
@@ -164,7 +163,12 @@ const scheduleLayout = [
             category: "keynote",
             time: "09:00 – 10:00",
             title: "FSTTCS Invited talk",
+            chair: "TBA",
+            chairWebsite: "",
             venue: "TBA",
+            track: "FSTTCS",
+            talkIds: ["d2-invited-1"],
+            times: ["09:00 – 10:00"],
           },
           {
             id: "day-2-slot-2",
@@ -192,19 +196,12 @@ const scheduleLayout = [
             venue: "TBA",
             chair: "TBA",
             chairWebsite: "TBA",
-            talkIds: [
-              
-              "d1-c1-talk-2",
+            talkIds: ["d1-c1-talk-2",
               "d2-c2-talk-3",
-              "d3-c3-talk-3",
-              
-            ],
-            times: [
-              
-              "11:35 – 12:55",
-              "12:55 – 12:15",
-              "12:15 – 12:30",
-            ],
+              "d3-c3-talk-3",],
+            times: [ "11:35 – 11:55",
+              "11:55 – 12:10",
+              "12:10 – 12:25",],
           },
         ],
       },
@@ -217,7 +214,12 @@ const scheduleLayout = [
             category: "keynote",
             time: "14:00 – 15:00",
             title: "FSTTCS Invited talk",
+            chair: "TBA",
+            chairWebsite: "",
             venue: "TBA",
+            track: "FSTTCS",
+            talkIds: ["d2-invited-2"],
+            times: ["14:00 – 15:00"],
           },
           {
             id: "day-2-slot-7",
@@ -256,7 +258,9 @@ const scheduleLayout = [
                 affiliation: "IIT Hyderabad",
               },
             ],
-            times: [undefined],
+            times: [
+              undefined,
+            ],
           },
           {
             id: "day-2-slot-10",
@@ -299,7 +303,12 @@ const scheduleLayout = [
             category: "keynote",
             time: "09:00 – 10:00",
             title: "FSTTCS Invited talk",
+            chair: "TBA",
+            chairWebsite: "",
             venue: "TBA",
+            track: "FSTTCS",
+            talkIds: ["d3-invited-1"],
+            times: ["09:00 – 10:00"],
           },
           {
             id: "day-3-slot-2",
@@ -342,7 +351,12 @@ const scheduleLayout = [
             category: "keynote",
             time: "14:00 – 15:00",
             title: "FSTTCS Invited talk",
+            chair: "TBA",
+            chairWebsite: "",
             venue: "TBA",
+            track: "FSTTCS",
+            talkIds: ["d3-invited-2"],
+            times: ["14:00 – 15:00"],
           },
           {
             id: "day-3-slot-7",
@@ -359,18 +373,8 @@ const scheduleLayout = [
             venue: "TBA",
             chair: "TBA",
             chairWebsite: "TBA",
-            talkIds: [
-              "d3-ct-talk-1",
-              "d3-ct-talk-2",
-              "d3-ct-talk-3",
-              "d3-ct-talk-4",
-            ],
-            times: [
-              "15:30 – 15:45",
-              "15:45 – 16:00",
-              "16:00 – 16:15",
-              "16:15 – 16:30",
-            ],
+            talkIds: ["d3-ct-talk-1", "d3-ct-talk-2", "d3-ct-talk-3", "d3-ct-talk-4"],
+            times: ["15:30 – 15:45", "15:45 – 16:00", "16:00 – 16:15", "16:15 – 16:30"],
           },
           {
             id: "day-3-slot-9",
@@ -407,7 +411,11 @@ const scheduleLayout = [
 // ==========================================
 // 2. GENERATED EXPORTS (don't edit; same shape as before)
 // ==========================================
-const built = buildSchedule(scheduleLayout, talkCatalog, "talks.js");
+const built = buildSchedule(
+  scheduleLayout,
+   talkCatalog,
+  "talks.js"
+);
 export const scheduleHierarchy = built.schedule;
 export const talks = built.talks;
-console.log("new talks.js loaded");
+

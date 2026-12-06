@@ -1,3 +1,5 @@
+
+
 import React, { useEffect } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
@@ -41,16 +43,16 @@ const formatDoiUrl = (doi = "") => {
   return `https://doi.org/${stripped}`;
 };
  
-const findInSchedule = (hierarchies, talkId, targetTitle) => {
+// Finds the scheduled slot for a talk. Matches by ID first; only if no ID
+// matches does it fall back to the title (so several talks still titled "TBA",
+// like the invited talks, never pick up each other's date and time).
+const searchSchedule = (hierarchies, matches) => {
   for (const hierarchy of hierarchies) {
     if (!Array.isArray(hierarchy)) continue;
     for (const day of hierarchy) {
       for (const block of day.blocks || []) {
         for (const item of block.items || []) {
-          if (
-            (item.id && normalize(item.id) === normalize(talkId)) ||
-            (item.title && normalize(item.title) === targetTitle)
-          ) {
+          if (matches(item)) {
             return {
               dateLabel: day.date,
               time: item.time,
@@ -60,10 +62,7 @@ const findInSchedule = (hierarchies, talkId, targetTitle) => {
           }
           if (item.talks && Array.isArray(item.talks)) {
             for (const st of item.talks) {
-              if (
-                (st.id && normalize(st.id) === normalize(talkId)) ||
-                (st.title && normalize(st.title) === targetTitle)
-              ) {
+              if (matches(st)) {
                 return {
                   dateLabel: day.date,
                   time: st.time || item.time,
@@ -79,6 +78,18 @@ const findInSchedule = (hierarchies, talkId, targetTitle) => {
   }
   return null;
 };
+
+const findInSchedule = (hierarchies, talkId, targetTitle) =>
+  searchSchedule(
+    hierarchies,
+    (x) => x.id && normalize(x.id) === normalize(talkId)
+  ) ||
+  (targetTitle && targetTitle !== "tba"
+    ? searchSchedule(
+        hierarchies,
+        (x) => x.title && normalize(x.title) === targetTitle
+      )
+    : null);
  
 const TalkDetails = () => {
   const { talkId } = useParams();
@@ -339,3 +350,4 @@ const TalkDetails = () => {
 };
  
 export default TalkDetails;
+

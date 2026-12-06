@@ -24,7 +24,8 @@ export const talkCatalog = {
     ],
   },
   "d2-c2-talk-2": {
-    title: "PolyUFC: Polyhedral Compilation Meets Roofline Analysis for Uncore Frequency Capping",
+    title:
+      "PolyUFC: Polyhedral Compilation Meets Roofline Analysis for Uncore Frequency Capping",
     type: "Talk",
     presenter: "Nilesh Shah",
     speaker: "Nilesh Shah",
@@ -39,7 +40,8 @@ export const talkCatalog = {
     ],
   },
   "d1-c1-talk-3": {
-    title: "CPerfSmith: A Randomized C Program Generator for Performance-Oriented Compiler Testing",
+    title:
+      "CPerfSmith: A Randomized C Program Generator for Performance-Oriented Compiler Testing",
     type: "Talk",
     presenter: "Ruchi Kumari",
     speaker: "Ruchi Kumari",
@@ -54,11 +56,13 @@ export const talkCatalog = {
     ],
   },
   "d1-pa2-talk-1": {
-    title: "Yaksha-Prashna: Bridging the Semantic Gap in eBPF Bytecode Analysis and Diagnostics",
+    title:
+      "Yaksha-Prashna: Bridging the Semantic Gap in eBPF Bytecode Analysis and Diagnostics",
     type: "Talk",
     presenter: "Animesh Singh",
     speaker: "Animesh Singh",
-    authors: "Ramakrishna Upadrasta, S. VenkataKeerthy, Praveen Tammana, Sayandeep Sen, Palanivel Kodeswaran, Theophilus A. Benson, Pragna Mamidipaka, R V B R N Aaseesh, K Shiv Kumar, Animesh Singh",
+    authors:
+      "Ramakrishna Upadrasta, S. VenkataKeerthy, Praveen Tammana, Sayandeep Sen, Palanivel Kodeswaran, Theophilus A. Benson, Pragna Mamidipaka, R V B R N Aaseesh, K Shiv Kumar, Animesh Singh",
     affiliation: "IIT Hyderabad",
     venue: "TBA",
     publishedAt: "CO-NEXT '26",
@@ -88,7 +92,8 @@ export const talkCatalog = {
     type: "Talk",
     presenter: "Bharti Chimdyalwar",
     speaker: "Bharti Chimdyalwar",
-    authors: "Priyanka Darke, Sahil Sulakhe, Abhishek Londhe, Supratik Chakraborty",
+    authors:
+      "Priyanka Darke, Sahil Sulakhe, Abhishek Londhe, Supratik Chakraborty",
     affiliation: "TCS Research",
     venue: "TBA",
     publishedAt: "ICECCS '26",
@@ -113,7 +118,8 @@ export const talkCatalog = {
     references: [],
   },
   "d1-fv-talk-2": {
-    title: "CEGAR-Based Verification of Temporal Properties of Infinite-State Systems",
+    title:
+      "CEGAR-Based Verification of Temporal Properties of Infinite-State Systems",
     type: "Talk",
     showOnAcceptedPage: false,
     presenter: "Alvin George, Deepak D'Souza and Pavithra Prabhakar",
@@ -158,7 +164,8 @@ export const talkCatalog = {
     type: "Talk",
     presenter: "T V H Prathamesh",
     speaker: "T V H Prathamesh",
-    authors: "Akhilesh Balaji, Shashank Pandey, T.V.H. Prathamesh, Kshitij Salunke, Aalok Thakkar",
+    authors:
+      "Akhilesh Balaji, Shashank Pandey, T.V.H. Prathamesh, Kshitij Salunke, Aalok Thakkar",
     affiliation: "Krea University",
     venue: "TBA",
     publishedAt: "Unpublished",
@@ -171,7 +178,8 @@ export const talkCatalog = {
     type: "Talk",
     presenter: "Abhishek Uppar",
     speaker: "Abhishek Uppar",
-    authors: "Abhishek Uppar, Omar Muhammad, Sumanth Prabhu, Deepak D'Souza, P. Madhusudhan, Adithya Murali",
+    authors:
+      "Abhishek Uppar, Omar Muhammad, Sumanth Prabhu, Deepak D'Souza, P. Madhusudhan, Adithya Murali",
     affiliation: "IISc, Bengaluru",
     venue: "TBA",
     publishedAt: "PLDI '26",
@@ -197,7 +205,8 @@ export const talkCatalog = {
     ],
   },
   "d1-pa1-talk-1": {
-    title: "Strategy-Based Verification of Java Programs: From Benchmark Success to Practical Scale",
+    title:
+      "Strategy-Based Verification of Java Programs: From Benchmark Success to Practical Scale",
     type: "Talk",
     presenter: "Priyanka Darke",
     speaker: "Priyanka Darke",
@@ -205,7 +214,8 @@ export const talkCatalog = {
     affiliation: "TCS Research",
     venue: "TBA",
     publishedAt: "APSEC '26",
-    publicationUrl: "https://conf.researchr.org/details/apsec-2026/apsec-2026-software-engineering-in-practices/19/On-Strategy-Based-Verification-of-Java-Programs",
+    publicationUrl:
+      "https://conf.researchr.org/details/apsec-2026/apsec-2026-software-engineering-in-practices/19/On-Strategy-Based-Verification-of-Java-Programs",
     abstract: "Abstract to be added once confirmed.",
     references: [
       "Chimdyalwar, B., Darke, P., Sulakhe, S., & Alladawar, M. (2026). On strategy-based verification of Java programs. APSEC.",
@@ -225,7 +235,8 @@ export const talkCatalog = {
   //   references: [],
   // },
   "d3-c3-talk-2": {
-    title: "Topology-Only Nodes: Compressing Dependency Graphs for Query-Based Incremental Compilation",
+    title:
+      "Topology-Only Nodes: Compressing Dependency Graphs for Query-Based Incremental Compilation",
     type: "Talk",
     presenter: "Tymoteusz Kucharek",
     speaker: "Tymoteusz Kucharek",
@@ -238,7 +249,8 @@ export const talkCatalog = {
     references: [],
   },
   "d3-c3-talk-3": {
-    title: "JITTune: Static Analysis Guided Adaptive Optimization for Java Runtimes",
+    title:
+      "JITTune: Static Analysis Guided Adaptive Optimization for Java Runtimes",
     type: "Talk",
     presenter: "Aditya Anand",
     speaker: "Aditya Anand",
@@ -251,7 +263,8 @@ export const talkCatalog = {
     references: [],
   },
   "d2-c2-talk-3": {
-    title: "Where Should Test-Time Compute Go for LLVM Bug Repair? A Verifier-First Study on a Compiler Build Farm",
+    title:
+      "Where Should Test-Time Compute Go for LLVM Bug Repair? A Verifier-First Study on a Compiler Build Farm",
     type: "Talk",
     presenter: "Ashutosh Pandey",
     speaker: "Ashutosh Pandey",
@@ -294,11 +307,13 @@ export const talkCatalog = {
     ],
   },
   "d2-c2-talk-1": {
-    title: "Beyond Java 6: Reviving Reflection-Aware Static Analysis for Modern JVMs",
+    title:
+      "Beyond Java 6: Reviving Reflection-Aware Static Analysis for Modern JVMs",
     type: "Talk",
     presenter: "Gauravsingh Sisodia",
     speaker: "Gauravsingh Sisodia",
-    authors: "Poorna Teja Pasala, Aditya Anand, Gauravsingh Sisodia, Manas Thakur",
+    authors:
+      "Poorna Teja Pasala, Aditya Anand, Gauravsingh Sisodia, Manas Thakur",
     affiliation: "Sardar Patel Institute of Technology",
     venue: "TBA",
     publishedAt: "VMIL '26",
@@ -313,18 +328,21 @@ export const talkCatalog = {
     type: "Talk",
     presenter: "Raveendra Kumar Medicherla",
     speaker: "Raveendra Kumar Medicherla",
-    authors: "Aishwarya Malvade, Raveendra Kumar Medicherla, Shrishti Pradhan, Manasi Patwardhan",
+    authors:
+      "Aishwarya Malvade, Raveendra Kumar Medicherla, Shrishti Pradhan, Manasi Patwardhan",
     affiliation: "TCS Research",
     venue: "TBA",
     publishedAt: "ICSME '26",
-    publicationUrl: "https://conf.researchr.org/details/icsme-2026/icsme-2026-nier/6/PolySlice-Towards-LLM-Agents-for-Program-Slicing-of-Heterogeneous-Code-Repository",
+    publicationUrl:
+      "https://conf.researchr.org/details/icsme-2026/icsme-2026-nier/6/PolySlice-Towards-LLM-Agents-for-Program-Slicing-of-Heterogeneous-Code-Repository",
     abstract: "Abstract to be added once confirmed.",
     references: [
       "PolySlice: Towards LLM Agents for Program Slicing of Heterogeneous Code Repository. ICSME 2026, ERA track.",
     ],
   },
   "d1-pa1-talk-3": {
-    title: "Selective Value-Object Inlining using Hybrid Static and Dynamic Analysis",
+    title:
+      "Selective Value-Object Inlining using Hybrid Static and Dynamic Analysis",
     type: "Talk",
     presenter: "Arjun H Kumar",
     speaker: "Arjun H Kumar",
@@ -343,7 +361,8 @@ export const talkCatalog = {
     type: "Talk",
     presenter: "Ravindra Metta",
     speaker: "Ravindra Metta",
-    authors: "Hrishikesh Karmarkar, Ravindra Metta, Kumar Madhukar, Supratik Chakraborty and Samarjit Chakraborty",
+    authors:
+      "Hrishikesh Karmarkar, Ravindra Metta, Kumar Madhukar, Supratik Chakraborty and Samarjit Chakraborty",
     affiliation: "TCS Research",
     venue: "TBA",
     publishedAt: "SPIN '26 (Best Paper)",
@@ -357,7 +376,8 @@ export const talkCatalog = {
     title: "Anvil: An HDL for Safer Yet Expressive Hardware Design",
     type: "Talk",
     presenter: "Aditya Ranjan Jha",
-    authors: "Jason Zhijingcheng Yu, Aditya Ranjan Jha, Umang Mathur, Trevor E. Carlson and Prateek Saxena",
+    authors:
+      "Jason Zhijingcheng Yu, Aditya Ranjan Jha, Umang Mathur, Trevor E. Carlson and Prateek Saxena",
     affiliation: "National University of Singapore",
     venue: "TBA",
     publishedAt: "ASPLOS '26, LATTE '26",
@@ -382,14 +402,18 @@ export const talkCatalog = {
       },
     ],
     abstract: "Abstract to be added once confirmed.",
-    references: ["Anvil: An HDL for Safer Yet Expressive Hardware Design. ASPLOS 2026."],
+    references: [
+      "Anvil: An HDL for Safer Yet Expressive Hardware Design. ASPLOS 2026.",
+    ],
   },
   "d3-vp-talk-3": {
-    title: "LLM-Assisted Unsatisfiability Proofs for Satisfiability Modulo Theories, Oracles, and Natural Language",
+    title:
+      "LLM-Assisted Unsatisfiability Proofs for Satisfiability Modulo Theories, Oracles, and Natural Language",
     type: "Talk",
     presenter: "Sumit Lahiri",
     speaker: "Sumit Lahiri",
-    authors: "Gourav Takhar, Sumit Lahiri, Pankaj Kumar Kalita and Subhajit Roy",
+    authors:
+      "Gourav Takhar, Sumit Lahiri, Pankaj Kumar Kalita and Subhajit Roy",
     affiliation: "Qualcomm",
     venue: "TBA",
     publishedAt: "OOPSLA '26",
@@ -400,12 +424,14 @@ export const talkCatalog = {
     ],
   },
   "d3-ct-talk-1": {
-    title: "Systematic vs. Sampling-Based Dynamic Data Race Detection: RaceHunter, TSan, and KCSAN on an Industrial RTOS",
+    title:
+      "Systematic vs. Sampling-Based Dynamic Data Race Detection: RaceHunter, TSan, and KCSAN on an Industrial RTOS",
     type: "Talk",
     presenter: "Vadim Mutilin",
     speaker: "Vadim Mutilin",
     authors: "Evgeny Gerlits, Vadim Mutilin",
-    affiliation: "Ivannikov Institute for System Programming, Russian Academy of Sciences",
+    affiliation:
+      "Ivannikov Institute for System Programming, Russian Academy of Sciences",
     venue: "TBA",
     publishedAt: "Unpublished",
     publicationUrl: "",
@@ -415,7 +441,8 @@ export const talkCatalog = {
     ],
   },
   "d3-ct-talk-2": {
-    title: "A Dynamic Partial-Order Reduction Algorithm for Verifying Probabilistic Systems",
+    title:
+      "A Dynamic Partial-Order Reduction Algorithm for Verifying Probabilistic Systems",
     type: "Talk",
     presenter: "Arpan Bag",
     speaker: "Arpan Bag",
@@ -428,7 +455,8 @@ export const talkCatalog = {
     references: [],
   },
   "d3-ct-talk-3": {
-    title: "Detecting Linearizability Violations of Concurrent Libraries Under Weak Memory Models",
+    title:
+      "Detecting Linearizability Violations of Concurrent Libraries Under Weak Memory Models",
     type: "Talk",
     presenter: "Jay R Rathi",
     speaker: "Jay R Rathi",
@@ -451,10 +479,13 @@ export const talkCatalog = {
     publishedAt: "Unpublished",
     publicationUrl: "https://github.com/hotdocx/emdash",
     abstract: "Abstract to be added once confirmed.",
-    references: ["Innovations in Compiler Technology (IICT 2026) poster presentation."],
+    references: [
+      "Innovations in Compiler Technology (IICT 2026) poster presentation.",
+    ],
   },
   "d3-ct-talk-5": {
-    title: "Complexity of Consistency Testing for the Release-Acquire Semantics",
+    title:
+      "Complexity of Consistency Testing for the Release-Acquire Semantics",
     type: "Talk",
     presenter: "Sanchari Sil",
     speaker: "Sanchari Sil",
@@ -462,14 +493,16 @@ export const talkCatalog = {
     affiliation: "Chennai Mathematical Institute",
     venue: "TBA",
     publishedAt: "FM '26",
-    publicationUrl: "https://link.springer.com/chapter/10.1007/978-3-032-26220-2_12",
+    publicationUrl:
+      "https://link.springer.com/chapter/10.1007/978-3-032-26220-2_12",
     abstract: "Abstract to be added once confirmed.",
     references: [
       "R Govind, S Krishna, Sanchari Sil, B Srivathsan. Complexity of Consistency Testing for the Release-Acquire Semantics. FM '26.",
     ],
   },
   "d3-ct-talk-6": {
-    title: "The Complexity of Coverability-Like Problems in Elementary Object Systems",
+    title:
+      "The Complexity of Coverability-Like Problems in Elementary Object Systems",
     type: "Talk",
     presenter: "Tephilla Prince",
     speaker: "Tephilla Prince",
@@ -482,5 +515,78 @@ export const talkCatalog = {
     references: [
       "Nets-Within-Nets Through the Lens of Data Nets, Reachability Problems 2025.",
     ],
+  },
+  // ---- FSTTCS invited talks ----
+  "d1-invited-1": {
+    // Day 1, 09:00
+    title: "TBA",
+    type: "FSTTCS Invited Talk",
+    speaker: "",
+    presenter: "",
+    affiliation: "",
+    venue: "TBA",
+    abstract: "Abstract to be added once confirmed.",
+    references: [],
+    showOnAcceptedPage: false,
+  },
+  "d1-invited-2": {
+    // Day 1, 14:00
+    title: "TBA",
+    type: "FSTTCS Invited Talk",
+    speaker: "",
+    presenter: "",
+    affiliation: "",
+    venue: "TBA",
+    abstract: "Abstract to be added once confirmed.",
+    references: [],
+    showOnAcceptedPage: false,
+  },
+  "d2-invited-1": {
+    // Day 2, 09:00
+    title: "TBA",
+    type: "FSTTCS Invited Talk",
+    speaker: "",
+    presenter: "",
+    affiliation: "",
+    venue: "TBA",
+    abstract: "Abstract to be added once confirmed.",
+    references: [],
+    showOnAcceptedPage: false,
+  },
+  "d2-invited-2": {
+    // Day 2, 14:00
+    title: "TBA",
+    type: "FSTTCS Invited Talk",
+    speaker: "",
+    presenter: "",
+    affiliation: "",
+    venue: "TBA",
+    abstract: "Abstract to be added once confirmed.",
+    references: [],
+    showOnAcceptedPage: false,
+  },
+  "d3-invited-1": {
+    // Day 3, 09:00
+    title: "TBA",
+    type: "FSTTCS Invited Talk",
+    speaker: "",
+    presenter: "",
+    affiliation: "",
+    venue: "TBA",
+    abstract: "Abstract to be added once confirmed.",
+    references: [],
+    showOnAcceptedPage: false,
+  },
+  "d3-invited-2": {
+    // Day 3, 14:00
+    title: "TBA",
+    type: "FSTTCS Invited Talk",
+    speaker: "",
+    presenter: "",
+    affiliation: "",
+    venue: "TBA",
+    abstract: "Abstract to be added once confirmed.",
+    references: [],
+    showOnAcceptedPage: false,
   },
 };
