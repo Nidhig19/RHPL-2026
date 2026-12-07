@@ -4,7 +4,7 @@ import MathText from "../components/MathText";
 import { talks, scheduleHierarchy } from "../data/talks";
 import { trackBTalks, trackBSchedule } from "../data/trackBTalks";
 import { posters } from "../data/posters";
-
+import AddToCalendar from "./add_to_calendar";
 const FSTTCS_2026_URL = "https://www.fsttcs.org.in/2026/";
 
 // Temporary: force Abstract and References to show "TBA" for every talk,
@@ -193,6 +193,7 @@ const TalkDetails = () => {
           >
             ← {fromProposals ? "Back to Accepted Proposals" : "Back to Schedule"}
           </button>
+          {/* <AddToCalendar talk={talk} /> */}
         </div>
 
         <h1>{talk.title}</h1>
@@ -287,10 +288,7 @@ const TalkDetails = () => {
         <div className="mb-6">
           <h2 className="mb-2">Abstract</h2>
           <div className="space-y-3 leading-relaxed text-justify">
-
-
             <MathText>{talk.abstract || "TBA"}</MathText>
-
           </div>
         </div>
 

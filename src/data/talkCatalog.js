@@ -18,9 +18,21 @@ export const talkCatalog = {
     venue: "TBA",
     publishedAt: "OOPSLA '26",
     publicationUrl: "https://doi.org/10.1145/3798273",
-    abstract: "Abstract to be added once confirmed.",
+    abstract:
+      "Static analysis of JavaScript remains notoriously difficult due to the language’s dynamically typed nature, unconventional scoping rules, and pervasive side effects. Unlike mature infrastructures such as LLVM for C/C++ or Soot for Java, comparable frameworks for JavaScript are fragmented and limited in scope. In this paper, we introduce IRIDIUM, a first-of-its-kind framework to statically optimize JavaScript programs. IRIDIUM systematically lowers JavaScript into a structured intermediate representation (called IRI) that models bindings, environments, and control flow explicitly. The resultant expressiveness enables more predictable analyses and transformations, ranging from dataflow tracking to optimization passes to executable code generation for existing runtimes, that are otherwise hindered by the language’s complexity. By bridging the gap between JavaScript’s surface syntax and the requirements of static analysis, IRIDIUM, thus, lays the foundation for a new generation of tools that can reason effectively about modern JavaScript applications.",
     references: [
-      // "Meetesh Kalpesh Mehta et al. 2026. IRIDIUM: A Framework for Statically Optimizing JavaScript Programs. Proc. ACM Program. Lang. 10, OOPSLA1.",
+      {
+        id: 1,
+        type: "Journal article",
+        title:
+          "IRIDIUM: A Framework for Statically Optimizing JavaScript Programs",
+        authors:
+          "Meetesh Kalpesh Mehta, Anirudh Garg, Aneeket Yadav, and Manas Thakur",
+        venue:
+          "Proceedings of the ACM on Programming Languages (PACMPL), Vol. 10, Issue OOPSLA1, Article 165, pp. 1–27",
+        year: 2026,
+        doi: "10.1145/3798273",
+      },
     ],
   },
   "d2-c2-talk-2": {
@@ -61,9 +73,18 @@ export const talkCatalog = {
     venue: "TBA",
     publishedAt: "CC '26",
     publicationUrl: "https://doi.org/10.1145/3771775.3786271",
-    abstract: "Abstract to be added once confirmed.",
+    abstract:
+      "Software testing is a critical stage in the software development lifecycle, ensuring that programs behave correctly and reliably across diverse environments. Unlike general software testing, compiler testing requires well-structured input programs that systematically exercise the compiler's various optimization passes, since incomplete coverage can easily mask critical issues. Currently, a range of techniques exists for compiler testing, including differential testing, fuzzing, slicing, sanitizers, and formal methods based validation tools. While these methods are effective at detecting compiler crashes, undefined behavior, or general correctness bugs, they are largely inadequate for systematically evaluating compiler optimizations. Tools like Csmith[1] have pioneered random program generation for compiler testing, but they lack precise control over program structure, which is critical when the goal is to stress specific optimization passes or identify performance regressions. To address this limitation, we developed CPerfSmith, an extension of Csmith[1] that provides fine-grained control over code constructs, enabling targeted generation of programs that exercise particular compiler optimizations. Through our experiments, was CPerfSmith able to generate over 100 programs exhibiting significant runtime differences across industry-standard C compilers (GCC, Clang, and AOCC). Furthermore, we successfully created more than 30 test cases that revealed significant performance regressions between two subsequent release versions of Clang, demonstrating the tool's ability to detect missing or improperly applied optimizations.",
     references: [
-      // "Yashwanth Boda et al. 2026. CPerfSmith: A Randomized C Program Generator for Compiler Testing. CC '26.",
+      {
+        id: 1,
+        type: "Conference paper",
+        title: "Finding and understanding bugs in C compilers",
+        authors: "Xuejun Yang, Yang Chen, Eric Eide, and John Regehr",
+        venue: "",
+        year: "",
+        doi: "",
+      },
     ],
   },
   "d1-pa2-talk-1": {
@@ -147,6 +168,7 @@ export const talkCatalog = {
     publishedAt: "FSTTCS'26",
     publicationUrl: "https://www.fsttcs.org.in/2026/",
     abstract: "Abstract to be added once confirmed.",
+    // abstract: " We introduce and study pattern-based tree transformations. As an illustrating example, consider a source pattern (x ⋅ y) + (x ⋅ z) and a target pattern x ⋅ (y + z) as a pair. This source pattern matches any expression e of the form (e₁ ⋅ e₂) + (e₁ ⋅ e₃) (by substituting x with e₁, y with e₂, and z with e₃) and the pair transforms it into the expression e₁ ⋅ (e₂ + e₃) as dictated by the target pattern. Note that in this example, the set of expressions that match the source pattern is not a regular tree language. We propose a model of tree transformations given by a finite representation of a (possibly infinite) set of such (source pattern, target pattern) pairs. The expressive power of this model comes at the cost of undecidability of checking equivalence. Nevertheless, we show that the type-checking problem is decidable for our model of pattern-based tree transformations. The type-checking problem asks whether applying a given transformation to trees having a given regular property (type) preserves the property. Our decision procedure is by a reduction to the emptiness problem of alternating tree automata. ",
     references: [],
   },
   "d1-fv-talk-2": {
@@ -162,6 +184,7 @@ export const talkCatalog = {
     publishedAt: "FSTTCS'26",
     publicationUrl: "https://www.fsttcs.org.in/2026/",
     abstract: "Abstract to be added once confirmed.",
+    // abstract:" We consider the problem of verifying linear-time temporal properties, specifically liveness properties, of discrete-time systems with real-valued state spaces. We present a counter-example guided abstraction refinement (CEGAR) based technique for this setting, which uses novel validation and refinement algorithms based on the notion of recurrent sets. Experimental evaluation of the approach shows the technique to be effective in both proving and falsifying temporal properties, and competitive with state-of-the-art verification tools in this space. "
     references: [],
   },
   "d1-fv-talk-3": {
@@ -176,6 +199,7 @@ export const talkCatalog = {
     publishedAt: "FSTTCS'26",
     publicationUrl: "https://www.fsttcs.org.in/2026/",
     abstract: "Abstract to be added once confirmed.",
+    // abstract:" We present Dirof, a cooperative verification technique for arithmetic-overflow analysis of C programs. The difficulty in many overflow instances is not merely reaching an arithmetic operation, but reaching it with rare operand values that may have to be preserved across many loop iterations. Bounded model checking is bit-precise and can prove absence of overflow when unwinding is sufficient, but deep witnesses couple input discovery with long symbolic traversals. Concrete execution traverses such prefixes cheaply, but needs guidance to find the input pattern that exposes the overflow. Dirof separates these obligations. It first performs standard bounded model checking with arithmetic-overflow and unwinding assertions. When this phase is inconclusive, Dirof uses a finite, type-specific overflow-seeking input encoding to synthesize a compact input prefix; the prefix is then replayed concretely under runtime overflow checks. Thus an OVERFLOW report is backed either by a bounded counterexample or by concrete sanitizer replay, a NO_OVERFLOW report is backed by sufficient unwinding, and remaining cases are reported conservatively as UNKNOWN. We instantiate Dirof using CBMC and Clang. On 3,680 SV-COMP arithmetic-overflow benchmarks under the same experimental setup, Dirof detects overflows in 3,667 benchmarks compared with 3,556 for CBMC alone, while reducing total runtime by about 3.6×."
     references: [],
   },
   "d2-v-talk-3": {
@@ -252,9 +276,19 @@ export const talkCatalog = {
     venue: "TBA",
     publishedAt: "RTSS '26",
     publicationUrl: "https://2026.rtss.org/program/program/",
-    abstract: "Abstract to be added once confirmed.",
+    abstract:
+      "Worst-case execution-time (WCET) analysis seeks to establish safe timing bounds, but a bound alone does not indicate how difficult it is to reach worst-case timing through testing. We introduce *timing-region density*: the fraction of valuations in a finite analysis domain whose modeled execution time meets or exceeds a chosen threshold. At the maximum modeled execution time, this is *WCET density*; under uniform sampling, it is the per-test probability of attaining that maximum. We formulate its computation as projected model counting over timing-annotated C programs. Preliminary experiments, checked against independently derived exact counts, reveal WCET densities of $1/4$ and $2^{-100}$ in two benchmarks, a difference of more than 29 orders of magnitude. A larger decoder case exposes current scalability and domain-modeling limitations. The talk will explain the counting formulation, relate density to testing effort, and examine why program reductions must preserve the multiplicities of input classes to support quantitative timing analysis.",
     references: [
-      // "Work-in-Progress: How Hard Is WCET to Hit? Quantifying WCET Input-Space Density. RTSS 2026.",
+      {
+        id: 1,
+        type: "Work-in-Progress / Brief Presentation",
+        title:
+          "Work-in-Progress: How Hard Is WCET to Hit? Quantifying WCET Input-Space Density",
+        authors: "R. Metta",
+        venue: "RTSS 2026 Brief Presentations (Camera-ready manuscript)",
+        year: 2026,
+        doi: "",
+      },
     ],
   },
   "d1-pa1-talk-1": {
@@ -269,24 +303,31 @@ export const talkCatalog = {
     publishedAt: "APSEC '26",
     publicationUrl:
       "https://conf.researchr.org/details/apsec-2026/apsec-2026-software-engineering-in-practices/19/On-Strategy-Based-Verification-of-Java-Programs",
-    abstract: "Abstract to be added once confirmed.",
+    abstract:
+      "Formal verification offers strong correctness guarantees, yet no single verification technique can handle the diversity of real-world programs. For Java, verifier performance varies widely with program structure and language features such as reflection, string libraries, floating-point arithmetic and recursion, making the choice of an effective verifier difficult. Portfolio-based verification with machine-learning-driven strategy prediction has proven effective for C [1], but remains largely unexplored for Java. \n\nWe present VeriAbsJ, a hybrid portfolio-based Java verifier that predicts program-specific verification strategies, i.e., orderings of verifiers by their expected suitability for an input program. Its portfolio comprises four complementary verifiers from SV-COMP 2025: MLB, JBMC, Java-Ranger and JayHorn. From the strengths and weaknesses of these tools, we derive eleven boolean program features, the first feature set designed for Java strategy prediction. Instead of heavyweight language-specific static analysis, VeriAbsJ uses a Large Language Model to extract these syntactic and semantic features. To remain precise and scalable on large applications, extraction proceeds class by class, traversing class dependencies breadth-first and querying only for features not yet detected. A pre-trained neural network maps the feature vector to effectiveness scores that determine the order in which verifiers are executed [2].\n\nOn 424 Java benchmarks from SV-COMP 2025 and 2026, VeriAbsJ verifies 343 programs (80.9%), against 229 (54%) for the best standalone verifiers, a 26.9% improvement. The predicted strategies place the successful verifier first for 230 programs and never require the fourth-ranked verifier. VeriAbsJ marginally outperforms a parallel portfolio baseline with fewer incorrect results, and LLM-based feature extraction incurs lower overhead than static analysis using Soot. However, on five real-world Java applications, none of the academic verifiers succeeded off the shelf; they exhausted resources or reported tool errors, revealing a significant gap between benchmark success and industrial readiness.\n\nTo bridge this gap, we engineer a sound, multi-tiered verification strategy that combines bounded model checking using JBMC with statically computed loop bounds, output abstraction of loops, and function-level abstraction. These over-approximating abstractions, well established for C, extend naturally to Java. Across 10,291 assertions in the five applications, the strategy resolves 96.7%, proving 9,945 assertions valid and detecting 13 errors. Our findings show that better strategy prediction alone does not make Java verifiers practical; scaling verification to real-world software requires combining verifiers with sound program abstractions.",
     references: [
-      // "Chimdyalwar, B., Darke, P., Sulakhe, S., & Alladawar, M. (2026). On strategy-based verification of Java programs. APSEC.",
+      {
+        id: 1,
+        type: "Conference paper",
+        title: "The VeriAbs Tool Suite for Code Verification",
+        authors:
+          "Priyanka Darke, Bharti Chimdyalwar, R. Venkatesh, Supratik Chakraborty",
+        venue: "Automated Technology for Verification and Analysis (ATVA)",
+        year: 2024,
+        doi: "https://doi.org/10.1007/978-3-031-78709-6_3",
+      },
+      {
+        id: 2,
+        type: "Conference paper",
+        title: "On Strategy Based Verification of Java Programs",
+        authors:
+          "Bharti Chimdyalwar, Priyanka Darke, Sahil Sulakhe, Manoj Alladawar",
+        venue: "Asia-Pacific Software Engineering Conference (APSEC)",
+        year: 2026,
+        doi: "NA",
+      },
     ],
   },
-  // "d3-c3-talk-1": {
-  //   title: "CoS-SSA: SSA for Sparse Context-Sensitive Interprocedural Analysis and Optimization",
-  //   type: "Talk",
-  //   presenter: "Supriya Bhide",
-  //   speaker: "Supriya Bhide",
-  //   authors: "Supriya Bhide, Uday Khedker, Pritam M Gharat",
-  //   affiliation: "IIT Bombay",
-  //   venue: "TBA",
-  //   publishedAt: "Unpublished",
-  //   publicationUrl: "",
-  //   abstract: "Abstract to be added once confirmed.",
-  //   references: [],
-  // },
   "d3-c3-talk-2": {
     title:
       "Topology-Only Nodes: Compressing Dependency Graphs for Query-Based Incremental Compilation",
@@ -357,7 +398,8 @@ export const talkCatalog = {
     venue: "TBA",
     publishedAt: "Unpublished",
     publicationUrl: "",
-    abstract: "Abstract to be added once confirmed.",
+    abstract:
+      "A compiler team often has plenty of machines for building and testing, but only a limited budget for calls to frontier AI models. How should it spend that budget when using AI agents to fix LLVM bugs? We study this on 96 recent LLVM middle-end bugs from llvm-bench live. Four models wrote patches: Claude Opus 5.5 and Sonnet 5.5 (through Claude Code), and GPT-6 Luna and Sol (through Codex). In total we ran 1,149 agent sessions and 202 AI-reviewer calls. Every patch was checked by an independent verifier that rebuilds LLVM, runs the bug's reproducer (using alive2 for miscompilations) and runs LLVM's regression tests. The whole experiment ran in about three hours on a 1,600-core cluster and cost about $107 in Claude usage. We find four things. (1) The choice of model matters most. Opus fixes 60% of bugs on its first try; Luna fixes 32%. Adding Luna's patches to Opus's gains only 3 bugs, at twice the cost. (2) Nearly all patches apply and compile (93–99%). They fail later, at the reproducer or the tests, so every patch must actually be run. (3) An AI reviewer picks a working patch 84% of the time, against 66% for a random pick. Picking the most common kind of patch, which needs no AI call, reaches 76%. (4) Showing a model the test failures helps only when its patch was nearly right: on such near-misses, the fix rate rises from 24% to 41%. Full logs are no better than short summaries. On bugs that no model could fix, feedback fixed none of 18.",
     references: [],
   },
   "d2-mdp-talk-1": {
@@ -386,9 +428,30 @@ export const talkCatalog = {
     venue: "TBA",
     publishedAt: "CONCUR '26",
     publicationUrl: "https://doi.org/10.4230/LIPIcs.CONCUR.2026.36",
-    abstract: "Abstract to be added once confirmed.",
+    abstract:
+      "Given rationals $\\alpha$ and $\\beta$, the *sure-almost-sure* problem for an objective $\\varphi$ in a Markov decision process (MDP) asks if one can simultaneously ensure that all outcomes of the MDP have $\\varphi$-value at least $\\alpha$ (i.e., *sure $\\alpha$ satisfaction*), and with probability 1 the outcome has $\\varphi$-value at least $\\beta$ (i.e., *almost-sure $\\beta$ satisfaction*). The *sure-limit-sure* problem asks if for all $\\varepsilon > 0$, one can simultaneously ensure that all outcomes have $\\varphi$-value at least $\\alpha$, and with probability at least $1 - \\varepsilon$ the outcome has $\\varphi$-value at least $\\beta$. Moreover, if simultaneous satisfaction of objectives is possible, then one would also like to construct a strategy (for sure-almost-sure) or a family of strategies (for sure-limit-sure) that achieves this.\n\nIn this paper, we solve the sure-almost-sure and sure-limit-sure problems for *window mean-payoff objectives*. The window mean-payoff objective strengthens the standard mean-payoff objective by requiring that the average payoff of a finite window that slides over an infinite run be greater than a given threshold. We study two variants of window mean payoff; for both variants we show that sure-almost-sure problem and the sure-limit-sure problem are no harder than sure satisfaction and almost-sure satisfaction when considered separately for these objectives. The full version of this paper is available at [2].",
     references: [
-      // "Sure-almost-sure and Sure-limit-sure Window Mean Payoff in MDPs. CONCUR 2026.",
+      {
+        id: 1,
+        type: "Conference paper",
+        title:
+          "Sure-almost-sure and Sure-limit-sure Window Mean Payoff in Markov Decision Processes",
+        authors: "Gaba, P., Guha, S.",
+        venue:
+          "37th International Conference on Concurrency Theory (CONCUR 2026), LIPIcs",
+        year: 2026,
+        doi: "10.4230/LIPIcs.CONCUR.2026.36",
+      },
+      {
+        id: 2,
+        type: "Preprint",
+        title:
+          "Sure-almost-sure and Sure-limit-sure Window Mean Payoff in Markov Decision Processes",
+        authors: "Gaba, P., Guha, S.",
+        venue: "arXiv:2605.12191",
+        year: 2026,
+        doi: "https://arxiv.org/abs/2605.12191",
+      },
     ],
   },
   "d2-c2-talk-1": {
@@ -512,9 +575,20 @@ export const talkCatalog = {
     venue: "TBA",
     publishedAt: "SPIN '26 (Best Paper)",
     publicationUrl: "https://spin-web.github.io/SPIN2026/program",
-    abstract: "Abstract to be added once confirmed.",
+    abstract:
+      "A recurrent program state provides finite evidence of non-termination: if an execution returns to the same control location with the same program state, the intervening execution can repeat indefinitely. Exposing such recurrence can be difficult: it may require satisfying rare input conditions or traversing a long execution prefix. Symbolic techniques can struggle to reason over these prefixes, while execution-based techniques rarely generate the precise inputs that drive execution to recurrence. We present DIRNT, which separates test construction from recurrence detection. Bounded symbolic reasoning generates *recurrence-seeking tests* that steer execution away from loop exits; concrete replay then checks whether the same program state recurs at a loop head or recursive call site. This avoids a heavy symbolic encoding of recurrence while retaining execution-level evidence of non-termination. On 800 SV-COMP tasks and 49 tasks derived from real open-source software, DIRNT detects non-termination in 788 and 44 tasks, respectively, outperforming four leading non-termination checkers under identical resource limits. The talk will develop the central idea through a motivating example, explain the symbolic-guidance/concrete-validation interface, and discuss the broader potential of this division of labour for hybrid program analysis.",
     references: [
-      // "Recurrence-seeking Tests for Non-termination. 32nd International SPIN symposium on Model Checking of Software (SPIN 2026).",
+      {
+        id: 1,
+        type: "Conference paper",
+        title: "Recurrence-seeking Tests for Non-termination",
+        authors:
+          "Ravindra Metta, Hrishikesh Karmarkar, Kumar Madhukar, Supratik Chakraborty, and Samarjit Chakraborty",
+        venue:
+          "32nd International SPIN Symposium on Model Checking of Software (SPIN 2026)",
+        year: 2026,
+        doi: "",
+      },
     ],
   },
   "d3-vp-talk-1": {
@@ -749,9 +823,30 @@ export const talkCatalog = {
     publishedAt: "FM '26",
     publicationUrl:
       "https://link.springer.com/chapter/10.1007/978-3-032-26220-2_12",
-    abstract: "Abstract to be added once confirmed.",
+    abstract:
+      "Gibbons and Korach (1997) introduced the problem of “Verifying Sequential Consistency” (VSC): given an  observed sequence of reads and writes of a multi-threaded program, does there exist a sequentially consistent interleaving? The problem finds applications in testing shared-memory implementations, and in Dynamic Partial Order-Reduction (DPOR) algorithms. The problem is known to be NP-hard even when different syntactic parameters are bounded.\n\nThe talk will be about two extensions of the VSC problem. The first extension, the VSC-k problem, asks whether there is an SC execution with at most k preemptions. A motivation to study this problem involves empirical evidence suggesting that several bugs manifest within a few preemptive switches. The second extension, the VRA problem, extends VSC to Release-Acquire variants of C-11 memory model. Both the variants are in general NP-Complete. We shall discuss how bounding the number of writer-threads affects the complexity of these two problems.",
     references: [
-      // "R Govind, S Krishna, Sanchari Sil, B Srivathsan. Complexity of Consistency Testing for the Release-Acquire Semantics. FM '26.",
+      {
+        id: 1,
+        type: "Conference paper",
+        title:
+          "Complexity of Consistency Testing for the Release-Acquire Semantics",
+        authors:
+          "R. Govind (IMSc), S. Krishna (IIT Bombay), Sanchari Sil (CMI), B. Srivathsan (CMI))",
+        venue: "FM",
+        year: 2026,
+        doi: "10.1007/978-3-032-26220-2_12",
+      },
+      {
+        id: 2,
+        type: "Conference paper",
+        title: "Verifying Sequential Consistency under Bounded Preemptions",
+        authors:
+          "R. Govind (IMSc), S. Krishna (IIT Bombay), Sanchari Sil (CMI), B. Srivathsan (CMI))",
+        venue: "NETYS",
+        year: 2026,
+        doi: "10.48550/arXiv.2605.10625",
+      },
     ],
   },
   "d3-ct-talk-6": {
@@ -765,9 +860,18 @@ export const talkCatalog = {
     venue: "TBA",
     publishedAt: "RP '25",
     publicationUrl: "https://doi.org/10.1007/978-3-032-09524-4_11",
-    abstract: "Abstract to be added once confirmed.",
+    abstract:
+      "Elementary Object Systems (EOSs) are a model in the nets-within-nets (NWNs) paradigm, where tokens in turn can host standard Petri nets. We study the complexity of the reachability problem of EOSs when subjected to non-deterministic token losses. It is known that this problem is equivalent to the coverability problem with no lossiness of conservative EOSs (cEOSs). We precisely characterize cEOS coverability into the framework of data nets, whose tokens carry data from an infinite domain. Specifically, we show that cEOS coverability is equivalent to the coverability of an interesting fragment of data nets that extends beyond $\nu\text{PN}$ (featuring globally fresh name creation), yet remains less expressive than Unordered Data Nets (featuring lossy name creation as well as powerful forms of whole-place operations and broadcasts). This insight bridges two apparently orthogonal approaches to PN extensions, namely data nets and NWNs. At the same time, it enables us to analyze cEOS coverability taking advantage of known results on data nets. As a byproduct, we immediately get that the complexity of cEOS coverability lies between $\\mathbf{F}_{\\omega 2}$ and $\\mathbf{F}_{\\omega^\\omega}$, two classes beyond Primitive Recursive.",
     references: [
-      // "Nets-Within-Nets Through the Lens of Data Nets, Reachability Problems 2025.",
+      {
+        id: 1,
+        type: "Conference paper",
+        title: "Nets-Within-Nets Through the Lens of Data Nets",
+        authors: "",
+        venue: "Reachability Problems 2025",
+        year: 2025,
+        doi: "10.1007/978-3-032-09524-4_11",
+      },
     ],
   },
   // ---- FSTTCS invited talks ----

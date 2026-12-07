@@ -5,9 +5,15 @@ import AshishImage from "../images/Ashish.jpg";
 import SiddharthaImage from "../images/Siddhartha_linkedin.jpg";
 import RanjitImage from "../images/Ranjit.jpg";
 import SureshImage from "../images/Suresh_crop.jpg";
-
+import SanjivaImage from "../images/Sanjiva.jpg"
 // Panelist Data
 const panelists = [
+    {
+    name: "Siddhartha Gadgil",
+    affiliation: "IISc Bengaluru, India",
+    link: "https://math.iisc.ac.in/~gadgil/#",
+    image: SiddharthaImage,
+  },
   {
     name: "Suresh Jagannathan",
     affiliation: "Purdue University, USA",
@@ -17,17 +23,17 @@ const panelists = [
     image: SureshImage,
   },
   {
-    name: "Siddhartha Gadgil",
-    affiliation: "IISc Bengaluru, India",
-    link: "https://math.iisc.ac.in/~gadgil/#",
-    image: SiddharthaImage,
-  },
-  {
     name: "Ranjit Jhala",
     affiliation: "University of California, San Diego",
     link: "https://ranjitjhala.github.io/",
     image: RanjitImage,
   },
+  {
+      name: "Sanjiva Prasad",
+      affiliation: "IIT Delhi",
+      link: "https://www.cse.iitd.ac.in/~sanjiva/",
+      image: SanjivaImage,
+    },
 ];
 
 // Moderator Data
@@ -78,7 +84,7 @@ const Panel = () => {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(max(280px,calc((100%_-_1.25rem)/2)),1fr))] gap-4 sm:gap-5">
             {panelists.map((person, index) => (
               <div
                 key={index}
@@ -118,7 +124,7 @@ const Panel = () => {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(max(280px,calc((100%_-_1.25rem)/2)),1fr))] gap-4">
             <div className="group bg-orange-50/25 border border-orange-200/80 rounded-xl p-4 sm:p-4.5 flex items-center gap-4 hover:border-orange-300 hover:shadow-md transition-all duration-200">
               <img
                 src={moderator.image}

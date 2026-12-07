@@ -7,17 +7,23 @@ import AshishImage from "../images/Ashish.jpg";
 import SiddharthaImage from "../images/Siddhartha_linkedin.jpg";
 import RanjitImage from "../images/Ranjit.jpg";
 import SureshImage from "../images/Suresh_crop.jpg";
+import SanjivaImage from "../images/Sanjiva.jpg"
+import { scheduleHierarchy } from "../data/talks";
+
+const PANEL_ID = "day-2-slot-9";
+
+const panelDay = scheduleHierarchy.find(day =>
+  day.blocks?.some(block => block.items?.some(item => item.id === PANEL_ID))
+);
+
+const panelSlot = panelDay?.blocks
+  .flatMap(block => block.items ?? [])
+  .find(item => item.id === PANEL_ID);
+
+
 
 // Panelist Data
 const panelists = [
-  {
-    name: "Suresh Jagannathan",
-    affiliation: "Purdue University, USA",
-    link: "https://www.cs.purdue.edu/homes/suresh/",
-    // Shifts the crop slightly down so his collar is visible alongside his face
-    imgPosition: "center 25%",
-    image: SureshImage,
-  },
   {
     name: "Siddhartha Gadgil",
     affiliation: "IISc Bengaluru, India",
@@ -25,33 +31,41 @@ const panelists = [
     image: SiddharthaImage,
   },
   {
+    name: "Suresh Jagannathan",
+    affiliation: "Purdue University, USA",
+    link: "https://www.cs.purdue.edu/homes/suresh/",
+    // Nudges the crop down slightly so his collar is visible alongside his face
+    objectPosition: "center 25%",
+    image: SureshImage,
+  },
+  {
     name: "Ranjit Jhala",
     affiliation: "University of California, San Diego",
     link: "https://ranjitjhala.github.io/",
     image: RanjitImage,
   },
-  // TODO: 4th panelist – import their photo at the top, then fill this in
-  // {
-  //   name: "",
-  //   affiliation: "",
-  //   link: "",
-  //   image: FourthImage,
-  // },
+  {
+    name: "Sanjiva Prasad",
+    affiliation: "IIT Delhi",
+    link: "https://www.cse.iitd.ac.in/~sanjiva/",
+    image: SanjivaImage,
+  },
 ];
 
-// Fixed photo frame: every photo gets the same size and shape, whatever its original dimensions
-const photoFrame = {
-  width: "100%",
-  aspectRatio: "4 / 5",
-  overflow: "hidden",
-};
 
-// Compact grid: fixed-width cards packed left-to-right, wrapping only when the row is full
-const cardGrid = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fill, 200px)",
-  gap: "20px 24px",
-  justifyContent: "start",
+// Small inline icons (no extra dependencies)
+const Icon = ({ path }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+    strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5" aria-hidden="true">
+    {path}
+  </svg>
+);
+
+const icons = {
+  calendar: <Icon path={<><rect x="3" y="4.5" width="18" height="16" rx="2" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4" /></>} />,
+  clock: <Icon path={<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>} />,
+  pin: <Icon path={<><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></>} />,
+  layers: <Icon path={<><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></>} />,
 };
 
 // Moderator Data
@@ -62,10 +76,79 @@ const moderator = {
   image: AshishImage,
 };
 
+// Section heading with a coloured accent bar
+const SectionHeading = ({ color, children }) => (
+  <div className="flex items-center gap-2.5">
+    <span className="w-1 h-4 rounded-full inline-block" style={{ background: color }} />
+    <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600">
+      {children}
+    </h3>
+  </div>
+);
+
+// One person card: uniform card with a fixed 4:5 rounded-rectangle portrait,
+// so photos of different sizes and crops all line up neatly
+const PersonCard = ({ person, accent = "slate", badge }) => {
+  const isModerator = accent === "orange";
+  return (
+    <a
+      href={person.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`group flex flex-col items-center text-center bg-white rounded-2xl border p-2 pb-3 sm:p-3 sm:pb-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 ${
+        isModerator ? "border-orange-200 hover:border-orange-300" : "border-slate-200 hover:border-slate-300"
+      }`}
+    >
+      {/* Portrait: fixed 4:5 frame, rounded corners, soft inner border */}
+      <div className="relative w-full">
+        <div
+          className={`w-full aspect-[4/5] rounded-xl overflow-hidden ${
+            isModerator ? "bg-orange-50" : "bg-slate-100"
+          }`}
+        >
+          <img
+            src={person.image}
+            alt={person.name}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: person.objectPosition || "center 20%" }}
+            className="group-hover:scale-[1.03] transition-transform duration-300"
+            loading="lazy"
+          />
+        </div>
+        <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-black/5" />
+
+        {/* Badge sits centred on the bottom edge of the photo */}
+        {badge && (
+          <span className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-1/2 whitespace-nowrap text-[10px] font-bold uppercase tracking-wider text-white bg-[#ea580c] rounded-full px-3 py-1 shadow-sm ring-2 ring-white">
+            {badge}
+          </span>
+        )}
+      </div>
+
+      <p
+        className={`${badge ? "mt-5" : "mt-3"} font-bold text-[#06152c] text-sm sm:text-base lg:text-lg leading-snug underline underline-offset-3 transition-colors ${
+          isModerator
+            ? "decoration-orange-200 group-hover:text-[#ea580c]"
+            : "decoration-slate-300 group-hover:text-[#0e6ba8]"
+        }`}
+      >
+        {person.name}
+      </p>
+      <p className="text-xs sm:text-sm text-slate-600 mt-0.5 leading-snug">{person.affiliation}</p>
+    </a>
+  );
+};
+
 const Panel = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const details = [
+    { label: "Date", value: panelDay?.date || "TBA", icon: icons.calendar },
+    { label: "Time", value: panelSlot?.time || "TBA", icon: icons.clock },
+    { label: "Venue", value: panelSlot?.venue || "TBA", icon: icons.pin },
+    { label: "Track", value: "Unified Session", icon: icons.layers },
+  ];
 
   return (
     <main className="content">
@@ -76,16 +159,37 @@ const Panel = () => {
           <hr className="border-black pb-4" />
         </div>
 
+        {/* Event details: equal-width tiles. Compact 2x2 on phones (small inline icon,
+            tighter padding) so the theme stays near the top; 2x2 with icon boxes on
+            tablets and laptops; a single row of 4 on wide screens */}
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-2 sm:gap-3">
+          {details.map(({ label, value, icon }) => (
+            <div
+              key={label}
+              className="flex items-start sm:items-center gap-1.5 sm:gap-3 rounded-lg sm:rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 sm:px-3.5 sm:py-3"
+            >
+              {/* Phones: small icon, top-aligned with the label */}
+              <span className="sm:hidden flex-none mt-px text-[#0e6ba8] [&>svg]:w-3.5 [&>svg]:h-3.5">
+                {icon}
+              </span>
+              {/* Tablets and up: icon in a box */}
+              <span className="hidden sm:flex flex-none w-9 h-9 rounded-lg bg-white border border-slate-200 text-[#0e6ba8] items-center justify-center">
+                {icon}
+              </span>
+              {/* Label and value share one column, so the value lines up with the label text */}
+              <div className="min-w-0">
+                <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 leading-[14px] sm:leading-tight">
+                  {label}
+                </p>
+                <p className="mt-0.5 text-[13px] sm:text-base font-semibold text-[#06152c] leading-snug sm:whitespace-nowrap">{value}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
         {/* Theme Section */}
         <section className="space-y-3">
-          <div className="flex items-center gap-2.5">
-            <span className="w-1 h-4 bg-[#0e6ba8] rounded-full inline-block" />
-            <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600">
-              Theme
-            </h3>
-          </div>
-
-          {/* Full-width centered banner */}
+          <SectionHeading color="#0e6ba8">Theme</SectionHeading>
           <div className="w-full bg-gradient-to-r from-slate-50 via-sky-50/50 to-slate-50 border border-slate-200/90 rounded-xl px-6 py-5 sm:py-6 text-center shadow-2xs">
             <p className="text-xl sm:text-2xl font-bold text-[#06152c] tracking-tight leading-snug">
               Formal Verification in the Age of AI
@@ -95,74 +199,19 @@ const Panel = () => {
 
         {/* Panelists Section */}
         <section className="space-y-4">
-          <div className="flex items-center gap-2.5">
-            <span className="w-1 h-4 bg-[#0e1b38] rounded-full inline-block" />
-            <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600">
-              Panelists
-            </h3>
-          </div>
-
-          <div style={cardGrid}>
-            {panelists.map((person, index) => (
-              <a
-                key={index}
-                href={person.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col items-center text-center"
-              >
-                <div style={photoFrame} className="rounded-xl bg-slate-100 border border-slate-200 shadow-sm group-hover:shadow-md group-hover:border-slate-300 transition-all duration-200">
-                  <img
-                    src={person.image}
-                    alt={person.name}
-                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: person.imgPosition || "center top" }}
-                    className="group-hover:scale-[1.03] transition-transform duration-300"
-                    loading="lazy"
-                  />
-                </div>
-                <p className="mt-2 font-bold text-[#06152c] text-base sm:text-lg leading-snug underline decoration-slate-300 underline-offset-3 group-hover:text-[#0e6ba8] transition-colors">
-                  {person.name}
-                </p>
-                <p className="text-sm text-slate-600 mt-0.5 leading-snug">
-                  {person.affiliation}
-                </p>
-              </a>
+          <SectionHeading color="#0e1b38">Panelists</SectionHeading>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl">
+            {panelists.map((person) => (
+              <PersonCard key={person.name} person={person} />
             ))}
           </div>
         </section>
 
         {/* Panel Moderator Section */}
         <section className="space-y-4">
-          <div className="flex items-center gap-2.5">
-            <span className="w-1 h-4 bg-[#ea580c] rounded-full inline-block" />
-            <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600">
-              Panel Moderator
-            </h3>
-          </div>
-
-          <div style={cardGrid}>
-            <a
-              href={moderator.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col items-center text-center"
-            >
-              <div style={photoFrame} className="rounded-xl bg-orange-100/50 border border-orange-200/80 shadow-sm group-hover:shadow-md group-hover:border-orange-300 transition-all duration-200">
-                <img
-                  src={moderator.image}
-                  alt={moderator.name}
-                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }}
-                  className="group-hover:scale-[1.03] transition-transform duration-300"
-                  loading="lazy"
-                />
-              </div>
-              <p className="mt-2 font-bold text-[#06152c] text-base sm:text-lg leading-snug underline decoration-orange-200 underline-offset-3 group-hover:text-[#ea580c] transition-colors">
-                {moderator.name}
-              </p>
-              <p className="text-sm text-slate-600 mt-0.5 leading-snug">
-                {moderator.affiliation}
-              </p>
-            </a>
+          <SectionHeading color="#ea580c">Panel Moderator</SectionHeading>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl">
+            <PersonCard person={moderator} accent="orange" badge="Moderator" />
           </div>
         </section>
       </div>
