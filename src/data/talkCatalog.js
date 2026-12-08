@@ -11,7 +11,6 @@ export const talkCatalog = {
   "d1-c1-talk-2": {
     title: "IRIDIUM: A Framework for Statically Optimizing JavaScript Programs",
     type: "Talk",
-    presenter: "Manas Thakur",
     speaker: "Manas Thakur",
     authors: "Meetesh Kalpesh Mehta, Anirudh Garg, Aneeket Yadav, Manas Thakur",
     affiliation: "IIT Bombay",
@@ -39,7 +38,6 @@ export const talkCatalog = {
     title:
       "PolyUFC: Polyhedral Compilation Meets Roofline Analysis for Uncore Frequency Capping",
     type: "Talk",
-    presenter: "Nilesh Shah",
     speaker: "Nilesh Shah",
     authors: "Nilesh Shah, Ramakrishna Upadrasta",
     affiliation: "IIT Hyderabad",
@@ -66,7 +64,6 @@ export const talkCatalog = {
     title:
       "CPerfSmith: A Randomized C Program Generator for Performance-Oriented Compiler Testing",
     type: "Talk",
-    presenter: "Ruchi Kumari",
     speaker: "Ruchi Kumari",
     authors: "Yashwanth Boda, Abhijit Chunduri, Ruchi Kumari, Awanish Pandey",
     affiliation: "IIT Roorkee",
@@ -91,7 +88,6 @@ export const talkCatalog = {
     title:
       "Yaksha-Prashna: Bridging the Semantic Gap in eBPF Bytecode Analysis and Diagnostics",
     type: "Talk",
-    presenter: "Animesh Singh",
     speaker: "Animesh Singh",
     authors:
       "Ramakrishna Upadrasta, S. VenkataKeerthy, Praveen Tammana, Sayandeep Sen, Palanivel Kodeswaran, Theophilus A. Benson, Pragna Mamidipaka, R V B R N Aaseesh, K Shiv Kumar, Animesh Singh",
@@ -119,8 +115,8 @@ export const talkCatalog = {
   "d1-pa1-talk-2": {
     title: "Synergistic Program Analyzer",
     type: "Talk",
-    presenter: "Komondoor V Raghavan",
     speaker: "Komondoor V Raghavan",
+    speakerWebsite: "https://www.csa.iisc.ac.in/~raghavan/",
     authors: "Anshuman Dhuliya, Uday Khedker, Komondoor V Raghavan",
     affiliation: "IISc, Bengaluru",
     venue: "TBA",
@@ -143,7 +139,6 @@ export const talkCatalog = {
   "d2-v-talk-2": {
     title: "LLM-Assisted Object-Sensitive Pointer Analysis (LLM-OSPA)",
     type: "Talk",
-    presenter: "Bharti Chimdyalwar",
     speaker: "Bharti Chimdyalwar",
     authors:
       "Priyanka Darke, Sahil Sulakhe, Abhishek Londhe, Supratik Chakraborty",
@@ -151,61 +146,59 @@ export const talkCatalog = {
     venue: "TBA",
     publishedAt: "ICECCS '26",
     publicationUrl: "https://formal-analysis.com/iceccs/2026/",
-    abstract: "Abstract to be added once confirmed.",
+    abstract: "TBA",
     references: [
       // "Bharti Chimdyalwar et al. 30th International Conference on Engineering of Complex Computer Systems (ICECCS 2026).",
     ],
   },
   "d1-fv-talk-1": {
-    title: "Type-Checking for Pattern-Based Tree Transformations",
+    title: "A Simple Obligation to Metric Interval Temporal Logic",
     type: "Talk",
-    showOnAcceptedPage: false,
-    presenter: "C Aiswarya, Sahil Mhaskar and M. Praveen",
-    speaker: "C Aiswarya, Sahil Mhaskar and M. Praveen",
-    authors: "C Aiswarya, Sahil Mhaskar, M. Praveen",
-    affiliation: "Chennai Mathematical Institute",
+    speaker: "Patricia Bouyer, B Srivathsan and Vaishnavi Vishwanath",
+    authors: "Patricia Bouyer, B Srivathsan, Vaishnavi Vishwanath",
+    affiliation: "LMF, CNRS, France / CMI, India",
     venue: "TBA",
-    publishedAt: "FSTTCS'26",
+    publishedAt: "FSTTCS '26",
     publicationUrl: "https://www.fsttcs.org.in/2026/",
-    abstract: "Abstract to be added once confirmed.",
-    // abstract: " We introduce and study pattern-based tree transformations. As an illustrating example, consider a source pattern (x ⋅ y) + (x ⋅ z) and a target pattern x ⋅ (y + z) as a pair. This source pattern matches any expression e of the form (e₁ ⋅ e₂) + (e₁ ⋅ e₃) (by substituting x with e₁, y with e₂, and z with e₃) and the pair transforms it into the expression e₁ ⋅ (e₂ + e₃) as dictated by the target pattern. Note that in this example, the set of expressions that match the source pattern is not a regular tree language. We propose a model of tree transformations given by a finite representation of a (possibly infinite) set of such (source pattern, target pattern) pairs. The expressive power of this model comes at the cost of undecidability of checking equivalence. Nevertheless, we show that the type-checking problem is decidable for our model of pattern-based tree transformations. The type-checking problem asks whether applying a given transformation to trees having a given regular property (type) preserves the property. Our decision procedure is by a reduction to the emptiness problem of alternating tree automata. ",
-    references: [],
+    abstract: "TBA",
+    // abstract:
+    //   " Satisfiability of Metric Interval Temporal Logic (MITL) is a widely investigated subject. In this work, we present a new, and arguably simpler, approach for MITL satisfiability, based on an idea of tracking time-constrained obligations along a word. To check whether a Linear Temporal Logic (LTL) formula is true at a position of a word, it is natural to generate certain obligations that need to be satisfied at a later point. For instance, a 𝒰 b (with strict Until semantics) is true at position i if either b or the set {a, a 𝒰 b} is true at i+1. We enhance this idea in the context of MITL by introducing a notion of time inside these obligations. However, a naïve procedure could lead to more and more obligations getting generated along the word, with no bound on the number. We propose a simple mechanism to eliminate or merge redundant obligations. For MITL, this mechanism ensures that only a bounded number of obligations are maintained along the entire timed word. We develop this observation into a symbolic procedure for MITL satisfiability using regions. ",
+    references: ["TBA"],
   },
   "d1-fv-talk-2": {
     title:
       "CEGAR-Based Verification of Temporal Properties of Infinite-State Systems",
     type: "Talk",
     showOnAcceptedPage: false,
-    presenter: "Alvin George, Deepak D'Souza and Pavithra Prabhakar",
     speaker: "Alvin George, Deepak D'Souza and Pavithra Prabhakar",
     authors: "Alvin George, Deepak D'Souza, Pavithra Prabhakar",
     affiliation: "IISc, Bengaluru / Kansas State University, USA",
     venue: "TBA",
     publishedAt: "FSTTCS'26",
     publicationUrl: "https://www.fsttcs.org.in/2026/",
-    abstract: "Abstract to be added once confirmed.",
-    // abstract:" We consider the problem of verifying linear-time temporal properties, specifically liveness properties, of discrete-time systems with real-valued state spaces. We present a counter-example guided abstraction refinement (CEGAR) based technique for this setting, which uses novel validation and refinement algorithms based on the notion of recurrent sets. Experimental evaluation of the approach shows the technique to be effective in both proving and falsifying temporal properties, and competitive with state-of-the-art verification tools in this space. "
+    abstract: "TBA",
+    // abstract:
+    //   " We consider the problem of verifying linear-time temporal properties, specifically liveness properties, of discrete-time systems with real-valued state spaces. We present a counter-example guided abstraction refinement (CEGAR) based technique for this setting, which uses novel validation and refinement algorithms based on the notion of recurrent sets. Experimental evaluation of the approach shows the technique to be effective in both proving and falsifying temporal properties, and competitive with state-of-the-art verification tools in this space. ",
     references: [],
   },
   "d1-fv-talk-3": {
     title: "Cooperative Verification for Arithmetic Overflows",
     type: "Talk",
     showOnAcceptedPage: false,
-    presenter: "Ravindra Metta, Kumar Madhukar and Samarjit Chakraborty",
     speaker: "Ravindra Metta, Kumar Madhukar and Samarjit Chakraborty",
     authors: "Ravindra Metta, Kumar Madhukar, Samarjit Chakraborty",
     affiliation: "TCS Research / IIT Delhi / UNC Chapel Hill",
     venue: "TBA",
     publishedAt: "FSTTCS'26",
     publicationUrl: "https://www.fsttcs.org.in/2026/",
-    abstract: "Abstract to be added once confirmed.",
-    // abstract:" We present Dirof, a cooperative verification technique for arithmetic-overflow analysis of C programs. The difficulty in many overflow instances is not merely reaching an arithmetic operation, but reaching it with rare operand values that may have to be preserved across many loop iterations. Bounded model checking is bit-precise and can prove absence of overflow when unwinding is sufficient, but deep witnesses couple input discovery with long symbolic traversals. Concrete execution traverses such prefixes cheaply, but needs guidance to find the input pattern that exposes the overflow. Dirof separates these obligations. It first performs standard bounded model checking with arithmetic-overflow and unwinding assertions. When this phase is inconclusive, Dirof uses a finite, type-specific overflow-seeking input encoding to synthesize a compact input prefix; the prefix is then replayed concretely under runtime overflow checks. Thus an OVERFLOW report is backed either by a bounded counterexample or by concrete sanitizer replay, a NO_OVERFLOW report is backed by sufficient unwinding, and remaining cases are reported conservatively as UNKNOWN. We instantiate Dirof using CBMC and Clang. On 3,680 SV-COMP arithmetic-overflow benchmarks under the same experimental setup, Dirof detects overflows in 3,667 benchmarks compared with 3,556 for CBMC alone, while reducing total runtime by about 3.6×."
+    abstract: "TBA",
+    // abstract:
+    //   " We present Dirof, a cooperative verification technique for arithmetic-overflow analysis of C programs. The difficulty in many overflow instances is not merely reaching an arithmetic operation, but reaching it with rare operand values that may have to be preserved across many loop iterations. Bounded model checking is bit-precise and can prove absence of overflow when unwinding is sufficient, but deep witnesses couple input discovery with long symbolic traversals. Concrete execution traverses such prefixes cheaply, but needs guidance to find the input pattern that exposes the overflow. Dirof separates these obligations. It first performs standard bounded model checking with arithmetic-overflow and unwinding assertions. When this phase is inconclusive, Dirof uses a finite, type-specific overflow-seeking input encoding to synthesize a compact input prefix; the prefix is then replayed concretely under runtime overflow checks. Thus an OVERFLOW report is backed either by a bounded counterexample or by concrete sanitizer replay, a NO_OVERFLOW report is backed by sufficient unwinding, and remaining cases are reported conservatively as UNKNOWN. We instantiate Dirof using CBMC and Clang. On 3,680 SV-COMP arithmetic-overflow benchmarks under the same experimental setup, Dirof detects overflows in 3,667 benchmarks compared with 3,556 for CBMC alone, while reducing total runtime by about 3.6×.",
     references: [],
   },
   "d2-v-talk-3": {
     title: "On the Cryptographic High-Assurance of ML-KEM",
     type: "Talk",
-    presenter: "Shashi Kant Pandey",
     speaker: "Shashi Kant Pandey",
     authors: "Shashi Kant Pandey, Varsha Jarali",
     affiliation: "SETS, Chennai",
@@ -229,7 +222,6 @@ export const talkCatalog = {
   "d2-v-talk-4": {
     title: "Frameworks and Tactics for Undecidability in Lean 4",
     type: "Talk",
-    presenter: "T V H Prathamesh",
     speaker: "T V H Prathamesh",
     authors:
       "Akhilesh Balaji, Shashank Pandey, T.V.H. Prathamesh, Kshitij Salunke, Aalok Thakkar",
@@ -237,13 +229,12 @@ export const talkCatalog = {
     venue: "TBA",
     publishedAt: "Unpublished",
     publicationUrl: "",
-    abstract: "Abstract to be added once confirmed.",
+    abstract: "TBA",
     references: [],
   },
   "d2-v-talk-1": {
     title: "Verification Modulo Tested Library Contracts",
     type: "Talk",
-    presenter: "Abhishek Uppar",
     speaker: "Abhishek Uppar",
     authors:
       "Abhishek Uppar, Omar Muhammad, Sumanth Prabhu, Deepak D'Souza, P. Madhusudhan, Adithya Murali",
@@ -269,7 +260,6 @@ export const talkCatalog = {
   "d1-pa2-talk-2": {
     title: "How Hard Is WCET to Hit? Quantifying WCET Input-Space Density",
     type: "Talk",
-    presenter: "Ravindra Metta",
     speaker: "Ravindra Metta",
     authors: "Ravindra Metta",
     affiliation: "TCS Research",
@@ -295,7 +285,6 @@ export const talkCatalog = {
     title:
       "Strategy-Based Verification of Java Programs: From Benchmark Success to Practical Scale",
     type: "Talk",
-    presenter: "Priyanka Darke",
     speaker: "Priyanka Darke",
     authors: "Bharti Chimdyalwar, Sahil Sulakhe, Manoj Alladawar",
     affiliation: "TCS Research",
@@ -332,7 +321,6 @@ export const talkCatalog = {
     title:
       "Topology-Only Nodes: Compressing Dependency Graphs for Query-Based Incremental Compilation",
     type: "Talk",
-    presenter: "Tymoteusz Kucharek",
     speaker: "Tymoteusz Kucharek",
     authors: "Tymoteusz Kucharek, Andrzej Radziminski, Piotr Trzaskowski",
     affiliation: "DuckType Ltd., University of Warsaw",
@@ -376,7 +364,6 @@ export const talkCatalog = {
     title:
       "JITTune: Static Analysis Guided Adaptive Optimization for Java Runtimes",
     type: "Talk",
-    presenter: "Aditya Anand",
     speaker: "Aditya Anand",
     authors: "Aditya Anand, Manas Thakur",
     affiliation: "IIT Bombay",
@@ -391,7 +378,6 @@ export const talkCatalog = {
     title:
       "Where Should Test-Time Compute Go for LLVM Bug Repair? A Verifier-First Study on a Compiler Build Farm",
     type: "Talk",
-    presenter: "Ashutosh Pandey",
     speaker: "Ashutosh Pandey",
     authors: "Ashutosh Pandey",
     affiliation: "Advanced Micro Devices (AMD)",
@@ -405,8 +391,8 @@ export const talkCatalog = {
   "d2-mdp-talk-1": {
     title: "Liquid Tree Automata",
     type: "Talk",
-    presenter: "Ashish Mishra",
     speaker: "Ashish Mishra",
+    speakerWebsite: "https://aegis-iisc.github.io/",
     authors: "Ashish Mishra, Suresh Jagannathan",
     affiliation: "IIT Hyderabad",
     venue: "TBA",
@@ -421,7 +407,6 @@ export const talkCatalog = {
   "d2-mdp-talk-2": {
     title: "Sure-Almost-Sure Window Mean Payoff in MDPs",
     type: "Talk",
-    presenter: "Pranshu Gaba",
     speaker: "Pranshu Gaba",
     authors: "Pranshu Gaba, Shibashis Guha",
     affiliation: "TIFR Mumbai",
@@ -458,7 +443,6 @@ export const talkCatalog = {
     title:
       "Beyond Java 6: Reviving Reflection-Aware Static Analysis for Modern JVMs",
     type: "Talk",
-    presenter: "Gauravsingh Sisodia",
     speaker: "Gauravsingh Sisodia",
     authors:
       "Poorna Teja Pasala, Aditya Anand, Gauravsingh Sisodia, Manas Thakur",
@@ -475,7 +459,6 @@ export const talkCatalog = {
   "d1-c1-talk-1": {
     title: "Sw-BCoT: Program Slicing of Heterogeneous Programs with LLMs",
     type: "Talk",
-    presenter: "Raveendra Kumar Medicherla",
     speaker: "Raveendra Kumar Medicherla",
     authors:
       "Aishwarya Malvade, Raveendra Kumar Medicherla, Shrishti Pradhan, Manasi Patwardhan",
@@ -542,8 +525,8 @@ export const talkCatalog = {
   "d1-pa1-talk-3": {
     title: "Selective Value-Object Inlining using Hybrid Analysis",
     type: "Talk",
-    presenter: "Arjun H Kumar",
     speaker: "Arjun H Kumar",
+    speakerWebsite: "https://www.linkedin.com/in/arjunharik/",
     authors: "Arjun H Kumar, Manas Thakur",
     affiliation: "Advanced Micro Devices (AMD)",
     venue: "TBA",
@@ -567,7 +550,6 @@ export const talkCatalog = {
   "d3-vp-talk-2": {
     title: "Recurrence-Seeking Tests for Non-Termination",
     type: "Talk",
-    presenter: "Ravindra Metta",
     speaker: "Ravindra Metta",
     authors:
       "Hrishikesh Karmarkar, Ravindra Metta, Kumar Madhukar, Supratik Chakraborty and Samarjit Chakraborty",
@@ -594,7 +576,8 @@ export const talkCatalog = {
   "d3-vp-talk-1": {
     title: "Anvil: An HDL for Safer Yet Expressive Hardware Design",
     type: "Talk",
-    presenter: "Aditya Ranjan Jha",
+    speaker: "Aditya Ranjan Jha",
+    speakerWebsite: "https://arjha.com",
     authors:
       "Jason Zhijingcheng Yu, Aditya Ranjan Jha, Umang Mathur, Trevor E. Carlson and Prateek Saxena",
     affiliation: "National University of Singapore",
@@ -668,7 +651,6 @@ export const talkCatalog = {
     title:
       "LLM-Assisted Unsatisfiability Proofs for Satisfiability Modulo Theories, Oracles, and Natural Language",
     type: "Talk",
-    presenter: "Sumit Lahiri",
     speaker: "Sumit Lahiri",
     authors:
       "Gourav Takhar, Sumit Lahiri, Pankaj Kumar Kalita and Subhajit Roy",
@@ -686,8 +668,8 @@ export const talkCatalog = {
     title:
       "Dynamic Data Race Detection Under Equal Time Budgets: RaceHunter, TSan, and KCSAN on an Industrial RTOS",
     type: "Talk",
-    presenter: "Vadim Mutilin",
     speaker: "Vadim Mutilin",
+    speakerWebsite: "mutilin.com ",
     authors: "Evgeny Gerlits, Vadim Mutilin",
     affiliation:
       "Ivannikov Institute for System Programming, Russian Academy of Sciences",
@@ -723,7 +705,6 @@ export const talkCatalog = {
     title:
       "A Dynamic Partial-Order Reduction Algorithm for Verifying Probabilistic Systems",
     type: "Talk",
-    presenter: "Arpan Bag",
     speaker: "Arpan Bag",
     authors: "Arpan Bag, Mandayam Srivas, Subodh Sharma",
     affiliation: "Chennai Mathematical Institute",
@@ -757,20 +738,18 @@ export const talkCatalog = {
     title:
       "Detecting Linearizability Violations of Concurrent Libraries Under Weak Memory Models",
     type: "Talk",
-    presenter: "Jay R Rathi",
     speaker: "Jay R Rathi",
     authors: "Jay R Rathi, Kartik Nagar",
     affiliation: "IIT Madras",
     venue: "TBA",
     publishedAt: "Unpublished",
     publicationUrl: "",
-    abstract: "Abstract to be added once confirmed.",
+    abstract: "TBA",
     references: [],
   },
   "d3-ct-talk-4": {
     title: "Functorial Type Theory: Univalent Foundations for Mathematics",
     type: "Talk",
-    presenter: "Christopher Mary Kouam",
     speaker: "Christopher Mary Kouam",
     authors: "Christopher Mary Kouam",
     affiliation: "IIT Delhi",
@@ -815,8 +794,8 @@ export const talkCatalog = {
     title:
       "Complexity of Consistency Testing for the Release-Acquire Semantics",
     type: "Talk",
-    presenter: "Sanchari Sil",
     speaker: "Sanchari Sil",
+    speakerWebsite: "https://silsanchari20.github.io/",
     authors: "R Govind, S Krishna, Sanchari Sil and B Srivathsan",
     affiliation: "Chennai Mathematical Institute",
     venue: "TBA",
@@ -853,7 +832,6 @@ export const talkCatalog = {
     title:
       "The Complexity of Coverability-Like Problems in Elementary Object Systems",
     type: "Talk",
-    presenter: "Tephilla Prince",
     speaker: "Tephilla Prince",
     authors: "Francesco Di Cosmo, Soumodev Mal and Tephilla Prince",
     affiliation: "Chennai Mathematical Institute",
@@ -883,7 +861,7 @@ export const talkCatalog = {
     presenter: "",
     affiliation: "",
     venue: "TBA",
-    abstract: "Abstract to be added once confirmed.",
+    abstract: "TBA",
     references: [],
     showOnAcceptedPage: false,
   },
@@ -895,7 +873,7 @@ export const talkCatalog = {
     presenter: "",
     affiliation: "",
     venue: "TBA",
-    abstract: "Abstract to be added once confirmed.",
+    abstract: "TBA",
     references: [],
     showOnAcceptedPage: false,
   },
@@ -907,7 +885,7 @@ export const talkCatalog = {
     presenter: "",
     affiliation: "",
     venue: "TBA",
-    abstract: "Abstract to be added once confirmed.",
+    abstract: "TBA",
     references: [],
     showOnAcceptedPage: false,
   },
@@ -919,7 +897,7 @@ export const talkCatalog = {
     presenter: "",
     affiliation: "",
     venue: "TBA",
-    abstract: "Abstract to be added once confirmed.",
+    abstract: "TBA",
     references: [],
     showOnAcceptedPage: false,
   },
@@ -931,7 +909,7 @@ export const talkCatalog = {
     presenter: "",
     affiliation: "",
     venue: "TBA",
-    abstract: "Abstract to be added once confirmed.",
+    abstract: "TBA",
     references: [],
     showOnAcceptedPage: false,
   },
@@ -943,8 +921,81 @@ export const talkCatalog = {
     presenter: "",
     affiliation: "",
     venue: "TBA",
-    abstract: "Abstract to be added once confirmed.",
+    abstract: "TBA",
     references: [],
     showOnAcceptedPage: false,
   },
+
+  // // ---- FSTTCS invited talks ----
+  // "d1-invited-1": {
+  //   // Day 1, 09:00
+  //   title: "From Formal Methods to Fuzzing and Back",
+  //   type: "FSTTCS Invited Talk",
+  //   speaker: "Alastair Donaldson",
+  //   speakerWebsite: "https://www.doc.ic.ac.uk/~afd/",
+  //   affiliation: "Imperial College London",
+  //   venue: "TBA",
+  //   abstract: "For the first twelve years of my career in computer science I mainly worked on formal methods. I had been drawn to the field as an undergraduate by its promise of a way to build software with strong, mathematically based correctness guarantees. But after many years of struggling to make formal methods scale, I was seduced by randomised testing, also known as fuzzing. Fuzzing is much less principled than formal methods, but it just works: it can be readily applied to very large systems, and it is extremely effective at finding real bugs that developers care about and fix. In this talk I will trace my path from formal methods to fuzzing, by way of the GPUVerify project on verifying GPU kernels and the GraphicsFuzz project on randomised testing of GPU compilers. I will argue that the oracle problem provides an intellectual link between fuzzing and formal methods, describe my continuing, targeted uses of formal methods in the domain of GPU programming language design, and discuss work at the boundary between formal methods and fuzzing. Finally, I will reflect on whether generative AI might be the missing ingredient that allows formal methods to scale, and set out my plans for large-scale formal methods via the Keystone project, through which my collaborators and I aim to find out how much of that promise can be realised in practice.",
+  //   references: [],
+  //   showOnAcceptedPage: false,
+  // },
+  // "d1-invited-2": {
+  //   // Day 1, 14:00
+  //   title: "Hybrid Approaches to Reactive Synthesis: Integrating Learning and Formal Verification",
+  //   type: "FSTTCS Invited Talk",
+  //   speaker: "Jean-François Raskin",
+  //   speakerWebsite: "https://verif.ulb.ac.be/jfr/",
+  //   affiliation: "Université libre de Bruxelles",
+  //   venue: "TBA",
+  //   abstract: "Reactive synthesis produces controllers that are correct by construction.However, formal methods for synthesis face high complexity, undecidability, and sometimes the difficulty of writing complete specifications. Machine learning scales better and generalises well in practice, but it offers weaker guarantees. In this paper, we review three ways of combining the two, based on joint work with several colleagues. First, in \"LTL synthesis with hints\", the user gives a few examples and a passive automata learning algorithm generalises them. The synthesis algorithm ensures that this generalisation preserves the realisability of the specification. Second, for POMDPs, we cast policy synthesis as active automata learning. An online sampling-based planner answers membership queries, and a probabilistic model checker answers equivalence queries. As a result, every finite-state controller we return is verified. Third, we use formal methods to guide Monte Carlo tree search with symbolic advice, and we show that this preserves its convergence guarantees. We then train a neural network to imitate the advice, which removes the latency of computing it. In each case, we identify which component proposes a solution and which one provides the guarantee.",
+  //   references: [],
+  //   showOnAcceptedPage: false,
+  // },
+  // "d2-invited-1": {
+  //   // Day 2, 09:00
+  //   title: "Foundational Constraints for Expressive Refinements",
+  //   type: "FSTTCS Invited Talk",
+  //   speakerWebsite: "https://ranjitjhala.github.io/",
+  //   speaker: "Ranjit Jhala",
+  //   affiliation: "University of California, San Diego",
+  //   venue: "TBA",
+  //   abstract: "SMT-based program verifiers are hamstrung by two problems: expressiveness, because predictable verification restricts specifications to the boundaries of SMT decidability, and trust, because the solver is a large, unverified artifact whose soundness bugs may quietly compromise every tool built on it. In this talk, we describe Flex, a foundational Constrained Horn Clause (CHC) solver implemented in Lean, that reduces the constraint solver's trusted base to the kernel alone, and allows using Lean's entire proof ecosystem to verify low-level systems code, via two contributions. First, we show how Flex encodes CHCs as plain Lean propositions where the Horn variables are existentially bound predicates, and how to implement CHC solvers as tactics (meta-programs) that compute kernel-checkable proofs of the CHC propositions. Then, we show how Flex allows us to leapfrog the expressiveness limitations of SMT by unleashing Lean's entire ecosystem of proof machinery to prove arbitrary functional correctness properties of various low-level Rust libraries using the Flux refinement type checker.",
+  //   references: [],
+  //   showOnAcceptedPage: false,
+  // },
+  // "d2-invited-2": {
+  //   // Day 2, 14:00
+  //   title: "A deterministic parallel algorithm for bipartite matching",
+  //   type: "FSTTCS Invited Talk",
+  //   speaker: "Rohit Gurjar",
+  //   speakerWebsite: "https://www.cse.iitb.ac.in/~rgurjar/",
+  //   affiliation: "IIT Bombay",
+  //   venue: "TBA",
+  //   abstract: "The bipartite matching problem is one of the most extensively studied problems in algorithms and complexity theory. Beyond numerous practical applications such as assigning suitable tasks to machines, its study has led to several influential ideas in the field. In this talk, we will review the history of the problem from the perspective of parallel algorithms and present a result that gives the first deterministic parallel (NC) algorithm for it, settling a question that had remained open for more than four decades. Based on joint work with Abhranil Chatterjee, Sumanta Ghosh, Roshan Raj, and Thomas Thierauf",
+  //   references: [],
+  //   showOnAcceptedPage: false,
+  // },
+  // "d3-invited-1": {
+  //   // Day 3, 09:00
+  //   title: "The Broader Landscape of Robustness in Algorithmic Statistics",
+  //   type: "FSTTCS Invited Talk",
+  //   speaker: "Gautam Kamath",
+  //   speakerWebsite: "https://www.gautamkamath.com/",
+  //   affiliation: " Courant Institute of Mathematical Sciences at New York University",
+  //   venue: "TBA",
+  //   abstract: "Mean estimation is a simple statistical task, solved optimally by a simple algorithm: the empirical mean. The story changes dramatically when the estimator is required to be robust. What exactly it means for an estimator to be robust can depend on the situation. It can be robust to model misspecification or adversarial contamination. It can be robust to outliers caused by heavy-tailed data. Or it can be robust in the sense of differential privacy. We will discuss how, surprisingly, we can design computationally efficient algorithms subject to all these types of robustness using the same underlying technical ideas, resulting in powerful estimators that are qualitatively quite different from the empirical mean. These connections offer glimpses of a broader landscape of robustness in statistical estimation.\n\nA survey article accompanying this talk is published in IEEE BITS Magazine (https://arxiv.org/abs/2412.02670).",
+  //   references: [],
+  //   showOnAcceptedPage: false,
+  // },
+  // "d3-invited-2": {
+  //   // Day 3, 14:00
+  //   title: "TBA",
+  //   type: "FSTTCS Invited Talk",
+  //   speaker: "",
+  //   affiliation: "",
+  //   venue: "TBA",
+  //   abstract: "TBA",
+  //   references: [],
+  //   showOnAcceptedPage: false,
+  // },
 };

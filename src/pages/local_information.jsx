@@ -6,7 +6,7 @@ const Local_Information = () => {
       <p className="contain py-10 space-y-2">
         <h1 className="text-[27px] font-bold">Local Information</h1>
         <hr className="border-black pb-4" />
-        <div className="paraLink">
+        <div className="paraLink text-justify">
           RHPL 2026 will be held at{" "}
           <a
             className="underline"
@@ -19,7 +19,7 @@ const Local_Information = () => {
           as a co-located workshop of FSTTCS 2026. The local information for
           the workshop including the accommodation details can be found at the FSTTCS 2026 local information page linked below.
         </div>
-        <div className="paraLink">
+        <div className="paraLink text-justify">
           <a
             className="underline"
             href="https://fmindia.cmi.ac.in/fsttcs2026-local/index.html"

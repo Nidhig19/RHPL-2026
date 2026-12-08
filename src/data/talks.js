@@ -248,7 +248,7 @@ const scheduleLayout = [
             venue: "TBA",
             track: "RHPL in Track B",
             moderator: "Ashish Mishra",
-            moderatorWebsite: "",
+            moderatorWebsite: "https://aegis-iisc.github.io/",
             link: "/panel_discussion",
             affiliation: "IIT Hyderabad",
             talkIds: [

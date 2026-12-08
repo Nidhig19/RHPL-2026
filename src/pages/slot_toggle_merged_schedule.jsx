@@ -179,7 +179,11 @@ const getPublicationDetails = (subTalk) => {
         return { name: venue, url };
     });
 };
-
+const getValidWebsiteUrl = (url = "") => {
+    const trimmed = String(url).trim();
+    if (!trimmed || trimmed.toUpperCase() === "TBA") return "";
+    return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+};
 // Replace normalizeTime + trackBByDayAndTime (lines 171-181) with:
 const parseTimeRange = (t = "") => {
     const match = t.match(/(\d{1,2}):(\d{2})\s*[\u2013\u2014-]\s*(\d{1,2}):(\d{2})/);
@@ -696,25 +700,45 @@ const Schedule = () => {
                                             </div>
 
                                             {(subTalk.moderator ||
-                                                subTalk.speaker ||
-                                                subTalk.presenter) && (
-                                                    <p className="text-sm sm:text-base text-slate-700 font-normal mt-1 leading-relaxed">
-                                                        {subTalk.moderator && (
-                                                            <span className="font-normal text-slate-600">
-                                                                Moderator:{" "}
-                                                            </span>
-                                                        )}
-                                                        {subTalk.moderator ||
-                                                            subTalk.speaker ||
-                                                            subTalk.presenter}
-                                                        {subTalk.affiliation && (
-                                                            <span className="text-slate-500">
-                                                                {" "}
-                                                                · {subTalk.affiliation}
-                                                            </span>
-                                                        )}
-                                                    </p>
-                                                )}
+                                                subTalk.speaker) && (() => {
+                                                    const talkMeta = talksById.get(subTalk.id) || {};
+                                                    const mergedTalk = { ...talkMeta, ...subTalk };
+                                                    const personName =
+                                                        subTalk.moderator || subTalk.speaker;
+                                                    const rawSite = subTalk.moderator
+                                                        ? mergedTalk.moderatorWebsite
+                                                        : mergedTalk.speakerWebsite;
+                                                    const siteUrl = getValidWebsiteUrl(rawSite);
+
+                                                    return (
+                                                        <p className="text-sm sm:text-base text-slate-700 font-normal mt-1 leading-relaxed">
+                                                            {subTalk.moderator && (
+                                                                <span className="font-normal text-slate-600">
+                                                                    Moderator:{" "}
+                                                                </span>
+                                                            )}
+                                                            {siteUrl ? (
+                                                                <a
+                                                                    href={siteUrl}
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    onClick={(e) => e.stopPropagation()}
+                                                                    className="font-medium text-[#0e6ba8] hover:underline"
+                                                                >
+                                                                    {personName}
+                                                                </a>
+                                                            ) : (
+                                                                <span>{personName}</span>
+                                                            )}
+                                                            {subTalk.affiliation && (
+                                                                <span className="text-slate-500">
+                                                                    {" "}
+                                                                    · {subTalk.affiliation}
+                                                                </span>
+                                                            )}
+                                                        </p>
+                                                    );
+                                                })()}
 
                                             {/* Mobile-only: publication tags + differing venue, below the speaker */}
                                             {((!isPanel && pubItems.length > 0) || showSubVenue) && (

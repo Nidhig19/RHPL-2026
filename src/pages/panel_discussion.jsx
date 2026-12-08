@@ -1,7 +1,7 @@
 
 
 import React, { useEffect } from "react";
-
+import AddToCalendar from "./add_to_calendar";
 // Speaker Portraits
 import AshishImage from "../images/Ashish.jpg";
 import SiddharthaImage from "../images/Siddhartha_linkedin.jpg";
@@ -46,7 +46,7 @@ const panelists = [
   },
   {
     name: "Sanjiva Prasad",
-    affiliation: "IIT Delhi",
+    affiliation: "IIT Delhi, India",
     link: "https://www.cse.iitd.ac.in/~sanjiva/",
     image: SanjivaImage,
   },
@@ -88,23 +88,52 @@ const SectionHeading = ({ color, children }) => (
 
 // One person card: uniform card with a fixed 4:5 rounded-rectangle portrait,
 // so photos of different sizes and crops all line up neatly
+// Card width: below md the cards sit in a strict 2-column grid (never 3 + 1);
+// from md up it's one row of four, spread evenly so gaps shrink as the window narrows.
+const cardWidth = "w-full max-w-[210px] md:w-[22%] md:max-w-[190px] xl:max-w-[230px]";
+
+// Shared row layout for panelists and moderator, so the moderator card lines up with the first panelist
+const peopleRow = "grid grid-cols-2 gap-x-4 gap-y-4 justify-items-center md:flex md:flex-wrap md:justify-between";
+
+const toIstIso = (dateLabel = "", timeStr = "", part = "start") => {
+  const rangeMatch = String(timeStr).match(
+    /(\d{1,2}):(\d{2})\s*[\u2013\u2014-]\s*(\d{1,2}):(\d{2})/
+  );
+  const parsedDate = Date.parse(dateLabel);
+  if (!rangeMatch || Number.isNaN(parsedDate)) return "";
+
+  const d = new Date(parsedDate);
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+
+  const hh = String(
+    part === "end" ? Number(rangeMatch[3]) : Number(rangeMatch[1])
+  ).padStart(2, "0");
+  const min = String(
+    part === "end" ? Number(rangeMatch[4]) : Number(rangeMatch[2])
+  ).padStart(2, "0");
+
+  return `${yyyy}-${mm}-${dd}T${hh}:${min}:00+05:30`;
+};
 const PersonCard = ({ person, accent = "slate", badge }) => {
   const isModerator = accent === "orange";
+  // Split into first name + surname so everyone's name breaks at the same place
+  const [firstName, ...rest] = person.name.split(" ");
+  const surname = rest.join(" ");
   return (
     <a
       href={person.link}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group flex flex-col items-center text-center bg-white rounded-2xl border p-2 pb-3 sm:p-3 sm:pb-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 ${
-        isModerator ? "border-orange-200 hover:border-orange-300" : "border-slate-200 hover:border-slate-300"
-      }`}
+      className={`${cardWidth} group flex flex-col items-center text-center bg-white rounded-2xl border p-2 pb-3 sm:p-3 sm:pb-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 ${isModerator ? "border-orange-200 hover:border-orange-300" : "border-slate-200 hover:border-slate-300"
+        }`}
     >
       {/* Portrait: fixed 4:5 frame, rounded corners, soft inner border */}
       <div className="relative w-full">
         <div
-          className={`w-full aspect-[4/5] rounded-xl overflow-hidden ${
-            isModerator ? "bg-orange-50" : "bg-slate-100"
-          }`}
+          className={`w-full aspect-[4/5] rounded-xl overflow-hidden ${isModerator ? "bg-orange-50" : "bg-slate-100"
+            }`}
         >
           <img
             src={person.image}
@@ -125,13 +154,16 @@ const PersonCard = ({ person, accent = "slate", badge }) => {
       </div>
 
       <p
-        className={`${badge ? "mt-5" : "mt-3"} font-bold text-[#06152c] text-sm sm:text-base lg:text-lg leading-snug underline underline-offset-3 transition-colors ${
-          isModerator
-            ? "decoration-orange-200 group-hover:text-[#ea580c]"
-            : "decoration-slate-300 group-hover:text-[#0e6ba8]"
-        }`}
+        className={`${badge ? "mt-5" : "mt-3"} font-bold text-[#06152c] text-sm sm:text-base lg:text-lg leading-snug underline underline-offset-3 transition-colors ${isModerator
+          ? "decoration-orange-200 group-hover:text-[#ea580c]"
+          : "decoration-slate-300 group-hover:text-[#0e6ba8]"
+          }`}
       >
-        {person.name}
+        {/* Below 1384px every surname drops to its own line, so names are always 2 lines and
+            affiliations line up; on wider screens there's room for one line each */}
+        <span className="block min-[1384px]:inline whitespace-nowrap">{firstName}</span>
+        <span className="hidden min-[1384px]:inline"> </span>
+        <span className="block min-[1384px]:inline whitespace-nowrap">{surname}</span>
       </p>
       <p className="text-xs sm:text-sm text-slate-600 mt-0.5 leading-snug">{person.affiliation}</p>
     </a>
@@ -144,20 +176,38 @@ const Panel = () => {
   }, []);
 
   const details = [
-    { label: "Date", value: panelDay?.date || "TBA", icon: icons.calendar },
+    { label: "Date", value: "Dec 17, 2026", icon: icons.calendar },
     { label: "Time", value: panelSlot?.time || "TBA", icon: icons.clock },
     { label: "Venue", value: panelSlot?.venue || "TBA", icon: icons.pin },
     { label: "Track", value: "Unified Session", icon: icons.layers },
   ];
-
+const panelEventTalk = {
+    id: PANEL_ID,
+    title: "Panel Discussion: Formal Verification in the Age of AI",
+    speaker: `${moderator.name} (Moderator)`,
+    affiliation: moderator.affiliation,
+    theme: "Formal Verification in the Age of AI",
+    abstract:
+      "Panelists: Siddhartha Gadgil, Suresh Jagannathan, Ranjit Jhala, Sanjiva Prasad. Moderator: Ashish Mishra.",
+    venue: panelSlot?.venue || "TBA",
+    startISO: toIstIso(panelDay?.date || "December 17, 2026", panelSlot?.time, "start"),
+    endISO: toIstIso(panelDay?.date || "December 17, 2026", panelSlot?.time, "end"),
+  };
   return (
     <main className="content">
       <div className="contain py-8 sm:py-10 space-y-8">
-        {/* Page Title & Divider */}
-        <div>
-          <h1>Panel Discussion</h1>
-          <hr className="border-black pb-4" />
-        </div>
+     {/* Page Title & Divider */}
+<div>
+  <div className="relative">
+    {/* Full-width title, like before; right padding leaves room for the button */}
+    <h1 className="sm:pr-56">Panel Discussion</h1>
+    <div className="mt-3 sm:mt-0 sm:absolute sm:top-2 sm:right-0">
+      <AddToCalendar talk={panelEventTalk} />
+    </div>
+  </div>
+  <hr className="border-black pb-4" />
+</div>
+
 
         {/* Event details: equal-width tiles. Compact 2x2 on phones (small inline icon,
             tighter padding) so the theme stays near the top; 2x2 with icon boxes on
@@ -200,7 +250,7 @@ const Panel = () => {
         {/* Panelists Section */}
         <section className="space-y-4">
           <SectionHeading color="#0e1b38">Panelists</SectionHeading>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl">
+          <div className={peopleRow}>
             {panelists.map((person) => (
               <PersonCard key={person.name} person={person} />
             ))}
@@ -210,10 +260,24 @@ const Panel = () => {
         {/* Panel Moderator Section */}
         <section className="space-y-4">
           <SectionHeading color="#ea580c">Panel Moderator</SectionHeading>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl">
+          <div className={peopleRow}>
             <PersonCard person={moderator} accent="orange" badge="Moderator" />
           </div>
         </section>
+
+        {/* Description Section
+        <section className="space-y-3">
+          <SectionHeading color="#475569">Description</SectionHeading>
+          <div className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-4 sm:px-6 sm:py-5 shadow-2xs">
+            <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+              <p className="text-justify">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla odit minus nesciunt quibusdam earum illo non temporibus, numquam molestias, adipisci suscipit laudantium! Ab, praesentium. Perferendis nam corrupti nemo dolorum quia. Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt hic accusantium odio veritatis adipisci in deleniti mollitia eum. Aspernatur fuga eos quisquam rerum sequi hic? Facilis perferendis commodi fugit optio. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Natus ab aperiam quae inventore porro cumque incidunt asperiores, architecto unde distinctio maxime veniam. Mollitia ipsa aliquid tenetur, sunt laborum quidem excepturi. Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur aspernatur error accusamus quod, distinctio quis tenetur recusandae explicabo facere facilis necessitatibus odio veniam sed eaque incidunt nam fuga quisquam. Laudantium?
+              </p>
+            </div>
+          </div>
+        </section> */}
+
+
       </div>
     </main>
   );

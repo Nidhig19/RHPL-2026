@@ -34,6 +34,12 @@ const formatDoiUrl = (doi = "") => {
   return `https://doi.org/${stripped}`;
 };
 
+const getValidWebsiteUrl = (url = "") => {
+  const trimmed = String(url).trim();
+  if (!trimmed || trimmed.toUpperCase() === "TBA") return "";
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+};
+
 // Finds the scheduled slot for a talk. Matches by ID first; only if no ID
 // matches does it fall back to the title (so several talks still titled "TBA",
 // like the invited talks, never pick up each other's date and time).
@@ -70,6 +76,27 @@ const searchSchedule = (hierarchies, matches) => {
   return null;
 };
 
+const toIstIso = (dateLabel = "", timeStr = "", part = "start") => {
+  const rangeMatch = String(timeStr).match(
+    /(\d{1,2}):(\d{2})\s*[\u2013\u2014-]\s*(\d{1,2}):(\d{2})/
+  );
+  const parsedDate = Date.parse(dateLabel);
+  if (!rangeMatch || Number.isNaN(parsedDate)) return "";
+
+  const d = new Date(parsedDate);
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+
+  const hh = String(
+    part === "end" ? Number(rangeMatch[3]) : Number(rangeMatch[1])
+  ).padStart(2, "0");
+  const min = String(
+    part === "end" ? Number(rangeMatch[4]) : Number(rangeMatch[2])
+  ).padStart(2, "0");
+
+  return `${yyyy}-${mm}-${dd}T${hh}:${min}:00+05:30`;
+};
 const findInSchedule = (hierarchies, talkId, targetTitle) =>
   searchSchedule(
     hierarchies,
@@ -124,6 +151,8 @@ const TalkDetails = () => {
         id: talkRecord?.id || talkId,
         title: talkRecord?.title || "Talk Details",
         speaker: talkRecord?.speaker || talkRecord?.presenter || "TBA",
+        speakerWebsite:
+          talkRecord?.speakerWebsite || "",
         affiliation: talkRecord?.affiliation || "TBA",
         type: talkRecord?.type,
         abstract: resolvedAbstract,
@@ -140,6 +169,16 @@ const TalkDetails = () => {
             : ["TBA"],
         dateLabel: scheduleMatch?.dateLabel || talkRecord?.dateLabel,
         time: scheduleMatch?.time || talkRecord?.time,
+        startISO: toIstIso(
+          scheduleMatch?.dateLabel || talkRecord?.dateLabel,
+          scheduleMatch?.time || talkRecord?.time,
+          "start"
+        ),
+        endISO: toIstIso(
+          scheduleMatch?.dateLabel || talkRecord?.dateLabel,
+          scheduleMatch?.time || talkRecord?.time,
+          "end"
+        ),
         venue: scheduleMatch?.venue || talkRecord?.venue || "IIT Delhi",
         theme: scheduleMatch?.theme || talkRecord?.theme,
       }
@@ -193,7 +232,7 @@ const TalkDetails = () => {
           >
             ← {fromProposals ? "Back to Accepted Proposals" : "Back to Schedule"}
           </button>
-          {/* <AddToCalendar talk={talk} /> */}
+          <AddToCalendar talk={talk} />
         </div>
 
         <h1>{talk.title}</h1>
@@ -214,7 +253,21 @@ const TalkDetails = () => {
           </div>
           <div>
             <span className="font-bold text-[#06152c]">Presenter: </span>
-            <span>{talk.speaker}</span>
+            {(() => {
+              const speakerUrl = getValidWebsiteUrl(talk.speakerWebsite);
+              return speakerUrl ? (
+                <a
+                  href={speakerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0e6ba8] font-medium hover:underline"
+                >
+                  {talk.speaker}
+                </a>
+              ) : (
+                <span>{talk.speaker}</span>
+              );
+            })()}
           </div>
           <div>
             <span className="font-bold text-[#06152c]">Affiliation: </span>

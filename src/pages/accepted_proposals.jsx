@@ -127,7 +127,7 @@ const ProposalList = ({ proposals, activeTab }) => {
   return (
     <ul className="divide-y divide-gray-200" aria-live="polite">
       {proposals.map((proposal) => {
-        const presenter = proposal.presenterName || proposal.presenter || "";
+        const presenter =  proposal.speaker || "";
         const publicationTags =
           proposal.publicationVenues && proposal.publicationVenues.length > 0
             ? proposal.publicationVenues

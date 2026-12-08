@@ -8,7 +8,6 @@ export const trackBTalkCatalog = {
   "tb-d1-t1": {
     title: "Algorithms for Equilibria in Concurrent Stopping Games",
     type: "Talk",
-    presenter: "Léonard Brice, Thomas A. Henzinger and K. S. Thejaswini",
     speaker: "Léonard Brice, Thomas A. Henzinger and K. S. Thejaswini",
     authors: "Léonard Brice, Thomas A. Henzinger, K. S. Thejaswini",
     affiliation: "ISTA, Austria / ULB, Belgium",
@@ -21,7 +20,6 @@ export const trackBTalkCatalog = {
   "tb-d1-t2": {
     title: "Multi-Player Discrete-Bidding Games; Determinacy, Equilibria, and Complexity",
     type: "Talk",
-    presenter: "Guy Avni and Fatima Murra",
     speaker: "Guy Avni and Fatima Murra",
     authors: "Guy Avni, Fatima Murra",
     affiliation: "University of Haifa, Israel",
@@ -34,7 +32,6 @@ export const trackBTalkCatalog = {
   "tb-d1-t3": {
     title: "Forward-Responsibility in Petri Nets",
     type: "Talk",
-    presenter: "Caroline Lemke and Heike Wehrheim",
     speaker: "Caroline Lemke and Heike Wehrheim",
     authors: "Caroline Lemke, Heike Wehrheim",
     affiliation: "University of Oldenburg, Germany",
@@ -47,7 +44,6 @@ export const trackBTalkCatalog = {
   "tb-d1-t4": {
     title: "Integer Reachability in VASS with Transfers: A Refined Complexity Analysis",
     type: "Talk",
-    presenter: "Piotr Hofman and Tymoteusz Kucharek",
     speaker: "Piotr Hofman and Tymoteusz Kucharek",
     authors: "Piotr Hofman, Tymoteusz Kucharek",
     affiliation: "University of Warsaw",
@@ -57,13 +53,13 @@ export const trackBTalkCatalog = {
     abstract: "TBA",
     references: ["TBA"],
   },
-  "tb-d2-t1": {
-    title: "A Simple Obligation to Metric Interval Temporal Logic",
+ "tb-d2-t1": {
+    title:
+      "(Implicitly) Characterizing Probabilistic Polynomial Time as Used in Cryptography",
     type: "Talk",
-    presenter: "Patricia Bouyer, B Srivathsan and Vaishnavi Vishwanath",
-    speaker: "Patricia Bouyer, B Srivathsan and Vaishnavi Vishwanath",
-    authors: "Patricia Bouyer, B Srivathsan, Vaishnavi Vishwanath",
-    affiliation: "LMF, CNRS, France / CMI, India",
+    speaker: "Ugo Dal Lago and Giulia Giusti",
+    authors: "Ugo Dal Lago, Giulia Giusti",
+    affiliation: "University of Bologna, Italy",
     venue: "TBA",
     publishedAt: "FSTTCS '26",
     publicationUrl: "https://www.fsttcs.org.in/2026/",
@@ -73,7 +69,6 @@ export const trackBTalkCatalog = {
   "tb-d2-t2": {
     title: "On Knowledge Compilation Languages for QBFs",
     type: "Talk",
-    presenter: "Sravanthi Chede, Vaibhav Krishan and Anil Shukla",
     speaker: "Sravanthi Chede, Vaibhav Krishan and Anil Shukla",
     authors: "Sravanthi Chede, Vaibhav Krishan, Anil Shukla",
     affiliation: "IMSc, Chennai / IIT Madras / IIT Ropar ",
@@ -86,7 +81,6 @@ export const trackBTalkCatalog = {
   "tb-d2-t3": {
     title: "Compositional Reasoning About Randomized Distributed Protocols",
     type: "Talk",
-    presenter: "Gaspard Reghem and Constantin Enea",
     speaker: "Gaspard Reghem and Constantin Enea",
     authors: "Gaspard Reghem, Constantin Enea",
     affiliation: "LIX, France",
@@ -99,7 +93,6 @@ export const trackBTalkCatalog = {
   "tb-d2-t4": {
     title: "A Zielonka-type Construction for Connectedly Communicating Processes",
     type: "Talk",
-    presenter: "Béatrice Bérard, Benjamin Monmege, B Srivathsan and Arnab Sur",
     speaker: "Béatrice Bérard, Benjamin Monmege, B Srivathsan and Arnab Sur",
     authors: "Béatrice Bérard, Benjamin Monmege, B Srivathsan, Arnab Sur",
     affiliation: "LIP6, France / LIS, France / CMI, India",
@@ -112,7 +105,6 @@ export const trackBTalkCatalog = {
   "tb-d3-t1": {
     title: "Fractal Gadgets for Neural Networks: The Complexity of the Narrow Regime",
     type: "Talk",
-    presenter: "Olivier Bournez, Johanne Cohen, Laura Cohen and Adrian Wurm",
     speaker: "Olivier Bournez, Johanne Cohen, Laura Cohen and Adrian Wurm",
     authors: "Olivier Bournez, Johanne Cohen, Laura Cohen, Adrian Wurm",
     affiliation: "LIX, France / LISN, France / Brandenburg University, Germany",
@@ -123,22 +115,21 @@ export const trackBTalkCatalog = {
     references: ["TBA"],
   },
   "tb-d3-t2": {
-    title: "(Implicitly) Characterizing Probabilistic Polynomial Time as Used in Cryptography",
+    title: "Type-Checking for Pattern-Based Tree Transformations",
     type: "Talk",
-    presenter: "Ugo Dal Lago and Giulia Giusti",
-    speaker: "Ugo Dal Lago and Giulia Giusti",
-    authors: "Ugo Dal Lago, Giulia Giusti",
-    affiliation: "University of Bologna, Italy",
+    showOnAcceptedPage: false,
+    speaker: "C Aiswarya, Sahil Mhaskar and M. Praveen",
+    authors: "C Aiswarya, Sahil Mhaskar, M. Praveen",
+    affiliation: "Chennai Mathematical Institute",
     venue: "TBA",
-    publishedAt: "FSTTCS '26",
+    publishedAt: "FSTTCS'26",
     publicationUrl: "https://www.fsttcs.org.in/2026/",
     abstract: "TBA",
-    references: ["TBA"],
+    references: [],
   },
   "tb-d3-t3": {
     title: "Localising Stochasticity in Weighted Automata",
     type: "Talk",
-    presenter: "Smayan Agarwal and Aalok Thakkar",
     speaker: "Smayan Agarwal and Aalok Thakkar",
     authors: "Smayan Agarwal, Aalok Thakkar",
     affiliation: "Ashoka University",
@@ -151,7 +142,6 @@ export const trackBTalkCatalog = {
   "tb-d3-t4": {
     title: "Evaluating weighted automata: from the Boolean semiring to finite fields",
     type: "Talk",
-    presenter: "Dmitry Chistikov, Radosław Piórkowski, Neha Rino and Brink van der Merwe",
     speaker: "Dmitry Chistikov, Radosław Piórkowski, Neha Rino and Brink van der Merwe",
     authors: "Dmitry Chistikov, Radosław Piórkowski, Neha Rino, Brink van der Merwe",
     affiliation: "University of Warwick, UK / Stellenbosch University, South Africa",

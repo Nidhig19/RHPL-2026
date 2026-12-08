@@ -8,7 +8,6 @@ export const trackBTalkCatalog = {
   "tb-d1-t1": {
     title: "Algorithms for Equilibria in Concurrent Stopping Games",
     type: "Talk",
-    presenter: "Léonard Brice, Thomas A. Henzinger and K. S. Thejaswini",
     speaker: "Léonard Brice, Thomas A. Henzinger and K. S. Thejaswini",
     authors: "Léonard Brice, Thomas A. Henzinger, K. S. Thejaswini",
     affiliation: "ISTA, Austria / ULB, Belgium",
@@ -23,7 +22,6 @@ export const trackBTalkCatalog = {
     title:
       "Multi-Player Discrete-Bidding Games; Determinacy, Equilibria, and Complexity",
     type: "Talk",
-    presenter: "Guy Avni and Fatima Murra",
     speaker: "Guy Avni and Fatima Murra",
     authors: "Guy Avni, Fatima Murra",
     affiliation: "University of Haifa, Israel",
@@ -37,7 +35,6 @@ export const trackBTalkCatalog = {
   "tb-d1-t3": {
     title: "Forward-Responsibility in Petri Nets",
     type: "Talk",
-    presenter: "Caroline Lemke and Heike Wehrheim",
     speaker: "Caroline Lemke and Heike Wehrheim",
     authors: "Caroline Lemke, Heike Wehrheim",
     affiliation: "University of Oldenburg, Germany",
@@ -52,7 +49,6 @@ export const trackBTalkCatalog = {
     title:
       "Integer Reachability in VASS with Transfers: A Refined Complexity Analysis",
     type: "Talk",
-    presenter: "Piotr Hofman and Tymoteusz Kucharek",
     speaker: "Piotr Hofman and Tymoteusz Kucharek",
     authors: "Piotr Hofman, Tymoteusz Kucharek",
     affiliation: "University of Warsaw",
@@ -64,23 +60,22 @@ export const trackBTalkCatalog = {
     references: ["TBA"],
   },
   "tb-d2-t1": {
-    title: "A Simple Obligation to Metric Interval Temporal Logic",
+    title:
+      "(Implicitly) Characterizing Probabilistic Polynomial Time as Used in Cryptography",
     type: "Talk",
-    presenter: "Patricia Bouyer, B Srivathsan and Vaishnavi Vishwanath",
-    speaker: "Patricia Bouyer, B Srivathsan and Vaishnavi Vishwanath",
-    authors: "Patricia Bouyer, B Srivathsan, Vaishnavi Vishwanath",
-    affiliation: "LMF, CNRS, France / CMI, India",
+    speaker: "Ugo Dal Lago and Giulia Giusti",
+    authors: "Ugo Dal Lago, Giulia Giusti",
+    affiliation: "University of Bologna, Italy",
     venue: "TBA",
     publishedAt: "FSTTCS '26",
     publicationUrl: "https://www.fsttcs.org.in/2026/",
     abstract:
-      " Satisfiability of Metric Interval Temporal Logic (MITL) is a widely investigated subject. In this work, we present a new, and arguably simpler, approach for MITL satisfiability, based on an idea of tracking time-constrained obligations along a word. To check whether a Linear Temporal Logic (LTL) formula is true at a position of a word, it is natural to generate certain obligations that need to be satisfied at a later point. For instance, a 𝒰 b (with strict Until semantics) is true at position i if either b or the set {a, a 𝒰 b} is true at i+1. We enhance this idea in the context of MITL by introducing a notion of time inside these obligations. However, a naïve procedure could lead to more and more obligations getting generated along the word, with no bound on the number. We propose a simple mechanism to eliminate or merge redundant obligations. For MITL, this mechanism ensures that only a bounded number of obligations are maintained along the entire timed word. We develop this observation into a symbolic procedure for MITL satisfiability using regions. ",
+      " In this paper, we show how a recently introduced λ-calculus for randomized computation, called λBLL, can accurately capture the notions of first- and second-order polytime computations used in cryptographic definitions and proofs. These results, spelled out in the style of so-called implicit computational complexity, imply that λBLL is sufficiently powerful to express experiments and adversaries as used in cryptography, and that reductions, when formulated within the calculus, are guaranteed to be complexity-preserving. Remarkably, while polynomial-time soundness holds for the full calculus, polynomial-time completeness already follows in presence of a minimal finite set of basic functions. ",
     references: ["TBA"],
   },
   "tb-d2-t2": {
     title: "On Knowledge Compilation Languages for QBFs",
     type: "Talk",
-    presenter: "Sravanthi Chede, Vaibhav Krishan and Anil Shukla",
     speaker: "Sravanthi Chede, Vaibhav Krishan and Anil Shukla",
     authors: "Sravanthi Chede, Vaibhav Krishan, Anil Shukla",
     affiliation: "IMSc, Chennai / IIT Madras / IIT Ropar ",
@@ -106,7 +101,6 @@ export const trackBTalkCatalog = {
   "tb-d2-t3": {
     title: "Compositional Reasoning About Randomized Distributed Protocols",
     type: "Talk",
-    presenter: "Gaspard Reghem and Constantin Enea",
     speaker: "Gaspard Reghem and Constantin Enea",
     authors: "Gaspard Reghem, Constantin Enea",
     affiliation: "LIX, France",
@@ -121,7 +115,6 @@ export const trackBTalkCatalog = {
     title:
       "A Zielonka-type Construction for Connectedly Communicating Processes",
     type: "Talk",
-    presenter: "Béatrice Bérard, Benjamin Monmege, B Srivathsan and Arnab Sur",
     speaker: "Béatrice Bérard, Benjamin Monmege, B Srivathsan and Arnab Sur",
     authors: "Béatrice Bérard, Benjamin Monmege, B Srivathsan, Arnab Sur",
     affiliation: "LIP6, France / LIS, France / CMI, India",
@@ -136,7 +129,6 @@ export const trackBTalkCatalog = {
     title:
       "Fractal Gadgets for Neural Networks: The Complexity of the Narrow Regime",
     type: "Talk",
-    presenter: "Olivier Bournez, Johanne Cohen, Laura Cohen and Adrian Wurm",
     speaker: "Olivier Bournez, Johanne Cohen, Laura Cohen and Adrian Wurm",
     authors: "Olivier Bournez, Johanne Cohen, Laura Cohen, Adrian Wurm",
     affiliation: "LIX, France / LISN, France / Brandenburg University, Germany",
@@ -148,24 +140,21 @@ export const trackBTalkCatalog = {
     references: ["TBA"],
   },
   "tb-d3-t2": {
-    title:
-      "(Implicitly) Characterizing Probabilistic Polynomial Time as Used in Cryptography",
+    title: "Type-Checking for Pattern-Based Tree Transformations",
     type: "Talk",
-    presenter: "Ugo Dal Lago and Giulia Giusti",
-    speaker: "Ugo Dal Lago and Giulia Giusti",
-    authors: "Ugo Dal Lago, Giulia Giusti",
-    affiliation: "University of Bologna, Italy",
+    showOnAcceptedPage: false,
+    speaker: "C Aiswarya, Sahil Mhaskar and M. Praveen",
+    authors: "C Aiswarya, Sahil Mhaskar, M. Praveen",
+    affiliation: "Chennai Mathematical Institute",
     venue: "TBA",
-    publishedAt: "FSTTCS '26",
+    publishedAt: "FSTTCS'26",
     publicationUrl: "https://www.fsttcs.org.in/2026/",
-    abstract:
-      " In this paper, we show how a recently introduced λ-calculus for randomized computation, called λBLL, can accurately capture the notions of first- and second-order polytime computations used in cryptographic definitions and proofs. These results, spelled out in the style of so-called implicit computational complexity, imply that λBLL is sufficiently powerful to express experiments and adversaries as used in cryptography, and that reductions, when formulated within the calculus, are guaranteed to be complexity-preserving. Remarkably, while polynomial-time soundness holds for the full calculus, polynomial-time completeness already follows in presence of a minimal finite set of basic functions. ",
-    references: ["TBA"],
+     abstract: " We introduce and study pattern-based tree transformations. As an illustrating example, consider a source pattern (x ⋅ y) + (x ⋅ z) and a target pattern x ⋅ (y + z) as a pair. This source pattern matches any expression e of the form (e₁ ⋅ e₂) + (e₁ ⋅ e₃) (by substituting x with e₁, y with e₂, and z with e₃) and the pair transforms it into the expression e₁ ⋅ (e₂ + e₃) as dictated by the target pattern. Note that in this example, the set of expressions that match the source pattern is not a regular tree language. We propose a model of tree transformations given by a finite representation of a (possibly infinite) set of such (source pattern, target pattern) pairs. The expressive power of this model comes at the cost of undecidability of checking equivalence. Nevertheless, we show that the type-checking problem is decidable for our model of pattern-based tree transformations. The type-checking problem asks whether applying a given transformation to trees having a given regular property (type) preserves the property. Our decision procedure is by a reduction to the emptiness problem of alternating tree automata. ",
+    references: [],
   },
   "tb-d3-t3": {
     title: "Localising Stochasticity in Weighted Automata",
     type: "Talk",
-    presenter: "Smayan Agarwal and Aalok Thakkar",
     speaker: "Smayan Agarwal and Aalok Thakkar",
     authors: "Smayan Agarwal, Aalok Thakkar",
     affiliation: "Ashoka University",
@@ -180,9 +169,7 @@ export const trackBTalkCatalog = {
     title:
       "Evaluating weighted automata: from the Boolean semiring to finite fields",
     type: "Talk",
-    presenter:
-      "Dmitry Chistikov, Radosław Piórkowski, Neha Rino and Brink van der Merwe",
-    speaker:
+   speaker:
       "Dmitry Chistikov, Radosław Piórkowski, Neha Rino and Brink van der Merwe",
     authors:
       "Dmitry Chistikov, Radosław Piórkowski, Neha Rino, Brink van der Merwe",
