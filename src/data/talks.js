@@ -296,7 +296,7 @@ const scheduleLayout = [
     blocks: [
       {
         blockName: "Morning Session",
-        timeRange: "09:00 – 12:35",
+        timeRange: "10:00 – 12:35",
         items: [
           // {
           //   id: "day-3-slot-1",

@@ -869,7 +869,7 @@ export const talkCatalog = {
   // ---- FSTTCS invited talks ----
   "d1-invited-1": {
     // Day 2, 14:00
-    title: "A deterministic parallel algorithm for bipartite matching",
+    title: "A Deterministic Parallel Algorithm for Bipartite Matching",
     type: "FSTTCS Invited Talk",
     speaker: "Rohit Gurjar",
     speakerWebsite: "https://www.cse.iitb.ac.in/~rgurjar/",
@@ -921,18 +921,18 @@ export const talkCatalog = {
     references: [],
     showOnAcceptedPage: false,
   },
-  "d3-invited-1": {
-    // Day 3, 09:00
-    title: "TBA",
-    type: "FSTTCS Invited Talk",
-    speaker: "",
-    presenter: "",
-    affiliation: "",
-    venue: "TBA",
-    abstract: "TBA",
-    references: [],
-    showOnAcceptedPage: false,
-  },
+  // "d3-invited-1": {
+  //   // Day 3, 09:00
+  //   title: "TBA",
+  //   type: "FSTTCS Invited Talk",
+  //   speaker: "",
+  //   presenter: "",
+  //   affiliation: "",
+  //   venue: "TBA",
+  //   abstract: "TBA",
+  //   references: [],
+  //   showOnAcceptedPage: false,
+  // },
   "d2-invited-1": {
     // Day 2, 09:00
     title: "Foundational Constraints for Expressive Refinements",
