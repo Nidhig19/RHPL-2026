@@ -40,7 +40,7 @@ const panelists = [
   },
   {
     name: "Ranjit Jhala",
-    affiliation: "University of California, San Diego",
+    affiliation: "University of California, San Diego, USA",
     link: "https://ranjitjhala.github.io/",
     image: RanjitImage,
   },

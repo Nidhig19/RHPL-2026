@@ -97,8 +97,8 @@ const getLastName = (presenterName = "") => {
 };
 
 const sortByLastName = (a, b) => {
-  const nameA = a.presenterName || a.presenter || "";
-  const nameB = b.presenterName || b.presenter || "";
+  const nameA = a.speaker || "";
+  const nameB = b.speaker || "";
   const lastNameDifference = getLastName(nameA).localeCompare(
     getLastName(nameB),
     undefined,
