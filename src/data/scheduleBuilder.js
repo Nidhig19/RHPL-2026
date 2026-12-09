@@ -56,8 +56,23 @@ export function buildSchedule(layout, catalog, sourceName = "schedule") {
   }));
 
   const unscheduled = Object.keys(catalog).filter((id) => !used.has(id));
-  if (unscheduled.length) {
-    warn(`in the catalog but not scheduled (hidden from the site): ${unscheduled.join(", ")}`);
+  const hidden = [];
+ unscheduled.forEach((id) => {
+    const details = catalog[id];
+    if (details.showOnAcceptedPage !== false) {
+      talks.push({
+        id,
+        ...details,
+        time: "TBA",
+        dateLabel: "TBA",
+      });
+    } else {
+      hidden.push(id);
+    }
+  });
+
+  if (hidden.length) {
+    warn(`in the catalog but not scheduled (hidden from the site): ${hidden.join(", ")}`);
   }
 
   return { schedule, talks };

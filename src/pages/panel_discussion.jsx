@@ -1,6 +1,6 @@
 
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import AddToCalendar from "./add_to_calendar";
 // Speaker Portraits
 import AshishImage from "../images/Ashish.jpg";
@@ -171,17 +171,19 @@ const PersonCard = ({ person, accent = "slate", badge }) => {
 };
 
 const Panel = () => {
+  const [showTrackDetail, setShowTrackDetail] = useState(false);
+
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo(0, 100);
   }, []);
 
   const details = [
     { label: "Date", value: "Dec 17, 2026", icon: icons.calendar },
     { label: "Time", value: panelSlot?.time || "TBA", icon: icons.clock },
     { label: "Venue", value: panelSlot?.venue || "TBA", icon: icons.pin },
-    { label: "Track", value: "Unified Session", icon: icons.layers },
+    { label: "Track", value: "Unified Session", hoverValue: "Track B + RHPL", icon: icons.layers },
   ];
-const panelEventTalk = {
+  const panelEventTalk = {
     id: PANEL_ID,
     title: "Panel Discussion: Formal Verification in the Age of AI",
     speaker: `${moderator.name} (Moderator)`,
@@ -196,46 +198,114 @@ const panelEventTalk = {
   return (
     <main className="content">
       <div className="contain py-8 sm:py-10 space-y-8">
-     {/* Page Title & Divider */}
-<div>
-  <div className="relative">
-    {/* Full-width title, like before; right padding leaves room for the button */}
-    <h1 className="sm:pr-56">Panel Discussion</h1>
-    <div className="mt-3 sm:mt-0 sm:absolute sm:top-2 sm:right-0">
-      <AddToCalendar talk={panelEventTalk} />
-    </div>
-  </div>
-  <hr className="border-black pb-4" />
-</div>
-
-
-        {/* Event details: equal-width tiles. Compact 2x2 on phones (small inline icon,
-            tighter padding) so the theme stays near the top; 2x2 with icon boxes on
-            tablets and laptops; a single row of 4 on wide screens */}
-        <div className="grid grid-cols-2 xl:grid-cols-4 gap-2 sm:gap-3">
-          {details.map(({ label, value, icon }) => (
-            <div
-              key={label}
-              className="flex items-start sm:items-center gap-1.5 sm:gap-3 rounded-lg sm:rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 sm:px-3.5 sm:py-3"
-            >
-              {/* Phones: small icon, top-aligned with the label */}
-              <span className="sm:hidden flex-none mt-px text-[#0e6ba8] [&>svg]:w-3.5 [&>svg]:h-3.5">
-                {icon}
-              </span>
-              {/* Tablets and up: icon in a box */}
-              <span className="hidden sm:flex flex-none w-9 h-9 rounded-lg bg-white border border-slate-200 text-[#0e6ba8] items-center justify-center">
-                {icon}
-              </span>
-              {/* Label and value share one column, so the value lines up with the label text */}
-              <div className="min-w-0">
-                <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 leading-[14px] sm:leading-tight">
-                  {label}
-                </p>
-                <p className="mt-0.5 text-[13px] sm:text-base font-semibold text-[#06152c] leading-snug sm:whitespace-nowrap">{value}</p>
-              </div>
+        {/* Page Title & Divider */}
+        <div>
+          <div className="relative">
+            {/* Full-width title, like before; right padding leaves room for the button */}
+            <h1 className="sm:pr-56">Panel Discussion</h1>
+            <div className="mt-3 sm:mt-0 sm:absolute sm:top-2 sm:right-0">
+              <AddToCalendar talk={panelEventTalk} />
             </div>
-          ))}
+          </div>
+          <hr className="border-black pb-4" />
         </div>
+
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-2 sm:gap-3">
+          {details.map(({ label, value, hoverValue, icon }) => {
+            const isInteractive = Boolean(hoverValue);
+            const isFlipped = isInteractive && showTrackDetail;
+
+            return (
+              <div
+                key={label}
+                role={isInteractive ? "button" : undefined}
+                tabIndex={isInteractive ? 0 : undefined}
+                aria-pressed={isInteractive ? showTrackDetail : undefined}
+                onClick={
+                  isInteractive ? () => setShowTrackDetail((prev) => !prev) : undefined
+                }
+                onKeyDown={
+                  isInteractive
+                    ? (e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setShowTrackDetail((prev) => !prev);
+                      }
+                    }
+                    : undefined
+                }
+                title={isInteractive ? `${value} (${hoverValue})` : undefined}
+                className={`group relative flex items-start sm:items-center gap-1.5 sm:gap-3 rounded-lg sm:rounded-xl border px-3 py-2 sm:px-3.5 sm:py-3 transition-all duration-200 select-none ${isInteractive ? "cursor-pointer" : ""
+                  } ${isFlipped
+                    ? "border-[#0e6ba8]/40 bg-sky-50/70"
+                    : "border-slate-200 bg-slate-50/70"
+                  } ${isInteractive
+                    ? "[@media(hover:hover)]:hover:border-[#0e6ba8]/40 [@media(hover:hover)]:hover:bg-sky-50/70"
+                    : ""
+                  }`}
+              >
+                {/* Phones: small icon, top-aligned with the label */}
+                <span
+                  className={`sm:hidden flex-none mt-px text-[#0e6ba8] transition-transform duration-200 [&>svg]:w-3.5 [&>svg]:h-3.5 ${isFlipped ? "scale-110" : ""
+                    } ${isInteractive ? "[@media(hover:hover)]:group-hover:scale-110" : ""
+                    }`}
+                >
+                  {icon}
+                </span>
+
+                {/* Tablets and up: icon in a box */}
+                <span
+                  className={`hidden sm:flex flex-none w-9 h-9 rounded-lg border items-center justify-center transition-colors duration-200 ${isFlipped
+                      ? "border-[#0e6ba8]/40 bg-[#0e6ba8] text-white"
+                      : "bg-white border-slate-200 text-[#0e6ba8]"
+                    } ${isInteractive
+                      ? "[@media(hover:hover)]:group-hover:border-[#0e6ba8]/40 [@media(hover:hover)]:group-hover:bg-[#0e6ba8] [@media(hover:hover)]:group-hover:text-white"
+                      : ""
+                    }`}
+                >
+                  {icon}
+                </span>
+
+                {/* Label and value */}
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 leading-[14px] sm:leading-tight">
+                    {label}
+                  </p>
+
+                  {isInteractive ? (
+                    <div className="relative mt-0.5">
+                      {/* Default state */}
+                      <p
+                        className={`text-[13px] sm:text-base font-semibold text-[#06152c] leading-snug sm:whitespace-nowrap transition-all duration-200 ${isFlipped
+                            ? "opacity-0 -translate-y-1"
+                            : "[@media(hover:hover)]:group-hover:opacity-0 [@media(hover:hover)]:group-hover:-translate-y-1"
+                          }`}
+                      >
+                        {value}
+                      </p>
+
+                      {/* Toggled / Hovered state */}
+                      <p
+                        aria-hidden={!isFlipped}
+                        className={`pointer-events-none absolute inset-0 text-[13px] sm:text-base font-semibold text-[#0e6ba8] leading-snug sm:whitespace-nowrap transition-all duration-200 ${isFlipped
+                            ? "opacity-100 translate-y-0"
+                            : "opacity-0 translate-y-1 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-hover:translate-y-0"
+                          }`}
+                      >
+                        {hoverValue}
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="mt-0.5 text-[13px] sm:text-base font-semibold text-[#06152c] leading-snug sm:whitespace-nowrap">
+                      {value}
+                    </p>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
 
         {/* Theme Section */}
         <section className="space-y-3">

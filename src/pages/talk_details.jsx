@@ -346,44 +346,46 @@ const TalkDetails = () => {
         </div>
 
         {/* References */}
-        <div className="mb-6">
-          <h2 className="mb-2">References</h2>
-          {validReferences.length > 0 ? (
-            <ul className="list-none pl-0 space-y-2 leading-relaxed">
-              {validReferences.map((ref, idx) => {
-                if (typeof ref === "string") {
-                  return <li key={idx}>{ref}</li>;
-                }
-                const doiHref = formatDoiUrl(ref.doi || ref.url);
-                const venueName =
-                  ref.venue && ref.venue.toUpperCase() !== "NA" ? ref.venue : "";
-                return (
-                  <li key={ref.id ?? idx}>
-                    {ref.id != null && (
-                      <span className="font-semibold mr-1.5">[{ref.id}]</span>
-                    )}
-                    {ref.authors && <span>{ref.authors}. </span>}
-                    {ref.title && <span className="italic">{ref.title}. </span>}
-                    {venueName && <span>{venueName}</span>}
-                    {ref.year ? <span> ({ref.year}). </span> : <span>. </span>}
-                    {doiHref && (
-                      <a
-                        href={doiHref}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="underline break-all"
-                      >
-                        {ref.doi || ref.url}
-                      </a>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="leading-relaxed">TBA</p>
-          )}
-        </div>
+        {validReferences.length > 0 && (
+          <div className="mb-6">
+            <h2 className="mb-2">References</h2>
+            {validReferences.length > 0 ? (
+              <ul className="list-none pl-0 space-y-2 leading-relaxed">
+                {validReferences.map((ref, idx) => {
+                  if (typeof ref === "string") {
+                    return <li key={idx}>{ref}</li>;
+                  }
+                  const doiHref = formatDoiUrl(ref.doi || ref.url);
+                  const venueName =
+                    ref.venue && ref.venue.toUpperCase() !== "NA" ? ref.venue : "";
+                  return (
+                    <li key={ref.id ?? idx}>
+                      {ref.id != null && (
+                        <span className="font-semibold mr-1.5">[{ref.id}]</span>
+                      )}
+                      {ref.authors && <span>{ref.authors}. </span>}
+                      {ref.title && <span className="italic">{ref.title}. </span>}
+                      {venueName && <span>{venueName}</span>}
+                      {ref.year ? <span> ({ref.year}). </span> : <span>. </span>}
+                      {doiHref && (
+                        <a
+                          href={doiHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="underline break-all"
+                        >
+                          {ref.doi || ref.url}
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="leading-relaxed">TBA</p>
+            )}
+          </div>
+        )}
       </div>
     </main>
   );

@@ -8,6 +8,19 @@
 // (used for FSTTCS papers presented in unified RHPL sessions).
 
 export const talkCatalog = {
+   "supriya": {
+    title:
+      "CoS-SSA: SSA for Sparse Context-Sensitive Interprocedural Analysis and Optimization",
+    type: "Talk",
+    speaker: "Supriya Bhide",
+    authors: "Supriya Bhide, Pritam Gharat, and Uday Khedker",
+    affiliation: "IIT Bombay",
+    publishedAt: "Unpublished",
+    abstract:
+      "A compiler uses an intermediate representation (IR) to perform analyses and optimisations. Static Single Assignment (SSA)is the most commonly used IR by production compilers. The SSAform of a program connects definitions to their uses in the form of def-use edges. SSA ensures that every use has a single definition reaching it. This enables fast sparse analyses and gives flow sensitivity for free. However, the commonly used SSA form is restricted to the intraprocedural level and does not construct SSA for global variables and address-taken local variables. Past attempts to extend SSA to the interprocedural level, have been context-insensitive. Hence the scope of analyses and optimisations in modern compilers is also restricted to the intraprocedural level.\n\nWe propose a context-sensitive SSA (CoS-SSA) which extends SSA to direct and indirect accesses of global and local variables while maintaining context sensitivity. This enables context-sensitive sparse interprocedural analysis giving both flow and context sensitivity for free.\n\nOur formalisation, data flow analyses and algorithms to construct CoS-SSA is in its final shape and the implementation is underway. I had presented introduction of CoS-SSA in RHPL 2025. This year I plan to present the core of our formalization that allows us to construct a bounded CoS-SSA in the presence of recursion.",
+      references:[],
+    showOnAcceptedPage: true,
+  },
   "d1-c1-talk-2": {
     title: "IRIDIUM: A Framework for Statically Optimizing JavaScript Programs",
     type: "Talk",
@@ -753,7 +766,6 @@ export const talkCatalog = {
     type: "Talk",
     speaker: "Christopher Mary Kouam",
     authors: "Christopher Mary Kouam",
-    affiliation: "IIT Delhi",
     venue: "TBA",
     publishedAt: "Unpublished",
     publicationUrl: "https://github.com/hotdocx/emdash",
@@ -854,8 +866,8 @@ export const talkCatalog = {
     ],
   },
 
-   // ---- FSTTCS invited talks ----
-   "d1-invited-1": {
+  // ---- FSTTCS invited talks ----
+  "d1-invited-1": {
     // Day 2, 14:00
     title: "A deterministic parallel algorithm for bipartite matching",
     type: "FSTTCS Invited Talk",
@@ -863,7 +875,8 @@ export const talkCatalog = {
     speakerWebsite: "https://www.cse.iitb.ac.in/~rgurjar/",
     affiliation: "IIT Bombay",
     venue: "TBA",
-    abstract: "The bipartite matching problem is one of the most extensively studied problems in algorithms and complexity theory. Beyond numerous practical applications such as assigning suitable tasks to machines, its study has led to several influential ideas in the field. In this talk, we will review the history of the problem from the perspective of parallel algorithms and present a result that gives the first deterministic parallel (NC) algorithm for it, settling a question that had remained open for more than four decades. Based on joint work with Abhranil Chatterjee, Sumanta Ghosh, Roshan Raj, and Thomas Thierauf",
+    abstract:
+      "The bipartite matching problem is one of the most extensively studied problems in algorithms and complexity theory. Beyond numerous practical applications such as assigning suitable tasks to machines, its study has led to several influential ideas in the field. In this talk, we will review the history of the problem from the perspective of parallel algorithms and present a result that gives the first deterministic parallel (NC) algorithm for it, settling a question that had remained open for more than four decades. Based on joint work with Abhranil Chatterjee, Sumanta Ghosh, Roshan Raj, and Thomas Thierauf",
     references: [],
     showOnAcceptedPage: false,
   },
@@ -875,35 +888,40 @@ export const talkCatalog = {
     speakerWebsite: "https://www.doc.ic.ac.uk/~afd/",
     affiliation: "Imperial College London",
     venue: "TBA",
-    abstract: "For the first twelve years of my career in computer science I mainly worked on formal methods. I had been drawn to the field as an undergraduate by its promise of a way to build software with strong, mathematically based correctness guarantees. But after many years of struggling to make formal methods scale, I was seduced by randomised testing, also known as fuzzing. Fuzzing is much less principled than formal methods, but it just works: it can be readily applied to very large systems, and it is extremely effective at finding real bugs that developers care about and fix. In this talk I will trace my path from formal methods to fuzzing, by way of the GPUVerify project on verifying GPU kernels and the GraphicsFuzz project on randomised testing of GPU compilers. I will argue that the oracle problem provides an intellectual link between fuzzing and formal methods, describe my continuing, targeted uses of formal methods in the domain of GPU programming language design, and discuss work at the boundary between formal methods and fuzzing. Finally, I will reflect on whether generative AI might be the missing ingredient that allows formal methods to scale, and set out my plans for large-scale formal methods via the Keystone project, through which my collaborators and I aim to find out how much of that promise can be realised in practice.",
+    abstract:
+      "For the first twelve years of my career in computer science I mainly worked on formal methods. I had been drawn to the field as an undergraduate by its promise of a way to build software with strong, mathematically based correctness guarantees. But after many years of struggling to make formal methods scale, I was seduced by randomised testing, also known as fuzzing. Fuzzing is much less principled than formal methods, but it just works: it can be readily applied to very large systems, and it is extremely effective at finding real bugs that developers care about and fix. In this talk I will trace my path from formal methods to fuzzing, by way of the GPUVerify project on verifying GPU kernels and the GraphicsFuzz project on randomised testing of GPU compilers. I will argue that the oracle problem provides an intellectual link between fuzzing and formal methods, describe my continuing, targeted uses of formal methods in the domain of GPU programming language design, and discuss work at the boundary between formal methods and fuzzing. Finally, I will reflect on whether generative AI might be the missing ingredient that allows formal methods to scale, and set out my plans for large-scale formal methods via the Keystone project, through which my collaborators and I aim to find out how much of that promise can be realised in practice.",
     references: [],
     showOnAcceptedPage: false,
   },
-  "d2-invited-1": {
+  "d3-invited-2": {
     // Day 1, 14:00
-    title: "Hybrid Approaches to Reactive Synthesis: Integrating Learning and Formal Verification",
+    title:
+      "Hybrid Approaches to Reactive Synthesis: Integrating Learning and Formal Verification",
     type: "FSTTCS Invited Talk",
     speaker: "Jean-François Raskin",
     speakerWebsite: "https://verif.ulb.ac.be/jfr/",
     affiliation: "Université libre de Bruxelles",
     venue: "TBA",
-    abstract: "Reactive synthesis produces controllers that are correct by construction.However, formal methods for synthesis face high complexity, undecidability, and sometimes the difficulty of writing complete specifications. Machine learning scales better and generalises well in practice, but it offers weaker guarantees. In this paper, we review three ways of combining the two, based on joint work with several colleagues. First, in \"LTL synthesis with hints\", the user gives a few examples and a passive automata learning algorithm generalises them. The synthesis algorithm ensures that this generalisation preserves the realisability of the specification. Second, for POMDPs, we cast policy synthesis as active automata learning. An online sampling-based planner answers membership queries, and a probabilistic model checker answers equivalence queries. As a result, every finite-state controller we return is verified. Third, we use formal methods to guide Monte Carlo tree search with symbolic advice, and we show that this preserves its convergence guarantees. We then train a neural network to imitate the advice, which removes the latency of computing it. In each case, we identify which component proposes a solution and which one provides the guarantee.",
+    abstract:
+      'Reactive synthesis produces controllers that are correct by construction.However, formal methods for synthesis face high complexity, undecidability, and sometimes the difficulty of writing complete specifications. Machine learning scales better and generalises well in practice, but it offers weaker guarantees. In this paper, we review three ways of combining the two, based on joint work with several colleagues. First, in "LTL synthesis with hints", the user gives a few examples and a passive automata learning algorithm generalises them. The synthesis algorithm ensures that this generalisation preserves the realisability of the specification. Second, for POMDPs, we cast policy synthesis as active automata learning. An online sampling-based planner answers membership queries, and a probabilistic model checker answers equivalence queries. As a result, every finite-state controller we return is verified. Third, we use formal methods to guide Monte Carlo tree search with symbolic advice, and we show that this preserves its convergence guarantees. We then train a neural network to imitate the advice, which removes the latency of computing it. In each case, we identify which component proposes a solution and which one provides the guarantee.',
     references: [],
     showOnAcceptedPage: false,
   },
-    "d2-invited-2": {
+  "d2-invited-2": {
     // Day 3, 09:00
     title: "The Broader Landscape of Robustness in Algorithmic Statistics",
     type: "FSTTCS Invited Talk",
     speaker: "Gautam Kamath",
     speakerWebsite: "https://www.gautamkamath.com/",
-    affiliation: " Courant Institute of Mathematical Sciences at New York University",
+    affiliation:
+      " Courant Institute of Mathematical Sciences at New York University",
     venue: "TBA",
-    abstract: "Mean estimation is a simple statistical task, solved optimally by a simple algorithm: the empirical mean. The story changes dramatically when the estimator is required to be robust. What exactly it means for an estimator to be robust can depend on the situation. It can be robust to model misspecification or adversarial contamination. It can be robust to outliers caused by heavy-tailed data. Or it can be robust in the sense of differential privacy. We will discuss how, surprisingly, we can design computationally efficient algorithms subject to all these types of robustness using the same underlying technical ideas, resulting in powerful estimators that are qualitatively quite different from the empirical mean. These connections offer glimpses of a broader landscape of robustness in statistical estimation.\n\nA survey article accompanying this talk is published in IEEE BITS Magazine (https://arxiv.org/abs/2412.02670).",
+    abstract:
+      "Mean estimation is a simple statistical task, solved optimally by a simple algorithm: the empirical mean. The story changes dramatically when the estimator is required to be robust. What exactly it means for an estimator to be robust can depend on the situation. It can be robust to model misspecification or adversarial contamination. It can be robust to outliers caused by heavy-tailed data. Or it can be robust in the sense of differential privacy. We will discuss how, surprisingly, we can design computationally efficient algorithms subject to all these types of robustness using the same underlying technical ideas, resulting in powerful estimators that are qualitatively quite different from the empirical mean. These connections offer glimpses of a broader landscape of robustness in statistical estimation.\n\nA survey article accompanying this talk is published in IEEE BITS Magazine (https://arxiv.org/abs/2412.02670).",
     references: [],
     showOnAcceptedPage: false,
   },
-    "d3-invited-1": {
+  "d3-invited-1": {
     // Day 3, 09:00
     title: "TBA",
     type: "FSTTCS Invited Talk",
@@ -915,7 +933,7 @@ export const talkCatalog = {
     references: [],
     showOnAcceptedPage: false,
   },
-  "d3-invited-2": {
+  "d2-invited-1": {
     // Day 2, 09:00
     title: "Foundational Constraints for Expressive Refinements",
     type: "FSTTCS Invited Talk",
@@ -923,14 +941,14 @@ export const talkCatalog = {
     speaker: "Ranjit Jhala",
     affiliation: "University of California, San Diego, USA",
     venue: "TBA",
-    abstract: "SMT-based program verifiers are hamstrung by two problems: expressiveness, because predictable verification restricts specifications to the boundaries of SMT decidability, and trust, because the solver is a large, unverified artifact whose soundness bugs may quietly compromise every tool built on it. In this talk, we describe Flex, a foundational Constrained Horn Clause (CHC) solver implemented in Lean, that reduces the constraint solver's trusted base to the kernel alone, and allows using Lean's entire proof ecosystem to verify low-level systems code, via two contributions. First, we show how Flex encodes CHCs as plain Lean propositions where the Horn variables are existentially bound predicates, and how to implement CHC solvers as tactics (meta-programs) that compute kernel-checkable proofs of the CHC propositions. Then, we show how Flex allows us to leapfrog the expressiveness limitations of SMT by unleashing Lean's entire ecosystem of proof machinery to prove arbitrary functional correctness properties of various low-level Rust libraries using the Flux refinement type checker.",
+    abstract:
+      "SMT-based program verifiers are hamstrung by two problems: expressiveness, because predictable verification restricts specifications to the boundaries of SMT decidability, and trust, because the solver is a large, unverified artifact whose soundness bugs may quietly compromise every tool built on it. In this talk, we describe Flex, a foundational Constrained Horn Clause (CHC) solver implemented in Lean, that reduces the constraint solver's trusted base to the kernel alone, and allows using Lean's entire proof ecosystem to verify low-level systems code, via two contributions. First, we show how Flex encodes CHCs as plain Lean propositions where the Horn variables are existentially bound predicates, and how to implement CHC solvers as tactics (meta-programs) that compute kernel-checkable proofs of the CHC propositions. Then, we show how Flex allows us to leapfrog the expressiveness limitations of SMT by unleashing Lean's entire ecosystem of proof machinery to prove arbitrary functional correctness properties of various low-level Rust libraries using the Flux refinement type checker.",
     references: [],
     showOnAcceptedPage: false,
   },
-  
+ 
 
-
-    // ---- FSTTCS invited talks ----
+  // ---- FSTTCS invited talks ----
   // "d1-invited-1": {
   //   // Day 1, 09:00
   //   title: "TBA",
@@ -1002,8 +1020,6 @@ export const talkCatalog = {
   //   abstract: "TBA",
   //   references: [],
   //   showOnAcceptedPage: false,
-  
-  // },
 
- 
+  // },
 };
