@@ -537,7 +537,7 @@ export const talkCatalog = {
     ],
   },
   "d1-pa1-talk-3": {
-    title: "Selective Value-Object Inlining using Hybrid Analysis",
+    title: "Selective Value-Object Inlining Using Hybrid Analysis",
     type: "Talk",
     speaker: "Arjun H Kumar",
     speakerWebsite: "https://www.linkedin.com/in/arjunharik/",

@@ -91,7 +91,7 @@ export const trackBTalkCatalog = {
     references: ["TBA"],
   },
   "tb-d2-t4": {
-    title: "A Zielonka-type Construction for Connectedly Communicating Processes",
+    title: "A Zielonka-Type Construction for Connectedly Communicating Processes",
     type: "Talk",
     speaker: "Béatrice Bérard, Benjamin Monmege, B Srivathsan and Arnab Sur",
     authors: "Béatrice Bérard, Benjamin Monmege, B Srivathsan, Arnab Sur",
@@ -140,7 +140,7 @@ export const trackBTalkCatalog = {
     references: ["TBA"],
   },
   "tb-d3-t4": {
-    title: "Evaluating weighted automata: from the Boolean semiring to finite fields",
+    title: "Evaluating Weighted Automata: From the Boolean Semiring to Finite Fields",
     type: "Talk",
     speaker: "Dmitry Chistikov, Radosław Piórkowski, Neha Rino and Brink van der Merwe",
     authors: "Dmitry Chistikov, Radosław Piórkowski, Neha Rino, Brink van der Merwe",

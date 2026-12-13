@@ -1,18 +1,18 @@
-// Theme badge styling helper (preserved for backwards compatibility)
-export function getTalkThemeClass(theme) {
-  switch (theme) {
-    case "Verification":
-      return "bg-[#cbf3f0] text-[#0e5c5c] font-medium";
-    case "Concurrency and Type Theory":
-      return "bg-[#fdeece] text-[#8e530f] font-medium";
-    case "Compilers":
-      return "bg-[#e0edfb] text-[#145388] font-medium";
-    case "Program Analysis":
-      return "bg-[#fce8df] text-[#934320] font-medium";
-    default:
-      return "bg-slate-100 text-slate-700 font-medium";
-  }
-}
+// // Theme badge styling helper (preserved for backwards compatibility)
+// export function getTalkThemeClass(theme) {
+//   switch (theme) {
+//     case "Verification":
+//       return "bg-[#cbf3f0] text-[#0e5c5c] font-medium";
+//     case "Concurrency and Type Theory":
+//       return "bg-[#fdeece] text-[#8e530f] font-medium";
+//     case "Compilers":
+//       return "bg-[#e0edfb] text-[#145388] font-medium";
+//     case "Program Analysis":
+//       return "bg-[#fce8df] text-[#934320] font-medium";
+//     default:
+//       return "bg-slate-100 text-slate-700 font-medium";
+//   }
+// }
 
 import { talkCatalog } from "./talkCatalog";
 import { buildSchedule } from "./scheduleBuilder";
@@ -47,7 +47,7 @@ const scheduleLayout = [
             title: "FSTTCS Invited talk",
             chair: "TBA",
             chairWebsite: "",
-            venue: "TBA",
+            venue: "LH 114",
             track: "FSTTCS",
             talkIds: ["d1-invited-1"],
             times: ["09:00 – 10:00"],
@@ -64,14 +64,14 @@ const scheduleLayout = [
             category: "ceremony",
             time: "10:30 – 10:35",
             title: "RHPL Opening Ceremony",
-            venue: "TBA",
+            venue: "LH 114",
           },
           {
             id: "day-1-slot-4",
             category: "session",
             time: "10:35 – 11:30",
             title: "Compilers - I",
-            venue: "TBA",
+            venue: "LH 114",
             chair: "TBA",
             chairWebsite: "TBA",
             talkIds: ["d2-c2-talk-2", "d1-c1-talk-3", "d3-c3-talk-2"],
@@ -82,7 +82,7 @@ const scheduleLayout = [
             category: "session",
             time: "11:35 – 12:35",
             title: "Program Analysis - I",
-            venue: "TBA",
+            venue: "LH 114",
             chair: "TBA",
             chairWebsite: "TBA",
             talkIds: ["d1-pa2-talk-1", "d1-pa1-talk-2", "d2-v-talk-2"],
@@ -101,7 +101,7 @@ const scheduleLayout = [
             title: "FSTTCS Invited talk",
             chair: "TBA",
             chairWebsite: "",
-            venue: "TBA",
+            venue: "LH 114",
             track: "FSTTCS",
             talkIds: ["d1-invited-2"],
             times: ["14:00 – 15:00"],
@@ -118,7 +118,7 @@ const scheduleLayout = [
             category: "session",
             time: "15:30 – 17:00",
             title: "Formal Verification",
-            venue: "TBA",
+            venue: "LH 111",
             track: "Track B in RHPL",
             chair: "TBA",
             chairWebsite: "TBA",
@@ -131,7 +131,7 @@ const scheduleLayout = [
             time: "17:00 – 17:30",
             title: "Formal Verification",
             track: "RHPL in Track B",
-            venue: "TBA",
+            venue: "LH 111",
             chair: "TBA",
             chairWebsite: "TBA",
             talkIds: ["d2-v-talk-3", "d2-v-talk-4"],
@@ -156,7 +156,7 @@ const scheduleLayout = [
     blocks: [
       {
         blockName: "Morning Session",
-        timeRange: "09:00 – 12:40",
+        timeRange: "09:00 – 12:25",
         items: [
           {
             id: "day-2-slot-1",
@@ -165,7 +165,7 @@ const scheduleLayout = [
             title: "FSTTCS Invited talk",
             chair: "TBA",
             chairWebsite: "",
-            venue: "TBA",
+            venue: "LH 114",
             track: "FSTTCS",
             talkIds: ["d2-invited-1"],
             times: ["09:00 – 10:00"],
@@ -182,7 +182,7 @@ const scheduleLayout = [
             category: "session",
             time: "10:30 – 11:30",
             title: "Verification and Testing",
-            venue: "TBA",
+            venue: "LH 114",
             chair: "TBA",
             chairWebsite: "TBA",
             talkIds: ["d2-v-talk-1", "d1-pa2-talk-2", "d1-pa1-talk-1"],
@@ -191,9 +191,9 @@ const scheduleLayout = [
           {
             id: "day-2-slot-4",
             category: "session",
-            time: "11:35 – 12:40",
+            time: "11:35 – 12:25",
             title: "Compilers - II",
-            venue: "TBA",
+            venue: "LH 114",
             chair: "TBA",
             chairWebsite: "TBA",
             talkIds: ["d1-c1-talk-2",
@@ -216,7 +216,7 @@ const scheduleLayout = [
             title: "FSTTCS Invited talk",
             chair: "TBA",
             chairWebsite: "",
-            venue: "TBA",
+            venue: "LH 114",
             track: "FSTTCS",
             talkIds: ["d2-invited-2"],
             times: ["14:00 – 15:00"],
@@ -233,7 +233,7 @@ const scheduleLayout = [
             category: "session",
             time: "15:30 – 16:10",
             title: "Automata and MDPs",
-            venue: "TBA",
+            venue: "LH 111",
             track: "RHPL in Track B",
             chair: "TBA",
             chairWebsite: "TBA",
@@ -245,7 +245,7 @@ const scheduleLayout = [
             category: "panel",
             time: "16:15 – 17:15",
             title: "Panel Discussion",
-            venue: "TBA",
+            venue: "LH 111",
             track: "RHPL in Track B",
             moderator: "Ashish Mishra",
             moderatorWebsite: "https://aegis-iisc.github.io/",
@@ -322,7 +322,7 @@ const scheduleLayout = [
             category: "session",
             time: "10:30 – 11:30",
             title: "Program Analysis - II",
-            venue: "TBA",
+            venue: "LH 114",
             chair: "TBA",
             chairWebsite: "TBA",
             talkIds: ["d2-c2-talk-1", "d1-c1-talk-1", "d1-pa1-talk-3"],
@@ -333,7 +333,7 @@ const scheduleLayout = [
             category: "session",
             time: "11:35 – 12:35",
             title: "Practical Verification and Language Design",
-            venue: "TBA",
+            venue: "LH 111",
             track: "RHPL in Track B",
             chair: "TBA",
             chairWebsite: "TBA",
@@ -353,7 +353,7 @@ const scheduleLayout = [
             title: "FSTTCS Invited talk",
             chair: "TBA",
             chairWebsite: "",
-            venue: "TBA",
+            venue: "LH 114",
             track: "FSTTCS",
             talkIds: ["d3-invited-2"],
             times: ["14:00 – 15:00"],
@@ -370,7 +370,7 @@ const scheduleLayout = [
             category: "session",
             time: "15:30 – 16:30",
             title: "Concurrency and Type Theory",
-            venue: "TBA",
+            venue: "LH 114",
             chair: "TBA",
             chairWebsite: "TBA",
             talkIds: ["d3-ct-talk-1", "d3-ct-talk-2", "d3-ct-talk-3", "d3-ct-talk-4"],
@@ -381,7 +381,7 @@ const scheduleLayout = [
             category: "session",
             time: "16:35 – 17:15",
             title: "Concurrency",
-            venue: "TBA",
+            venue: "LH 111",
             track: "RHPL in Track B",
             chair: "TBA",
             chairWebsite: "TBA",
@@ -392,7 +392,7 @@ const scheduleLayout = [
             id: "day-3-slot-10",
             category: "ceremony",
             time: "17:15 – 17:25",
-            title: "Track B and RHPL Closing Ceremony",
+            title: "FSTTCS and RHPL Closing Ceremony",
             venue: "TBA",
           },
         ],
