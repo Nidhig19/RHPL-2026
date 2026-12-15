@@ -574,7 +574,7 @@ const Schedule = () => {
                                                 ) : (
                                                     <span>{personName}</span>
                                                 )}
-                                                {isPanel && activeItem.affiliation && (
+                                                {activeItem.affiliation && (
                                                     <span className="text-slate-500">
                                                         · {activeItem.affiliation}
                                                     </span>
