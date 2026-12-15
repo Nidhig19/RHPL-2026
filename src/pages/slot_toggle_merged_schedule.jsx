@@ -630,8 +630,13 @@ const Schedule = () => {
                                     );
                                 };
 
+                                // const showSubVenue =
+                                //     subTalk.venue && subTalk.venue !== activeItem.venue;
+                                const subVenue = (subTalk.venue || "").trim();
                                 const showSubVenue =
-                                    subTalk.venue && subTalk.venue !== activeItem.venue;
+                                    Boolean(subVenue) &&
+                                    subVenue.toUpperCase() !== "TBA" &&
+                                    subVenue !== (activeItem.venue || "").trim();
 
                                 return (
                                     <div

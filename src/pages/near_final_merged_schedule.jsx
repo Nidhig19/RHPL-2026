@@ -670,92 +670,92 @@ const Schedule = () => {
                                             )
                                         )}
 
-                                     {/* Content */}
-<div className="flex-1 min-w-0 pl-3 sm:pl-4 lg:pl-5 border-l-2 border-slate-200">
-    {/* Mobile & Tablet (< lg): publication tags + differing venue above the title */}
-    {((!isPanel && pubItems.length > 0) || showSubVenue) && (
-        <div className="flex lg:hidden flex-wrap items-center gap-1.5 mb-1.5">
-            {!isPanel &&
-                pubItems.map((pub, pubIdx) =>
-                    renderPubTag(pub, pubIdx, true)
-                )}
-            {showSubVenue && (
-                <span className="text-xs text-slate-500 inline-flex items-center gap-1">
-                    <SleekPinIcon />
-                    <span>{subTalk.venue}</span>
-                </span>
-            )}
-        </div>
-    )}
+                                        {/* Content */}
+                                        <div className="flex-1 min-w-0 pl-3 sm:pl-5 border-l-2 border-slate-200">
+                                            {/* Title (full width on mobile) + desktop-only tags */}
+                                            <div className="flex items-start justify-between gap-3 sm:gap-12 mb-1">
+                                                <Link
+                                                    to={
+                                                        isPanel
+                                                            ? activeItem.link || "/panel_discussion"
+                                                            : `/schedule/${subTalk.id}`
+                                                    }
+                                                    state={isPanel ? undefined : { from: "schedule" }}
+                                                    className="font-serif text-[0.95rem] sm:text-base xl:text-lg font-medium text-[#06152c] hover:text-[#0e6ba8] hover:underline leading-snug flex-1 min-w-0 break-words"
 
-    {/* Title + Desktop-only (lg+) side-by-side tags */}
-    <div className="flex items-start justify-between gap-3 lg:gap-6 mb-1">
-        <Link
-            to={
-                isPanel
-                    ? activeItem.link || "/panel_discussion"
-                    : `/schedule/${subTalk.id}`
-            }
-            state={isPanel ? undefined : { from: "schedule" }}
-            className="font-serif text-[0.95rem] sm:text-base xl:text-lg font-medium text-[#06152c] hover:text-[#0e6ba8] hover:underline leading-snug flex-1 min-w-0 break-words"
-            style={{
-                fontFamily: "'Libre Caslon Text', Georgia, serif",
-            }}
-        >
-            {subTalk.title}
-        </Link>
+                                                    style={{
+                                                        fontFamily: "'Libre Caslon Text', Georgia, serif",
+                                                    }}
+                                                >
+                                                    {subTalk.title}
+                                                </Link>
 
-        {!isPanel && pubItems.length > 0 && (
-            <div className="hidden lg:flex flex-wrap items-center justify-end gap-1.5 shrink-0 mt-0.5">
-                {pubItems.map((pub, pubIdx) =>
-                    renderPubTag(pub, pubIdx, false)
-                )}
-            </div>
-        )}
-    </div>
+                                                {!isPanel && pubItems.length > 0 && (
+                                                    <div className="hidden sm:flex flex-wrap items-center justify-end gap-1.5 shrink-0 mt-0.5">
+                                                        {pubItems.map((pub, pubIdx) =>
+                                                            renderPubTag(pub, pubIdx, false)
+                                                        )}
+                                                    </div>
+                                                )}
+                                            </div>
 
-    {/* Speaker / Moderator */}
-    {(subTalk.moderator ||
-        subTalk.speaker) && (() => {
-            const talkMeta = talksById.get(subTalk.id) || {};
-            const mergedTalk = { ...talkMeta, ...subTalk };
-            const personName =
-                subTalk.moderator || subTalk.speaker;
-            const rawSite = subTalk.moderator
-                ? mergedTalk.moderatorWebsite
-                : mergedTalk.speakerWebsite;
-            const siteUrl = getValidWebsiteUrl(rawSite);
+                                            {(subTalk.moderator ||
+                                                subTalk.speaker) && (() => {
+                                                    const talkMeta = talksById.get(subTalk.id) || {};
+                                                    const mergedTalk = { ...talkMeta, ...subTalk };
+                                                    const personName =
+                                                        subTalk.moderator || subTalk.speaker;
+                                                    const rawSite = subTalk.moderator
+                                                        ? mergedTalk.moderatorWebsite
+                                                        : mergedTalk.speakerWebsite;
+                                                    const siteUrl = getValidWebsiteUrl(rawSite);
 
-            return (
-                <p className="text-sm sm:text-base text-slate-700 font-normal mt-1 leading-relaxed">
-                    {subTalk.moderator && (
-                        <span className="font-normal text-slate-600">
-                            Moderator:{" "}
-                        </span>
-                    )}
-                    {siteUrl ? (
-                        <a
-                            href={siteUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="font-medium text-[#0e6ba8] hover:underline"
-                        >
-                            {personName}
-                        </a>
-                    ) : (
-                        <span>{personName}</span>
-                    )}
-                    {subTalk.affiliation && (
-                        <span className="text-slate-500">
-                            {" "}
-                            · {subTalk.affiliation}
-                        </span>
-                    )}
-                </p>
-            );
-        })()}
-</div>
+                                                    return (
+                                                        <p className="text-sm sm:text-base text-slate-700 font-normal mt-1 leading-relaxed">
+                                                            {subTalk.moderator && (
+                                                                <span className="font-normal text-slate-600">
+                                                                    Moderator:{" "}
+                                                                </span>
+                                                            )}
+                                                            {siteUrl ? (
+                                                                <a
+                                                                    href={siteUrl}
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    onClick={(e) => e.stopPropagation()}
+                                                                    className="font-medium text-[#0e6ba8] hover:underline"
+                                                                >
+                                                                    {personName}
+                                                                </a>
+                                                            ) : (
+                                                                <span>{personName}</span>
+                                                            )}
+                                                            {subTalk.affiliation && (
+                                                                <span className="text-slate-500">
+                                                                    {" "}
+                                                                    · {subTalk.affiliation}
+                                                                </span>
+                                                            )}
+                                                        </p>
+                                                    );
+                                                })()}
+
+                                            {/* Mobile-only: publication tags + differing venue, below the speaker */}
+                                            {((!isPanel && pubItems.length > 0) || showSubVenue) && (
+                                                <div className="flex sm:hidden flex-wrap items-center gap-2 mt-2">
+                                                    {!isPanel &&
+                                                        pubItems.map((pub, pubIdx) =>
+                                                            renderPubTag(pub, pubIdx, true)
+                                                        )}
+                                                    {showSubVenue && (
+                                                        <span className="text-xs text-slate-500 inline-flex items-center gap-1">
+                                                            <SleekPinIcon />
+                                                            <span>{subTalk.venue}</span>
+                                                        </span>
+                                                    )}
+                                                </div>
+                                            )}
+                                        </div>
                                     </div>
                                 );
                             })}
@@ -882,4 +882,3 @@ const Schedule = () => {
 };
 
 export default Schedule;
-
