@@ -46,7 +46,8 @@ const scheduleLayout = [
             time: "09:00 – 10:00",
             title: "FSTTCS Invited talk",
             chair: "Ramprasad Saptharishi",
-            chairWebsite: "",
+            chairWebsite: "https://www.tcs.tifr.res.in/~ramprasad",
+            affiliation:"TIFR",
             venue: "LH 114",
             track: "FSTTCS",
             talkIds: ["d1-invited-1"],
@@ -272,7 +273,7 @@ const scheduleLayout = [
             time: "17:30 – 19:00",
             borderTheme: "blue",
             title: "IARCS Business Meet",
-            venue: "TBA",
+            venue: "LH 114",
           },
           {
             id: "day-2-slot-11",
