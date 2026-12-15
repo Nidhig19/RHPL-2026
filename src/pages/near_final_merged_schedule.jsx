@@ -1,5 +1,3 @@
-
-
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { scheduleHierarchy, talks } from "../data/talks";
@@ -282,18 +280,18 @@ const Schedule = () => {
                     key={rhplItem.id}
                     className="relative overflow-hidden bg-gradient-to-r from-amber-50/80 via-orange-50/60 to-amber-50/80 border-y-2 border-orange-200/80 py-4 px-5 my-2 shadow-[0_2px_10px_rgba(234,88,12,0.04)]"
                 >
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
                             <span className="font-mono font-bold text-xs sm:text-sm text-[#ea580c] bg-white border border-orange-200 px-3 py-1 rounded-md shadow-xs">
                                 {rhplItem.time}
                             </span>
                         </div>
 
-                        <div className="flex-1 flex items-center gap-2.5 sm:ml-4">
+                        <div className="flex-1 min-w-0 flex items-center gap-2.5 lg:ml-4">
                             <div className="w-8 h-8 rounded-full bg-white border border-orange-200/90 flex items-center justify-center text-[#ea580c] shadow-xs shrink-0">
                                 <MealIcon />
                             </div>
-                            <h4 className="font-serif font-bold text-[#06152c] text-base sm:text-lg">
+                            <h4 className="font-serif font-bold text-[#06152c] text-base sm:text-lg [text-wrap:pretty]">
                                 {rhplItem.title}
                             </h4>
                         </div>
@@ -862,7 +860,7 @@ const Schedule = () => {
                                         <h3 className="text-lg sm:text-xl font-bold text-[#06152c] tracking-wide uppercase">
                                             {block.blockName}
                                         </h3>
-                                        <span className="text-xs sm:text-sm font-mono font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded ml-1">
+                                        <span className="text-xs sm:text-sm font-mono font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded ml-1 whitespace-nowrap shrink-0">
                                             {block.timeRange}
                                         </span>
                                     </div>

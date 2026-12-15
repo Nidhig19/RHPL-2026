@@ -128,10 +128,10 @@ export const talkCatalog = {
   "d1-pa1-talk-2": {
     title: "Synergistic Program Analyzer",
     type: "Talk",
-    speaker: "Komondoor V Raghavan",
-    speakerWebsite: "https://www.csa.iisc.ac.in/~raghavan/",
+    speaker: "Anshuman Dhuliya",
+    speakerWebsite: "https://github.com/adhuliya",
     authors: "Anshuman Dhuliya, Uday Khedker, Komondoor V Raghavan",
-    affiliation: "IISc, Bengaluru",
+    affiliation: "IIT Bombay",
     venue: "TBA",
     publishedAt: "SCP '26",
     publicationUrl: "https://www.sciencedirect.com/",
