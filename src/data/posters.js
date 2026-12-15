@@ -234,7 +234,7 @@ export const posters = [
   },
   {
     id: "presentation-009",
-    title: "SeQLean: Verifying SQL queries using Lean",
+    title: "SeQLean: Verifying SQL Queries using Lean",
     type: "Poster",
     speaker: "Anirudh Gupta",
     speakerWebsite:"https://anirudhg07.github.io",
