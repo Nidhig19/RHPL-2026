@@ -1,3 +1,5 @@
+
+
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { scheduleHierarchy, talks } from "../data/talks";
@@ -527,7 +529,7 @@ const Schedule = () => {
                             {/* Row 1: Title (left) & Venue Pin (right) */}
                             <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-2 sm:gap-3">
                                 <h3
-                                    className="font-serif text-lg sm:text-xl font-semibold text-[#06152c] leading-snug flex-1 min-w-0"
+                                    className="font-serif text-lg sm:text-xl font-semibold text-[#06152c] leading-snug flex-1 min-w-0 [text-wrap:pretty]"
                                     style={{ fontFamily: "'Libre Caslon Text', Georgia, serif" }}
                                 >
                                     {activeItem.title}
@@ -630,8 +632,13 @@ const Schedule = () => {
                                     );
                                 };
 
+                                // const showSubVenue =
+                                //     subTalk.venue && subTalk.venue !== activeItem.venue;
+                                const subVenue = (subTalk.venue || "").trim();
                                 const showSubVenue =
-                                    subTalk.venue && subTalk.venue !== activeItem.venue;
+                                    Boolean(subVenue) &&
+                                    subVenue.toUpperCase() !== "TBA" &&
+                                    subVenue !== (activeItem.venue || "").trim();
 
                                 return (
                                     <div
@@ -673,7 +680,7 @@ const Schedule = () => {
                                         {/* Content */}
                                         <div className="flex-1 min-w-0 pl-3 sm:pl-5 border-l-2 border-slate-200">
                                             {/* Title (full width on mobile) + desktop-only tags */}
-                                            <div className="flex items-start justify-between gap-3 sm:gap-12 mb-1">
+                                            <div className="flex items-start justify-between gap-3 lg:gap-8 mb-1">
                                                 <Link
                                                     to={
                                                         isPanel
@@ -681,7 +688,7 @@ const Schedule = () => {
                                                             : `/schedule/${subTalk.id}`
                                                     }
                                                     state={isPanel ? undefined : { from: "schedule" }}
-                                                    className="font-serif text-[0.95rem] sm:text-base xl:text-lg font-medium text-[#06152c] hover:text-[#0e6ba8] hover:underline leading-snug flex-1 min-w-0 break-words"
+                                                    className="font-serif text-[0.95rem] sm:text-base xl:text-lg font-medium text-[#06152c] hover:text-[#0e6ba8] hover:underline leading-snug flex-1 min-w-0 break-words [text-wrap:pretty]"
 
                                                     style={{
                                                         fontFamily: "'Libre Caslon Text', Georgia, serif",
@@ -691,7 +698,7 @@ const Schedule = () => {
                                                 </Link>
 
                                                 {!isPanel && pubItems.length > 0 && (
-                                                    <div className="hidden sm:flex flex-wrap items-center justify-end gap-1.5 shrink-0 mt-0.5">
+                                                    <div className="hidden lg:flex flex-wrap items-center justify-end gap-1.5 shrink-0 max-w-[35%] mt-0.5">
                                                         {pubItems.map((pub, pubIdx) =>
                                                             renderPubTag(pub, pubIdx, false)
                                                         )}
@@ -742,7 +749,7 @@ const Schedule = () => {
 
                                             {/* Mobile-only: publication tags + differing venue, below the speaker */}
                                             {((!isPanel && pubItems.length > 0) || showSubVenue) && (
-                                                <div className="flex sm:hidden flex-wrap items-center gap-2 mt-2">
+                                                <div className="flex lg:hidden flex-wrap items-center gap-2 mt-2">
                                                     {!isPanel &&
                                                         pubItems.map((pub, pubIdx) =>
                                                             renderPubTag(pub, pubIdx, true)
@@ -882,3 +889,4 @@ const Schedule = () => {
 };
 
 export default Schedule;
+
