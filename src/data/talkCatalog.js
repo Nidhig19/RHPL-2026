@@ -8,7 +8,7 @@
 // (used for FSTTCS papers presented in unified RHPL sessions).
 
 export const talkCatalog = {
-   "supriya": {
+  supriya: {
     title:
       "CoS-SSA: SSA for Sparse Context-Sensitive Interprocedural Analysis and Optimization",
     type: "Talk",
@@ -18,7 +18,7 @@ export const talkCatalog = {
     publishedAt: "Unpublished",
     abstract:
       "A compiler uses an intermediate representation (IR) to perform analyses and optimisations. Static Single Assignment (SSA)is the most commonly used IR by production compilers. The SSAform of a program connects definitions to their uses in the form of def-use edges. SSA ensures that every use has a single definition reaching it. This enables fast sparse analyses and gives flow sensitivity for free. However, the commonly used SSA form is restricted to the intraprocedural level and does not construct SSA for global variables and address-taken local variables. Past attempts to extend SSA to the interprocedural level, have been context-insensitive. Hence the scope of analyses and optimisations in modern compilers is also restricted to the intraprocedural level.\n\nWe propose a context-sensitive SSA (CoS-SSA) which extends SSA to direct and indirect accesses of global and local variables while maintaining context sensitivity. This enables context-sensitive sparse interprocedural analysis giving both flow and context sensitivity for free.\n\nOur formalisation, data flow analyses and algorithms to construct CoS-SSA is in its final shape and the implementation is underway. I had presented introduction of CoS-SSA in RHPL 2025. This year I plan to present the core of our formalization that allows us to construct a bounded CoS-SSA in the presence of recursion.",
-      references:[],
+    references: [],
     showOnAcceptedPage: true,
   },
   "d1-c1-talk-2": {
@@ -107,7 +107,7 @@ export const talkCatalog = {
     affiliation: "IIT Hyderabad",
     venue: "TBA",
     publishedAt: "CO-NEXT '26",
-    publicationUrl: "https://openreview.net/forum?id=Wl3Wkpbq7f",
+    publicationUrl: "https://dl.acm.org/doi/10.1145/3856981",
     abstract:
       "Modern cloud infrastructures increasingly rely on eBPF-based Network Functions (NFs) for critical dataplane tasks, including observability, security, and load balancing. Because developing production-grade eBPF programs requires significant expertise, operators are increasingly deploying third-party, “off-the-shelf” solutions distributed as opaque bytecode. While the Linux kernel’s eBPF verifier guarantees safety, it remains agnostic to the functional correctness of network logic; consequently, verifier-safe bytecode can still exhibit incorrect behavior, resulting in both intra-NF functional failures and inter-NF compositional failures. To effectively manage these opaque bytecodes, network operators require mechanisms to validate packet-processing behavior and diagnose violations when they occur. This paper presents Yaksha-Prashna [1], a scalable system for validating eBPF bytecode and providing actionable diagnostic feedback. Yaksha-Prashna pairs a network-aware analyzer—which reconstructs packet-processing semantics from opaque eBPF bytecode to build a Network Context Model (NCM)—with a unified query language and engine that supports both validation assertions and diagnostic retrieval queries. By employing control-flow-guided dataflow analysis and an “analyze once, query multiple times” design, Yaksha-Prashna scales to complex, production-grade NFs while avoiding the computational overheads of state-of-the-art validation methods. Evaluation on 32 real-world NFs from production sources, including Cilium, Katran, and Suricata, demonstrates that Yaksha-Prashna accurately extracts network context in milliseconds. Compared to Klint and DRACO, Yaksha-Prashna matches expressivity while achieving 200–1000× lower validation time.",
     references: [
@@ -134,7 +134,7 @@ export const talkCatalog = {
     affiliation: "IIT Bombay",
     venue: "TBA",
     publishedAt: "SCP '26",
-    publicationUrl: "https://www.sciencedirect.com/",
+    publicationUrl: "https://www.sciencedirect.com/science/article/pii/S016764232600136X",
     abstract:
       "Data ﬂow analysis research has traditionally focused on creating individual, specialized analyses to discover speciﬁc program properties. While this approach has yielded a rich collection of useful analyses, research has shown that analyses can achieve higher precision when they collaborate with each other. However, enabling such collaborations can be non-trivial because interactions between each pair of analyses in the system must be examined. An analysis A collaborates with analysis B if A uses the information computed by B or vice versa. This collaboration is typically enabled by closely examining relationships between the information computed by each analysis and how it can be used by other analyses in the system to achieve higher precision. This eﬀort quickly scales up with the number of analyses in the system, as the relationship between all pairs of analyses has to be examined to enable such collaborations. Our system is an attempt to preempt this eﬀort by allowing the inclusion of an analysis without having to examine the relationship between the analysis and other analyses in the system.\n\nWe propose a general framework called Synergistic Program Analyzer (SPAN) that automatically enables collaboration between analyses, without requiring knowledge of other analyses in the system. SPAN uses statement views which can be more ﬂexible vis-à-vis program transformations. A statement view gently proposes an alternative interpretation, whereas a program transformation overwrites the code in place. For each program statement in SPAN, analyses acting as producers can propose alternative views of that statement, while analyses acting as consumers can independently select which views to use in their computations. This enables consumers to potentially beneﬁt from the views produced by other analyses, while also allowing analyses to produce and consume their own views. SPAN formally deﬁnes the set of allowed views for statements on its custom three-address intermediate representation (SPAN IR) and enables consumers to select relevant views without knowing the producers. Our experiments show that SPAN can enable automatic collaborations between analyses and achieve improvements in precision. When points-to analysis collaborates with live variables analysis, SPAN is also faster and uses less memory than points-to analysis alone, while for reaching deﬁnitions and interval analyses it incurs a marginal increase in analysis time compared to other automated methods.",
     references: [
@@ -156,12 +156,25 @@ export const talkCatalog = {
     authors:
       "Priyanka Darke, Sahil Sulakhe, Abhishek Londhe, Supratik Chakraborty",
     affiliation: "TCS Research",
+    speakerWebsite:
+      "https://scholar.google.com/citations?hl=en&user=vcjuVbkAAAAJ&view_op=list_works",
     venue: "TBA",
     publishedAt: "ICECCS '26",
     publicationUrl: "https://formal-analysis.com/iceccs/2026/",
-    abstract: "TBA",
+    abstract:
+      "Object-sensitive pointer analysis is fundamental to static analysis of object-oriented programs because it distinguishes individual object instances, field accesses, and method invocation contexts. However, precisely tracking every context for every object is infeasible, so practical analyses bound the depth of receiver-object contexts, inevitably reducing precision. In this paper, we introduce LLM-assisted Object-Sensitive Pointer Analysis (LLM-OSPA), a hybrid approach that eliminates traditional restrictions on receiver context depth. It integrates scalable static analysis, LLM-driven semantic reasoning, and loop abstraction for object-oriented programs. LLMs refine imprecise pointer approximations generated by a scalable static analysis, while soundness of all refinements is ensured by model checking loop abstractions. We evaluated LLM-OSPA on 13 real life Java benchmarks. Our evaluation shows that LLM-OSPA achieved complete resolution of polymorphic calls in nine benchmarks and 12-83% in others, while its precise points-to data reduced null-pointer exception warnings by 65% in real-world opensource applications. These findings highlight the potential of combining formal methods with AI-driven semantic reasoning for precise pointer analysis of large and complex object-oriented software systems.",
     references: [
-      // "Bharti Chimdyalwar et al. 30th International Conference on Engineering of Complex Computer Systems (ICECCS 2026).",
+      {
+        id: 1,
+        type: "Conference paper",
+        title: "LLM-assisted Object-Sensitive Pointer Analysis",
+        authors:
+          "Bharti Chimdyalwar, Priyanka Darke, Sahil Sulakhe, Abhishek Londhe, Supratik Chakraborty",
+        venue:
+          "The 30th International Conference on Engineering of Complex Computer Systems",
+        year: 2026,
+        doi: "10.1007/978-3-032-45357-0_18",
+      },
     ],
   },
   "d1-fv-talk-1": {
@@ -946,7 +959,6 @@ export const talkCatalog = {
     references: [],
     showOnAcceptedPage: false,
   },
- 
 
   // ---- FSTTCS invited talks ----
   // "d1-invited-1": {
