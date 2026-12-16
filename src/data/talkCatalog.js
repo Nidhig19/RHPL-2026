@@ -558,7 +558,7 @@ export const talkCatalog = {
     affiliation: "Advanced Micro Devices (AMD)",
     venue: "TBA",
     publishedAt: "CGO '26",
-    publicationUrl: "https://ieeexplore.ieee.org/",
+    publicationUrl: "https://ieeexplore.ieee.org/document/11395193",
     abstract:
       "Objects in OO programming languages usually enclose a set of fields that represent their state, which can be changed by mutating the values of the fields. However, often times objects act just as wrappers over primitive values, and their identity depends purely on the values of their fields. This implies that any change in field-values results into a different object altogether. Utilizing this idea, various programming languages allow the declaration of value classes (or types) whose objects, once initialized, do not undergo mutation and consequently allow various compiler optimizations.\n\nObject flattening is one such optimization that inlines the fields of an object inside its containers. Because the optimization applies directly to immutable objects, Java is expected to let programmers mark compatible classes as value types and to let Java Virtual Machines (JVMs) flatten their instances (value objects) transparently. The expected benefits are a smaller memory footprint, faster field access, and better overall performance. This work describes the surprises and challenges we faced while experimenting with value types and object flattening on a real-world JVM and presents an efficient strategy that selectively flattens profitable value objects using a combination of static and dynamic analyses.\n\nOur value-object flattening strategy is based on insights that span the source program, the just-in-time (JIT) compiler employed by the JVM, as well as the underlying hardware. The first insight identifies source-level patterns that favour and oppose value-object flattening. The second insight finds an interesting dependence of object flattening on object scalarization [1] and estimates the capability of the JIT in avoiding overheads using escape analysis. Finally, the third insight correlates container objects with cache line size, based on the load semantics of object fields. In order to develop an efficient strategy to flatten potentially profitable objects, we capture these insights in a tool called VFLATTEN that uses a novel combination of static and dynamic analyses and flattens value objects selectively in a production Java runtime.",
     references: [
@@ -617,7 +617,7 @@ export const talkCatalog = {
       },
       {
         name: "LATTE '26",
-        url: "https://latte-workshop.org/2026/papers/anvil.pdf",
+        url: "https://capra.cs.cornell.edu/latte26/paper/latte26-final29.pdf",
       },
     ],
     publications: [
@@ -627,7 +627,7 @@ export const talkCatalog = {
       },
       {
         name: "LATTE '26",
-        url: "https://latte-workshop.org/2026/papers/anvil.pdf",
+        url: "https://capra.cs.cornell.edu/latte26/paper/latte26-final29.pdf",
       },
     ],
     abstract:
