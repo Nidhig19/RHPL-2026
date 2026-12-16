@@ -27,7 +27,7 @@ export const talkCatalog = {
     speaker: "Manas Thakur",
     authors: "Meetesh Kalpesh Mehta, Anirudh Garg, Aneeket Yadav, Manas Thakur",
     affiliation: "IIT Bombay",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "OOPSLA '26",
     publicationUrl: "https://doi.org/10.1145/3798273",
     abstract:
@@ -54,7 +54,7 @@ export const talkCatalog = {
     speaker: "Nilesh Shah",
     authors: "Nilesh Shah, Ramakrishna Upadrasta",
     affiliation: "IIT Hyderabad",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "CGO '26",
     publicationUrl: "https://doi.org/10.1109/CGO68049.2026.11395211",
     abstract:
@@ -80,7 +80,7 @@ export const talkCatalog = {
     speaker: "Ruchi Kumari",
     authors: "Yashwanth Boda, Abhijit Chunduri, Ruchi Kumari, Awanish Pandey",
     affiliation: "IIT Roorkee",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "CC '26",
     publicationUrl: "https://doi.org/10.1145/3771775.3786271",
     abstract:
@@ -105,7 +105,7 @@ export const talkCatalog = {
     authors:
       "Ramakrishna Upadrasta, S. VenkataKeerthy, Praveen Tammana, Sayandeep Sen, Palanivel Kodeswaran, Theophilus A. Benson, Pragna Mamidipaka, R V B R N Aaseesh, K Shiv Kumar, Animesh Singh",
     affiliation: "IIT Hyderabad",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "CO-NEXT '26",
     publicationUrl: "https://dl.acm.org/doi/10.1145/3856981",
     abstract:
@@ -132,7 +132,7 @@ export const talkCatalog = {
     speakerWebsite: "https://github.com/adhuliya",
     authors: "Anshuman Dhuliya, Uday Khedker, Komondoor V Raghavan",
     affiliation: "IIT Bombay",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "SCP '26",
     publicationUrl: "https://www.sciencedirect.com/science/article/pii/S016764232600136X",
     abstract:
@@ -158,7 +158,7 @@ export const talkCatalog = {
     affiliation: "TCS Research",
     speakerWebsite:
       "https://scholar.google.com/citations?hl=en&user=vcjuVbkAAAAJ&view_op=list_works",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "ICECCS '26",
     publicationUrl: "https://formal-analysis.com/iceccs/2026/",
     abstract:
@@ -183,7 +183,7 @@ export const talkCatalog = {
     speaker: "Patricia Bouyer, B Srivathsan and Vaishnavi Vishwanath",
     authors: "Patricia Bouyer, B Srivathsan, Vaishnavi Vishwanath",
     affiliation: "LMF, CNRS, France / CMI, India",
-    venue: "TBA",
+    venue: "LH 111",
     publishedAt: "FSTTCS '26",
     showOnAcceptedPage: false,
     publicationUrl: "https://www.fsttcs.org.in/2026/",
@@ -200,8 +200,8 @@ export const talkCatalog = {
     speaker: "Alvin George, Deepak D'Souza and Pavithra Prabhakar",
     authors: "Alvin George, Deepak D'Souza, Pavithra Prabhakar",
     affiliation: "IISc, Bengaluru / Kansas State University, USA",
-    venue: "TBA",
-    publishedAt: "FSTTCS'26",
+    venue: "LH 111",
+    publishedAt: "FSTTCS '26",
     publicationUrl: "https://www.fsttcs.org.in/2026/",
     abstract: "TBA",
     // abstract:
@@ -215,8 +215,8 @@ export const talkCatalog = {
     speaker: "Ravindra Metta, Kumar Madhukar and Samarjit Chakraborty",
     authors: "Ravindra Metta, Kumar Madhukar, Samarjit Chakraborty",
     affiliation: "TCS Research / IIT Delhi / UNC Chapel Hill",
-    venue: "TBA",
-    publishedAt: "FSTTCS'26",
+    venue: "LH 111",
+    publishedAt: "FSTTCS '26",
     publicationUrl: "https://www.fsttcs.org.in/2026/",
     abstract: "TBA",
     // abstract:
@@ -229,7 +229,7 @@ export const talkCatalog = {
     speaker: "Shashi Kant Pandey",
     authors: "Shashi Kant Pandey, Varsha Jarali",
     affiliation: "SETS, Chennai",
-    venue: "TBA",
+    venue: "LH 111",
     publishedAt: "Unpublished",
     publicationUrl: "",
     abstract:
@@ -253,7 +253,7 @@ export const talkCatalog = {
     authors:
       "Akhilesh Balaji, Shashank Pandey, T.V.H. Prathamesh, Kshitij Salunke, Aalok Thakkar",
     affiliation: "Krea University",
-    venue: "TBA",
+    venue: "LH 111",
     publishedAt: "Unpublished",
     publicationUrl: "",
     abstract: "TBA",
@@ -266,7 +266,7 @@ export const talkCatalog = {
     authors:
       "Abhishek Uppar, Omar Muhammad, Sumanth Prabhu, Deepak D'Souza, P. Madhusudhan, Adithya Murali",
     affiliation: "IISc, Bengaluru",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "PLDI '26",
     publicationUrl: "https://doi.org/10.1145/3808305",
     abstract:
@@ -290,7 +290,7 @@ export const talkCatalog = {
     speaker: "Ravindra Metta",
     authors: "Ravindra Metta",
     affiliation: "TCS Research",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "RTSS '26",
     publicationUrl: "https://2026.rtss.org/program/program/",
     abstract:
@@ -315,7 +315,7 @@ export const talkCatalog = {
     speaker: "Priyanka Darke",
     authors: "Bharti Chimdyalwar, Sahil Sulakhe, Manoj Alladawar",
     affiliation: "TCS Research",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "APSEC '26",
     publicationUrl:
       "https://conf.researchr.org/details/apsec-2026/apsec-2026-software-engineering-in-practices/19/On-Strategy-Based-Verification-of-Java-Programs",
@@ -351,7 +351,7 @@ export const talkCatalog = {
     speaker: "Tymoteusz Kucharek",
     authors: "Tymoteusz Kucharek, Andrzej Radziminski, Piotr Trzaskowski",
     affiliation: "DuckType Ltd., University of Warsaw",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "Unpublished",
     publicationUrl: "",
     abstract:
@@ -394,7 +394,7 @@ export const talkCatalog = {
     speaker: "Aditya Anand",
     authors: "Aditya Anand, Manas Thakur",
     affiliation: "IIT Bombay",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "Unpublished",
     publicationUrl: "",
     abstract:
@@ -408,7 +408,7 @@ export const talkCatalog = {
     speaker: "Ashutosh Pandey",
     authors: "Ashutosh Pandey",
     affiliation: "Advanced Micro Devices (AMD)",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "Unpublished",
     publicationUrl: "",
     abstract:
@@ -422,7 +422,7 @@ export const talkCatalog = {
     speakerWebsite: "https://aegis-iisc.github.io/",
     authors: "Ashish Mishra, Suresh Jagannathan",
     affiliation: "IIT Hyderabad",
-    venue: "TBA",
+    venue: "LH 111",
     publishedAt: "CAV '26",
     publicationUrl: "https://doi.org/10.1007/978-3-032-32519-8_15",
     abstract:
@@ -437,7 +437,7 @@ export const talkCatalog = {
     speaker: "Pranshu Gaba",
     authors: "Pranshu Gaba, Shibashis Guha",
     affiliation: "TIFR Mumbai",
-    venue: "TBA",
+    venue: "LH 111",
     publishedAt: "CONCUR '26",
     publicationUrl: "https://doi.org/10.4230/LIPIcs.CONCUR.2026.36",
     abstract:
@@ -474,7 +474,7 @@ export const talkCatalog = {
     authors:
       "Poorna Teja Pasala, Aditya Anand, Gauravsingh Sisodia, Manas Thakur",
     affiliation: "Sardar Patel Institute of Technology",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "VMIL '26",
     publicationUrl: "https://doi.org/10.1145/3840562.3844973",
     abstract:
@@ -490,7 +490,7 @@ export const talkCatalog = {
     authors:
       "Aishwarya Malvade, Raveendra Kumar Medicherla, Shrishti Pradhan, Manasi Patwardhan",
     affiliation: "TCS Research",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "ICSME '26",
     publicationUrl:
       "https://conf.researchr.org/details/icsme-2026/icsme-2026-nier/6/PolySlice-Towards-LLM-Agents-for-Program-Slicing-of-Heterogeneous-Code-Repository",
@@ -556,7 +556,7 @@ export const talkCatalog = {
     speakerWebsite: "https://www.linkedin.com/in/arjunharik/",
     authors: "Arjun H Kumar, Manas Thakur",
     affiliation: "Advanced Micro Devices (AMD)",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "CGO '26",
     publicationUrl: "https://ieeexplore.ieee.org/document/11395193",
     abstract:
@@ -566,7 +566,7 @@ export const talkCatalog = {
         id: 1,
         type: "Conference paper",
         title: "Partial Escape Analysis and Scalar Replacement for Java",
-        authors: "Lukas Stadler, Thomas W rthinger, and Hanspeter M ssenb ck",
+        authors: "Lukas Stadler, Thomas Würthinger, and Hanspeter Mössenböck",
         venue:
           "Proceedings of Annual IEEE/ACM International Symposium on Code Generation and Optimization",
         year: 2014,
@@ -581,9 +581,9 @@ export const talkCatalog = {
     authors:
       "Hrishikesh Karmarkar, Ravindra Metta, Kumar Madhukar, Supratik Chakraborty and Samarjit Chakraborty",
     affiliation: "TCS Research",
-    venue: "TBA",
+    venue: "LH 111",
     publishedAt: "SPIN '26 (Best Paper)",
-    publicationUrl: "https://spin-web.github.io/SPIN2026/program",
+    publicationUrl: "https://link.springer.com/chapter/10.1007/978-3-032-35638-3_5",
     abstract:
       "A recurrent program state provides finite evidence of non-termination: if an execution returns to the same control location with the same program state, the intervening execution can repeat indefinitely. Exposing such recurrence can be difficult: it may require satisfying rare input conditions or traversing a long execution prefix. Symbolic techniques can struggle to reason over these prefixes, while execution-based techniques rarely generate the precise inputs that drive execution to recurrence. We present DIRNT, which separates test construction from recurrence detection. Bounded symbolic reasoning generates *recurrence-seeking tests* that steer execution away from loop exits; concrete replay then checks whether the same program state recurs at a loop head or recursive call site. This avoids a heavy symbolic encoding of recurrence while retaining execution-level evidence of non-termination. On 800 SV-COMP tasks and 49 tasks derived from real open-source software, DIRNT detects non-termination in 788 and 44 tasks, respectively, outperforming four leading non-termination checkers under identical resource limits. The talk will develop the central idea through a motivating example, explain the symbolic-guidance/concrete-validation interface, and discuss the broader potential of this division of labour for hybrid program analysis.",
     references: [
@@ -608,7 +608,7 @@ export const talkCatalog = {
     authors:
       "Jason Zhijingcheng Yu, Aditya Ranjan Jha, Umang Mathur, Trevor E. Carlson and Prateek Saxena",
     affiliation: "National University of Singapore",
-    venue: "TBA",
+    venue: "LH 111",
     publishedAt: "ASPLOS '26, LATTE '26",
     publicationUrl: [
       {
@@ -682,7 +682,7 @@ export const talkCatalog = {
     authors:
       "Gourav Takhar, Sumit Lahiri, Pankaj Kumar Kalita and Subhajit Roy",
     affiliation: "Qualcomm",
-    venue: "TBA",
+    venue: "LH 111",
     publishedAt: "OOPSLA '26",
     publicationUrl: "https://dl.acm.org/doi/10.1145/3839451",
     abstract:
@@ -696,11 +696,11 @@ export const talkCatalog = {
       "Dynamic Data Race Detection Under Equal Time Budgets: RaceHunter, TSan, and KCSAN on an Industrial RTOS",
     type: "Talk",
     speaker: "Vadim Mutilin",
-    speakerWebsite: "mutilin.com ",
+    speakerWebsite: "mutilin.com",
     authors: "Evgeny Gerlits, Vadim Mutilin",
     affiliation:
       "Ivannikov Institute for System Programming, Russian Academy of Sciences",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "Unpublished",
     publicationUrl: "",
     abstract:
@@ -735,7 +735,7 @@ export const talkCatalog = {
     speaker: "Arpan Bag",
     authors: "Arpan Bag, Mandayam Srivas, Subodh Sharma",
     affiliation: "Chennai Mathematical Institute",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "Unpublished",
     publicationUrl: "",
     abstract:
@@ -745,7 +745,7 @@ export const talkCatalog = {
         id: 1,
         type: "Conference paper",
         title: "Partial Order Reduction for Probabilistic Systems",
-        authors: "Christel Baier, Marcus Gr er, and Frank Ciesinski",
+        authors: "Christel Baier, Marcus Größer, and Frank Ciesinski",
         venue: "QEST",
         year: 2004,
         doi: "doi:10.1109/QEST.2004.1348037",
@@ -768,7 +768,7 @@ export const talkCatalog = {
     speaker: "Jay R Rathi",
     authors: "Jay R Rathi, Kartik Nagar",
     affiliation: "IIT Madras",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "Unpublished",
     publicationUrl: "",
     abstract: "TBA",
@@ -779,7 +779,7 @@ export const talkCatalog = {
     type: "Talk",
     speaker: "Christopher Mary Kouam",
     authors: "Christopher Mary Kouam",
-    venue: "TBA",
+    venue: "LH 114",
     publishedAt: "Unpublished",
     publicationUrl: "https://github.com/hotdocx/emdash",
     abstract:
@@ -824,7 +824,7 @@ export const talkCatalog = {
     speakerWebsite: "https://silsanchari20.github.io/",
     authors: "R Govind, S Krishna, Sanchari Sil and B Srivathsan",
     affiliation: "Chennai Mathematical Institute",
-    venue: "TBA",
+    venue: "LH 111",
     publishedAt: "FM '26",
     publicationUrl:
       "https://link.springer.com/chapter/10.1007/978-3-032-26220-2_12",
@@ -861,11 +861,11 @@ export const talkCatalog = {
     speaker: "Tephilla Prince",
     authors: "Francesco Di Cosmo, Soumodev Mal and Tephilla Prince",
     affiliation: "Chennai Mathematical Institute",
-    venue: "TBA",
+    venue: "LH 111",
     publishedAt: "RP '25",
     publicationUrl: "https://doi.org/10.1007/978-3-032-09524-4_11",
     abstract:
-      "Elementary Object Systems (EOSs) are a model in the nets-within-nets (NWNs) paradigm, where tokens in turn can host standard Petri nets. We study the complexity of the reachability problem of EOSs when subjected to non-deterministic token losses. It is known that this problem is equivalent to the coverability problem with no lossiness of conservative EOSs (cEOSs). We precisely characterize cEOS coverability into the framework of data nets, whose tokens carry data from an infinite domain. Specifically, we show that cEOS coverability is equivalent to the coverability of an interesting fragment of data nets that extends beyond $\nu\text{PN}$ (featuring globally fresh name creation), yet remains less expressive than Unordered Data Nets (featuring lossy name creation as well as powerful forms of whole-place operations and broadcasts). This insight bridges two apparently orthogonal approaches to PN extensions, namely data nets and NWNs. At the same time, it enables us to analyze cEOS coverability taking advantage of known results on data nets. As a byproduct, we immediately get that the complexity of cEOS coverability lies between $\\mathbf{F}_{\\omega 2}$ and $\\mathbf{F}_{\\omega^\\omega}$, two classes beyond Primitive Recursive.",
+      "Elementary Object Systems (EOSs) are a model in the nets-within-nets (NWNs) paradigm, where tokens in turn can host standard Petri nets. We study the complexity of the reachability problem of EOSs when subjected to non-deterministic token losses. It is known that this problem is equivalent to the coverability problem with no lossiness of conservative EOSs (cEOSs). We precisely characterize cEOS coverability into the framework of data nets, whose tokens carry data from an infinite domain. Specifically, we show that cEOS coverability is equivalent to the coverability of an interesting fragment of data nets that extends beyond $\\nu\text{PN}$ (featuring globally fresh name creation), yet remains less expressive than Unordered Data Nets (featuring lossy name creation as well as powerful forms of whole-place operations and broadcasts). This insight bridges two apparently orthogonal approaches to PN extensions, namely data nets and NWNs. At the same time, it enables us to analyze cEOS coverability taking advantage of known results on data nets. As a byproduct, we immediately get that the complexity of cEOS coverability lies between $\\mathbf{F}_{\\omega 2}$ and $\\mathbf{F}_{\\omega^\\omega}$, two classes beyond Primitive Recursive.",
     references: [
       {
         id: 1,
@@ -887,7 +887,7 @@ export const talkCatalog = {
     speaker: "Rohit Gurjar",
     speakerWebsite: "https://www.cse.iitb.ac.in/~rgurjar/",
     affiliation: "IIT Bombay",
-    venue: "TBA",
+    venue: "LH 114",
     abstract:
       "The bipartite matching problem is one of the most extensively studied problems in algorithms and complexity theory. Beyond numerous practical applications such as assigning suitable tasks to machines, its study has led to several influential ideas in the field. In this talk, we will review the history of the problem from the perspective of parallel algorithms and present a result that gives the first deterministic parallel (NC) algorithm for it, settling a question that had remained open for more than four decades. Based on joint work with Abhranil Chatterjee, Sumanta Ghosh, Roshan Raj, and Thomas Thierauf",
     references: [],
@@ -900,7 +900,7 @@ export const talkCatalog = {
     speaker: "Alastair Donaldson",
     speakerWebsite: "https://www.doc.ic.ac.uk/~afd/",
     affiliation: "Imperial College London",
-    venue: "TBA",
+    venue: "LH 114",
     abstract:
       "For the first twelve years of my career in computer science I mainly worked on formal methods. I had been drawn to the field as an undergraduate by its promise of a way to build software with strong, mathematically based correctness guarantees. But after many years of struggling to make formal methods scale, I was seduced by randomised testing, also known as fuzzing. Fuzzing is much less principled than formal methods, but it just works: it can be readily applied to very large systems, and it is extremely effective at finding real bugs that developers care about and fix. In this talk I will trace my path from formal methods to fuzzing, by way of the GPUVerify project on verifying GPU kernels and the GraphicsFuzz project on randomised testing of GPU compilers. I will argue that the oracle problem provides an intellectual link between fuzzing and formal methods, describe my continuing, targeted uses of formal methods in the domain of GPU programming language design, and discuss work at the boundary between formal methods and fuzzing. Finally, I will reflect on whether generative AI might be the missing ingredient that allows formal methods to scale, and set out my plans for large-scale formal methods via the Keystone project, through which my collaborators and I aim to find out how much of that promise can be realised in practice.",
     references: [],
@@ -914,7 +914,7 @@ export const talkCatalog = {
     speaker: "Jean-François Raskin",
     speakerWebsite: "https://verif.ulb.ac.be/jfr/",
     affiliation: "Université libre de Bruxelles",
-    venue: "TBA",
+    venue: "LH 114",
     abstract:
       'Reactive synthesis produces controllers that are correct by construction.However, formal methods for synthesis face high complexity, undecidability, and sometimes the difficulty of writing complete specifications. Machine learning scales better and generalises well in practice, but it offers weaker guarantees. In this paper, we review three ways of combining the two, based on joint work with several colleagues. First, in "LTL synthesis with hints", the user gives a few examples and a passive automata learning algorithm generalises them. The synthesis algorithm ensures that this generalisation preserves the realisability of the specification. Second, for POMDPs, we cast policy synthesis as active automata learning. An online sampling-based planner answers membership queries, and a probabilistic model checker answers equivalence queries. As a result, every finite-state controller we return is verified. Third, we use formal methods to guide Monte Carlo tree search with symbolic advice, and we show that this preserves its convergence guarantees. We then train a neural network to imitate the advice, which removes the latency of computing it. In each case, we identify which component proposes a solution and which one provides the guarantee.',
     references: [],
@@ -928,7 +928,7 @@ export const talkCatalog = {
     speakerWebsite: "https://www.gautamkamath.com/",
     affiliation:
       " Courant Institute of Mathematical Sciences at New York University",
-    venue: "TBA",
+    venue: "LH 114",
     abstract:
       "Mean estimation is a simple statistical task, solved optimally by a simple algorithm: the empirical mean. The story changes dramatically when the estimator is required to be robust. What exactly it means for an estimator to be robust can depend on the situation. It can be robust to model misspecification or adversarial contamination. It can be robust to outliers caused by heavy-tailed data. Or it can be robust in the sense of differential privacy. We will discuss how, surprisingly, we can design computationally efficient algorithms subject to all these types of robustness using the same underlying technical ideas, resulting in powerful estimators that are qualitatively quite different from the empirical mean. These connections offer glimpses of a broader landscape of robustness in statistical estimation.\n\nA survey article accompanying this talk is published in IEEE BITS Magazine (https://arxiv.org/abs/2412.02670).",
     references: [],
@@ -953,7 +953,7 @@ export const talkCatalog = {
     speakerWebsite: "https://ranjitjhala.github.io/",
     speaker: "Ranjit Jhala",
     affiliation: "University of California, San Diego, USA",
-    venue: "TBA",
+    venue: "LH 114",
     abstract:
       "SMT-based program verifiers are hamstrung by two problems: expressiveness, because predictable verification restricts specifications to the boundaries of SMT decidability, and trust, because the solver is a large, unverified artifact whose soundness bugs may quietly compromise every tool built on it. In this talk, we describe Flex, a foundational Constrained Horn Clause (CHC) solver implemented in Lean, that reduces the constraint solver's trusted base to the kernel alone, and allows using Lean's entire proof ecosystem to verify low-level systems code, via two contributions. First, we show how Flex encodes CHCs as plain Lean propositions where the Horn variables are existentially bound predicates, and how to implement CHC solvers as tactics (meta-programs) that compute kernel-checkable proofs of the CHC propositions. Then, we show how Flex allows us to leapfrog the expressiveness limitations of SMT by unleashing Lean's entire ecosystem of proof machinery to prove arbitrary functional correctness properties of various low-level Rust libraries using the Flux refinement type checker.",
     references: [],
