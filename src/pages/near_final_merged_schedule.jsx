@@ -297,15 +297,28 @@ const Schedule = () => {
                         </div>
 
                         {rhplItem.venue && (
-                            <div className="text-xs sm:text-sm text-slate-600 font-medium flex items-center gap-1.5 shrink-0 bg-white/70 border border-orange-100 px-2.5 py-1 rounded-md">
-                                <SleekPinIcon />
-                                <span>{rhplItem.venue}</span>
-                            </div>
+                            rhplItem.link ? (
+                                <a
+                                    href={rhplItem.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-xs sm:text-sm text-slate-600 hover:text-[#ea580c] hover:border-orange-300 underline decoration-orange-300/70 underline-offset-2 font-medium flex items-center gap-1.5 shrink-0 bg-white/70 hover:bg-white border border-orange-100 px-2.5 py-1 rounded-md transition-colors"
+                                >
+                                    <SleekPinIcon />
+                                    <span>{rhplItem.venue}</span>
+                                </a>
+                            ) : (
+                                <div className="text-xs sm:text-sm text-slate-600 font-medium flex items-center gap-1.5 shrink-0 bg-white/70 border border-orange-100 px-2.5 py-1 rounded-md">
+                                    <SleekPinIcon />
+                                    <span>{rhplItem.venue}</span>
+                                </div>
+                            )
                         )}
                     </div>
                 </div>
             );
         }
+
 
         // --- 3. Ceremonies ---
         if (rhplItem.category === "ceremony") {

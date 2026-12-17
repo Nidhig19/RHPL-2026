@@ -215,7 +215,7 @@ export const posters = [
   {
     id: "presentation-007",
     title:
-      "Phase transition thresholds when Finite Automata Play Supergames under Finite Costs for Complexity",
+      "Equilibrium Thresholds in the Repeated Prisoner's Dilemma with State Costs",
     type: "Poster",
     speaker: "Omar Muhammad",
     affiliation: "IISc, Bengaluru",
@@ -228,7 +228,7 @@ export const posters = [
       "Scalable Optimization Remark Visualization for Performance Engineering with llvm-advisor",
     type: "Poster",
     speaker: "Kamini Banait",
-    affiliation: "Dayananda Sagar College of Engineering",
+    affiliation: "Dayananda Sagar College of Engineering, Bengaluru",
     abstract: "",
     references: [],
   },
@@ -287,7 +287,7 @@ export const posters = [
     title: "Can LLVM IR Be Correctly Translated to SPIR-V?",
     type: "Poster",
     speaker: "Prajwal K P",
-    affiliation: "Dayananda Sagar College of Engineering",
+    affiliation: "Dayananda Sagar College of Engineering, Bengaluru",
     abstract: "",
     references: [],
   },
@@ -297,7 +297,7 @@ export const posters = [
     type: "Poster",
     speaker: "Bhuvan B",
     speakerWebsite:"https://www.linkedin.com/in/bhuvanb404/",
-    affiliation: "Dayananda Sagar College of Engineering",
+    affiliation: "Dayananda Sagar College of Engineering, Bengaluru",
     abstract:
       "WebGPU requires that shaders never access memory out of bounds or hang the GPU, so Naga (the WGSL compiler powering wgpu and Firefox) inserts runtime index clamps and forced loop-iteration counters unless safety is statically proved. Upstream Naga proves only compile-time constant indices. Because the compiler sits on a browser security boundary, the design is governed by a sharp asymmetry: a missed proof merely retains a runtime check, whereas a false proof introduces a sandbox escape or GPU hang.\n\nWe present a sound, validator-fused interval and relational analysis [1], [2] for Naga's flat non-SSA IR. From one unified set of overflow-checked 32-bit range, relational, and loop-recurrence invariants, the pass elides provably safe bounds clamps and forced loop-iteration guards, deduplicates dominating runtime checks on unprovable indices, and supports loop-versioned hoisting of affine array-length guards out of counted loops.\n\nFollowing methodologies for auditing compiler and verifier range analyses at security boundaries [3], [4], we pair the implementation with bit-precise formal verification over the full 32-bit integer domain (AWS Kani and Z3), compositional differential fuzzing against an exact WGSL bounds-trapping interpreter, and Vulkan GPU differential execution, finding zero soundness violations. Across production graphics and ML compute shaders, the analysis eliminates up to two-thirds of software bounds clamps (most surviving spirv-opt -O), reduces Intel and NVIDIA hardware instruction counts and register spills, and delivers measurable GPU speedups at negligible compile-time overhead.",
     references: [
