@@ -16,27 +16,31 @@ const SHOW_WINNERS = true;
 const WINNERS = [
   {
     place: 1,
-    title: 'Typed Effects for Safe Concurrency',
-    presenters: [{ name: 'Asha Devi', institution: 'NIT Manipur' }],
+    title: 'PastaLean: Deterministic Transpilation from Python to Lean for Verification',
+    presenters: [{ name: 'Anirudh Gupta', institution: 'IISc, Bengaluru' }],
     photo: '/winners/first.jpg',
-    summary: 'An effect system that statically rules out data races in message-passing programs, with a mechanised soundness proof.',
-    link: '',
+    link: 'http://localhost:5173/rhpl2026/schedule/presentation-006',
+  },
+    {
+    place: 1,
+    title: 'Constraint-Guided Synthesis of Image-Integrated QR Codes',
+    presenters: [{ name: 'Siddhi Sandesh Pevekar', institution: ' IIT Bombay' }],
+    photo: '/winners/first.jpg',
+    link: 'http://localhost:5173/rhpl2026/schedule/presentation-001',
   },
   {
     place: 2,
-    title: 'Verified Compilation of Smart Contracts',
-    presenters: [{ name: 'Rahul Singh', institution: 'IIT Delhi' }],
+    title: 'Sound Bounds-Check Elision in the Naga WebGPU Compiler',
+    presenters: [{ name: 'Bhuvan B', institution: 'Dayananda Sagar College of Engineering, Bengaluru' }],
     photo: '/winners/second.jpg',
-    summary: 'A Coq-verified compiler pass from a Solidity subset to EVM bytecode that preserves gas bounds.',
-    link: '',
+    link: 'http://localhost:5173/rhpl2026/schedule/presentation-019',
   },
   {
     place: 3,
-    title: 'LLM-Guided Program Repair',
-    presenters: [{ name: 'Meera Nair', institution: 'IISc Bangalore' }],
+    title: 'DiagonaLean: Formalising Undecidability in Lean 4',
+    presenters: [{ name: 'Akhilesh Balaji', institution: 'Ashoka University' }],
     photo: '/winners/third.jpg',
-    summary: 'Using language models to propose patches that are then checked against a formal specification before being accepted.',
-    link: '',
+    link: 'http://localhost:5173/rhpl2026/schedule/presentation-002',
   },
 ];
 
@@ -120,9 +124,6 @@ const WinnerCard = ({ w }) => {
             {people.map((p) => (
               <div key={p.name} className="text-lg font-bold text-[#0e1b38] leading-tight">{p.name}</div>
             ))}
-            <div className="mt-1.5 text-[11px] font-semibold tracking-[0.2em] uppercase text-slate-500">
-              {people.length > 1 ? 'Winners' : 'Winner'}
-            </div>
           </div>
         </div>
 
