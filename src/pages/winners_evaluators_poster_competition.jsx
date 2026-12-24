@@ -9,7 +9,8 @@ import { Link } from 'react-router-dom';
    - `summary` (one or two sentences about the work) and `link`
      (e.g. '/talk_details/P12', the poster's page on this site) are optional:
      leave them as '' and that part simply isn't shown.
-   - HONORABLE_MENTIONS is optional; leave it as [] to hide that card.
+   - HONORABLE_MENTIONS is optional; leave it as [] to hide them. Each one gets
+     the same card as a winner, so it can also have a `photo`, `summary` and `link`.
 ------------------------------------------------------------------- */
 const SHOW_WINNERS = true;
 
@@ -54,7 +55,7 @@ const HONORABLE_MENTIONS = [
 
 /* ------------------------------------------------------------------
    EVALUATORS
-   - Shown in an "Evaluation Panel" card below the competition details.
+   - Shown in a "Poster Evaluators" section below the winners, in a 3x3 grid.
    - `href` (homepage) is optional: leave it as '' and the name is plain text.
    - Leave EVALUATORS as [] to hide the card.
 ------------------------------------------------------------------- */
@@ -65,16 +66,22 @@ const EVALUATORS = [
   { name: 'Ranjit Jhala', affiliation: 'UCSD, USA', href: 'https://ranjitjhala.github.io/' },
   { name: 'Raghavan Komondoor', affiliation: 'IISc Bengaluru', href: 'https://www.csa.iisc.ac.in/~raghavan/' },
   { name: 'Vadim Mutilin', affiliation: 'Ivannikov Institute for System Programming, RAS', href: 'https://www.linkedin.com/in/vadim-mutilin-670551268/' },
-  { name: 'Suneel Sarswat', affiliation: 'University of Bristol Mumbai', href: 'https://www.linkedin.com/in/suneel-sarswat-3398a86/' },
+  { name: 'Suneel Sarswat', affiliation: 'University of Bristol, Mumbai Enterprise Campus (MEC)', href: 'https://www.linkedin.com/in/suneel-sarswat-3398a86/' },
   { name: 'Subodh Sharma', affiliation: 'IIT Delhi', href: 'https://subodhvsharma.github.io/' },
+  {name: 'Kavitha Telikepalli', affiliation: 'TIFR, Mumbai', href: 'https://www.tcs.tifr.res.in/~kavitha/cv.html'},
 ];
 
 /* medal accents, used sparingly: the prize pill, the photo frame and the 1st-place card border */
 const PLACE = {
-  1: { label: '1st Prize', pill: 'bg-[#fbf1d6] text-[#7a5410] ring-[#e2c27a]', frame: 'ring-[#d4a944]', card: 'border-[#ea580c]/60 shadow-[0_10px_40px_-16px_rgba(180,61,0,0.35)]' },
-  2: { label: '2nd Prize', pill: 'bg-[#eef1f5] text-[#3d4757] ring-[#b7c0cd]', frame: 'ring-[#a9b3c2]', card: 'border-slate-200' },
-  3: { label: '3rd Prize', pill: 'bg-[#f8ebe0] text-[#7a3f17] ring-[#d6a07a]', frame: 'ring-[#c07a4a]', card: 'border-slate-200' },
+  1: { label: '1st Position', pill: 'bg-[#fbf1d6] text-[#7a5410] ring-[#e2c27a]', frame: 'ring-[#d4a944]', card: 'border-[#ea580c]/60 shadow-[0_10px_40px_-16px_rgba(180,61,0,0.35)]' },
+  2: { label: '2nd Position', pill: 'bg-[#eef1f5] text-[#3d4757] ring-[#b7c0cd]', frame: 'ring-[#a9b3c2]', card: 'border-slate-200' },
+  3: { label: '3rd Position', pill: 'bg-[#f8ebe0] text-[#7a3f17] ring-[#d6a07a]', frame: 'ring-[#c07a4a]', card: 'border-slate-200' },
+  hm: { label: 'Honorable Mention', pill: 'bg-slate-100 text-slate-600 ring-slate-200', frame: 'ring-slate-300', card: 'border-slate-200' },
 };
+
+const Star = () => (
+  <svg viewBox="0 0 16 16" className="w-3.5 h-3.5" aria-hidden="true"><path d="M8 1.5l1.9 4 4.3.5-3.2 3 .9 4.3L8 11.2l-3.9 2.1.9-4.3-3.2-3 4.3-.5z" fill="currentColor" /></svg>
+);
 
 const initials = (people) =>
   people.slice(0, 2).map((p) => p.name.trim()[0]).join('').toUpperCase();
@@ -93,7 +100,7 @@ const Medal = () => (
 const PosterButton = ({ to, children = 'Poster details' }) => (
   <Link
     to={to}
-    className="group/btn inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold !text-white hover:!text-white visited:!text-white bg-[#0e6ba8] hover:bg-[#06152c] rounded transition-colors cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e6ba8] focus-visible:ring-offset-2"
+    className="group/btn inline-flex items-center gap-2 whitespace-nowrap px-4 py-2 text-sm font-semibold !text-white hover:!text-white visited:!text-white bg-[#0e6ba8] hover:bg-[#06152c] rounded transition-colors cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e6ba8] focus-visible:ring-offset-2"
   >
     {children}
     <svg viewBox="0 0 16 16" className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" aria-hidden="true">
@@ -103,7 +110,7 @@ const PosterButton = ({ to, children = 'Poster details' }) => (
 );
 
 const Photo = ({ w, cfg }) => (
-  <div className={`relative shrink-0 w-24 sm:w-32 md:w-36 aspect-[4/5] rounded-xl overflow-hidden bg-slate-100 ring-2 ring-offset-[3px] ring-offset-white ${cfg.frame}`}>
+  <div className={`relative shrink-0 w-20 sm:w-32 md:w-36 aspect-[4/5] rounded-xl overflow-hidden bg-slate-100 ring-2 ring-offset-[3px] ring-offset-white ${cfg.frame}`}>
     {w.photo ? (
       <img
         src={w.photo}
@@ -113,7 +120,7 @@ const Photo = ({ w, cfg }) => (
       />
     ) : null}
     <div
-      className="w-full h-full items-center justify-center bg-gradient-to-br from-[#0e1b38] to-[#0e6ba8] text-2xl sm:text-3xl font-bold text-white/90"
+      className="w-full h-full items-center justify-center bg-gradient-to-br from-[#0e1b38] to-[#0e6ba8] text-xl sm:text-3xl font-bold text-white/90"
       style={{ display: w.photo ? 'none' : 'flex' }}
     >
       {initials(w.presenters)}
@@ -121,37 +128,40 @@ const Photo = ({ w, cfg }) => (
   </div>
 );
 
-const WinnerCard = ({ w }) => {
-  const cfg = PLACE[w.place];
+/* used for both winners and honorable mentions (pass hm), so every card looks the same */
+const WinnerCard = ({ w, hm = false, delay = 0 }) => {
+  const cfg = hm ? PLACE.hm : PLACE[w.place];
   const people = w.presenters;
   const sameInstitution = people.every((p) => p.institution === people[0].institution);
   return (
-    <article className={`group rhpl-rise rounded-2xl border bg-white ${cfg.card}`} style={{ animationDelay: `${(w.place - 1) * 0.12}s` }}>
+    <article className={`group rhpl-rise rounded-2xl border bg-white ${cfg.card}`} style={{ animationDelay: `${delay}s` }}>
       {/* header: prize pill + poster title */}
-      <header className="px-6 pt-5 pb-4 sm:px-8">
+      <header className="px-5 pt-5 pb-4 sm:px-8">
         <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-[0.16em] uppercase ring-1 ${cfg.pill}`}>
-          <Medal /> {cfg.label}
+          {hm ? <Star /> : <Medal />} {cfg.label}
         </span>
-        <h3 className={`mt-3 font-bold text-[#0e1b38] leading-snug [text-wrap:balance] ${w.place === 1 ? 'text-2xl sm:text-[28px]' : 'text-xl sm:text-2xl'}`}>
+        <h3 className="mt-3 text-lg sm:text-2xl font-bold text-[#0e1b38] leading-snug [text-wrap:balance]">
           {w.title}
         </h3>
       </header>
 
       {/* body: photo beside presenter details */}
-      <div className="relative overflow-hidden flex items-center gap-5 sm:gap-7 border-t border-slate-200 px-6 py-6 sm:px-8">
+      <div className="relative overflow-hidden flex items-start sm:items-center gap-4 sm:gap-7 border-t border-slate-200 px-5 py-5 sm:px-8 sm:py-6">
         {/* large faint place numeral, bottom-right */}
-        <span className="pointer-events-none select-none absolute -bottom-8 right-6 text-[8rem] font-black leading-none text-slate-100 hidden md:block" aria-hidden="true">
-          {w.place}
-        </span>
+        {!hm && (
+          <span className="pointer-events-none select-none absolute -bottom-8 right-6 text-[8rem] font-black leading-none text-slate-100 hidden md:block" aria-hidden="true">
+            {w.place}
+          </span>
+        )}
         <Photo w={w} cfg={cfg} />
         <div className="relative min-w-0 flex-1">
           <Label>{people.length > 1 ? 'Presented by' : 'Presenter'}</Label>
           <div className="mt-1.5 space-y-1.5">
             {people.map((p) => (
               <div key={p.name}>
-                <div className="text-lg sm:text-xl font-bold text-[#0e1b38] leading-tight">{p.name}</div>
+                <div className="text-base sm:text-xl font-bold text-[#0e1b38] leading-tight">{p.name}</div>
                 {(!sameInstitution || p === people[people.length - 1]) && (
-                  <div className="mt-0.5 text-sm sm:text-base text-slate-600">{p.institution.trim()}</div>
+                  <div className="mt-0.5 text-sm sm:text-base leading-snug text-slate-600">{p.institution.trim()}</div>
                 )}
               </div>
             ))}
@@ -168,63 +178,25 @@ const WinnerCard = ({ w }) => {
   );
 };
 
-const HonorableMentions = () => (
-  <article className="rhpl-rise rounded-2xl border border-slate-200 bg-white" style={{ animationDelay: '0.36s' }}>
-    <header className="px-6 pt-5 pb-4 sm:px-8">
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold tracking-[0.16em] uppercase text-slate-600 ring-1 ring-slate-200">
-        <svg viewBox="0 0 16 16" className="w-3.5 h-3.5" aria-hidden="true"><path d="M8 1.5l1.9 4 4.3.5-3.2 3 .9 4.3L8 11.2l-3.9 2.1.9-4.3-3.2-3 4.3-.5z" fill="currentColor" /></svg>
-        Honorable Mentions
-      </span>
-      <h3 className="mt-3 text-xl sm:text-2xl font-bold text-[#0e1b38]">Posters that stood out</h3>
-    </header>
-    <ol className="border-t border-slate-200 divide-y divide-slate-200">
-      {HONORABLE_MENTIONS.map((m, i) => (
-        <li key={m.title} className="flex gap-4 px-6 py-5 sm:px-8">
-          <span className="pt-0.5 text-sm font-semibold text-[#b43d00] tabular-nums">{i + 1}</span>
-          <div className="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between sm:gap-6">
-            <div>
-              <div className="font-bold text-[#0e1b38] leading-snug">{m.title}</div>
-              <div className="mt-1 text-sm text-slate-600">
-                {m.presenters.map((p, j) => (
-                  <span key={p.name}>
-                    {j > 0 && <span className="mx-1.5 text-slate-300">|</span>}
-                    {p.name}<span className="text-slate-400"> · {p.institution.trim()}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-            {m.link ? <div className="mt-3 sm:mt-0 shrink-0"><PosterButton to={m.link} /></div> : null}
-          </div>
-        </li>
-      ))}
-    </ol>
-  </article>
-);
-
 const Evaluators = () => (
-  <section className="@container mt-10 rounded-2xl border border-slate-200 bg-white" aria-labelledby="evaluators-heading">
-
-    <header className="flex flex-col gap-3 px-6 pt-6 pb-5 sm:flex-row sm:items-end sm:justify-between sm:px-8">
-      <div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fdf0e8] px-3 py-1 text-[11px] font-bold tracking-[0.16em] uppercase text-[#b43d00] ring-1 ring-[#f3c9ae]">
-          <svg viewBox="0 0 16 16" className="w-3.5 h-3.5" aria-hidden="true">
-            <path d="M2 8.5l3.5 3.5L14 3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          Evaluation Panel
-        </span>
-        <h2 id="evaluators-heading" className="mt-3 text-xl sm:text-2xl font-bold text-[#0e1b38]">Poster Evaluators</h2>
+  <section className="mt-10" aria-labelledby="evaluators-heading">
+    <div className="rounded-3xl bg-slate-50 border border-slate-200/70 px-3 py-10 sm:px-8 lg:px-10">
+      <div className="text-center">
+        <h2 id="evaluators-heading" className="text-3xl sm:text-4xl font-bold text-[#0e1b38]">Poster Evaluators</h2>
+        <div className="mx-auto mt-4 h-1 w-14 rounded bg-[#ea580c]" />
+        <p className="mx-auto mt-4 max-w-xl text-slate-600">
+          We sincerely thank the experts who gave their time to evaluate the posters.
+        </p>
       </div>
-      <p className="max-w-sm text-sm text-slate-600 sm:text-right">
-        Thank you to the experts who gave their time to evaluate the posters.
-      </p>
-    </header>
-    {/* 1px gaps over a slate background draw the grid lines. 4 columns only from 1280px up, so long
-        affiliations get enough width; 2 columns below that, 1 on phones. 8 names fill each layout evenly. */}
-    <ul className="grid grid-cols-1 @xl:grid-cols-2 @6xl:grid-cols-4 gap-px bg-slate-200 border-t border-slate-200 rounded-b-2xl overflow-hidden">
+
+      <div className="mt-10 rounded-2xl border border-slate-200 bg-white overflow-hidden">
+    {/* 1px gaps over a slate background draw the grid lines. 3 columns (a 3x3 grid for 9 names) from
+        768px screens up; 1 column on phones, so no row is left with a single name. */}
+      <ul className="grid grid-cols-1 md:grid-cols-3 auto-rows-fr gap-px bg-slate-200">
       {EVALUATORS.map(({ name, affiliation, href }) => (
         <li
           key={name}
-          className="group flex items-start gap-3 bg-white px-5 py-4 @xl:px-6 transition-colors hover:bg-[#f2f4f6]"
+          className="group flex items-start gap-3 bg-white px-5 py-4 md:px-6 transition-colors hover:bg-[#f2f4f6]"
         >
           <span className="text-[#ea580c] text-[11px] leading-none shrink-0 mt-2" aria-hidden="true">■</span>
           <div className="min-w-0">
@@ -245,7 +217,8 @@ const Evaluators = () => (
         </li>
       ))}
     </ul>
-
+      </div>
+    </div>
   </section>
 );
 
@@ -259,19 +232,20 @@ const Winners = () => (
 
     <div className="rounded-3xl bg-slate-50 border border-slate-200/70 px-3 py-10 sm:px-8 lg:px-10">
       <div className="text-center">
-        <div className="text-xs font-semibold tracking-[0.25em] uppercase text-[#b43d00]">Competition Winners</div>
-        <h2 id="winners-heading" className="mt-2 text-3xl sm:text-4xl font-bold text-[#0e1b38]">RHPL 2026 Student Posters</h2>
+        <h2 id="winners-heading" className="text-3xl sm:text-4xl font-bold text-[#0e1b38]">Competition Winners</h2>
         <div className="mx-auto mt-4 h-1 w-14 rounded bg-[#ea580c]" />
         <p className="mx-auto mt-4 max-w-xl text-slate-600">
-          Congratulations to the winners of the Student Poster Competition, and thank you to every student who presented.
+          Congratulations to the winners of the Student Poster Competition.
         </p>
       </div>
 
       <div className="mt-10 space-y-6">
-        {WINNERS.slice().sort((a, b) => a.place - b.place).map((w) => (
-          <WinnerCard key={`${w.place}-${w.title}`} w={w} />
+        {WINNERS.slice().sort((a, b) => a.place - b.place).map((w, i) => (
+          <WinnerCard key={`${w.place}-${w.title}`} w={w} delay={i * 0.12} />
         ))}
-        {HONORABLE_MENTIONS.length > 0 && <HonorableMentions />}
+        {HONORABLE_MENTIONS.map((m, i) => (
+          <WinnerCard key={`hm-${m.title}`} w={m} hm delay={(WINNERS.length + i) * 0.12} />
+        ))}
       </div>
 
       <p className="mt-6 text-center text-xs text-slate-500">Awards sponsored by TCS Research.</p>

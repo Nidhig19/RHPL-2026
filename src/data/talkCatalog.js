@@ -134,7 +134,8 @@ export const talkCatalog = {
     affiliation: "IIT Bombay",
     venue: "LH 114",
     publishedAt: "SCP '26",
-    publicationUrl: "https://www.sciencedirect.com/science/article/pii/S016764232600136X",
+    publicationUrl:
+      "https://www.sciencedirect.com/science/article/pii/S016764232600136X",
     abstract:
       "Data ﬂow analysis research has traditionally focused on creating individual, specialized analyses to discover speciﬁc program properties. While this approach has yielded a rich collection of useful analyses, research has shown that analyses can achieve higher precision when they collaborate with each other. However, enabling such collaborations can be non-trivial because interactions between each pair of analyses in the system must be examined. An analysis A collaborates with analysis B if A uses the information computed by B or vice versa. This collaboration is typically enabled by closely examining relationships between the information computed by each analysis and how it can be used by other analyses in the system to achieve higher precision. This eﬀort quickly scales up with the number of analyses in the system, as the relationship between all pairs of analyses has to be examined to enable such collaborations. Our system is an attempt to preempt this eﬀort by allowing the inclusion of an analysis without having to examine the relationship between the analysis and other analyses in the system.\n\nWe propose a general framework called Synergistic Program Analyzer (SPAN) that automatically enables collaboration between analyses, without requiring knowledge of other analyses in the system. SPAN uses statement views which can be more ﬂexible vis-à-vis program transformations. A statement view gently proposes an alternative interpretation, whereas a program transformation overwrites the code in place. For each program statement in SPAN, analyses acting as producers can propose alternative views of that statement, while analyses acting as consumers can independently select which views to use in their computations. This enables consumers to potentially beneﬁt from the views produced by other analyses, while also allowing analyses to produce and consume their own views. SPAN formally deﬁnes the set of allowed views for statements on its custom three-address intermediate representation (SPAN IR) and enables consumers to select relevant views without knowing the producers. Our experiments show that SPAN can enable automatic collaborations between analyses and achieve improvements in precision. When points-to analysis collaborates with live variables analysis, SPAN is also faster and uses less memory than points-to analysis alone, while for reaching deﬁnitions and interval analyses it incurs a marginal increase in analysis time compared to other automated methods.",
     references: [
@@ -583,7 +584,8 @@ export const talkCatalog = {
     affiliation: "TCS Research",
     venue: "LH 111",
     publishedAt: "SPIN '26 (Best Paper)",
-    publicationUrl: "https://link.springer.com/chapter/10.1007/978-3-032-35638-3_5",
+    publicationUrl:
+      "https://link.springer.com/chapter/10.1007/978-3-032-35638-3_5",
     abstract:
       "A recurrent program state provides finite evidence of non-termination: if an execution returns to the same control location with the same program state, the intervening execution can repeat indefinitely. Exposing such recurrence can be difficult: it may require satisfying rare input conditions or traversing a long execution prefix. Symbolic techniques can struggle to reason over these prefixes, while execution-based techniques rarely generate the precise inputs that drive execution to recurrence. We present DIRNT, which separates test construction from recurrence detection. Bounded symbolic reasoning generates *recurrence-seeking tests* that steer execution away from loop exits; concrete replay then checks whether the same program state recurs at a loop head or recursive call site. This avoids a heavy symbolic encoding of recurrence while retaining execution-level evidence of non-termination. On 800 SV-COMP tasks and 49 tasks derived from real open-source software, DIRNT detects non-termination in 788 and 44 tasks, respectively, outperforming four leading non-termination checkers under identical resource limits. The talk will develop the central idea through a motivating example, explain the symbolic-guidance/concrete-validation interface, and discuss the broader potential of this division of labour for hybrid program analysis.",
     references: [
@@ -771,8 +773,54 @@ export const talkCatalog = {
     venue: "LH 114",
     publishedAt: "Unpublished",
     publicationUrl: "",
-    abstract: "TBA",
-    references: [],
+    abstract:
+      "Linearizability [1] is the standard correctness condition for concurrent libraries. Existing linearizability testers, such as LinCheck, execute programs under sequential consistency (SC). However, modern languages and hardware follow weak memory models, under which a program can show behaviours that no SC execution allows. For libraries that are robust, meaning every weak-memory behaviour is also an SC behaviour [3], checking under SC is enough. For non-robust libraries, linearizability must be checked under the weak memory model itself, since a robustness violation does not imply a linearizability violation.\n\nWe consider RC20 [2], a C11-style memory model with relaxed, release, acquire and acquire-release accesses. The standard execution-graph semantics of RC20 is infinite-state for programs with loops. Instead, we propose a map-based instrumentation that tracks, for each thread and location, the set of values the thread may read, in the spirit of the finite-state instrumentation of Lahav and Margalit [3]. Our instrumentation is finite-state for finitely many threads, locations and values, and assumes that the writes to each location carry distinct values. We integrate it into LinCheck to test Java libraries under RC20.\n\nOn the Herlihy-Wing queue [1], our tool automatically finds a linearizability violation with 3 threads and 7 operations. This is smaller than the 4-thread, 8-operation violation previously found by hand by Raad et al. [4]. For libraries where we found no violation (the Treiber stack, a lock-free queue and three Boost queues), we search for the most relaxed access-mode configuration that remains linearizable. Future work includes proving the instrumentation equivalent to the execution-graph semantics.",
+    references: [
+      {
+        id: 1,
+        type: "Conference paper",
+        title:
+          "Linearizability: A Correctness Condition for Concurrent Objects",
+        authors: "Maurice P. Herlihy, Jeannette M. Wing",
+        venue:
+          "ACM Transactions on Programming Languages and Systems (TOPLAS), Vol. 12, No. 3, pp. 463–492",
+        year: 1990,
+        doi: "10.1145/78969.78972",
+      },
+      {
+        id: 2,
+        type: "Conference paper",
+        title:
+          "Verifying Observational Robustness against a C11-Style Memory Model",
+        authors: "Roy Margalit, Ori Lahav",
+        venue:
+          "Proc. ACM Program. Lang., Vol. 5, No. POPL, Article 4 (January 2021), 44 pages",
+        year: 2021,
+        doi: "10.1145/3434285",
+      },
+      {
+        id: 3,
+        type: "Conference paper",
+        title: "Robustness against Release/Acquire Semantics",
+        authors: "Ori Lahav, Roy Margalit",
+        venue:
+          "Proceedings of the 40th ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI '19), pp. 126–141",
+        year: 2019,
+        doi: "10.1145/3314221.3314604",
+      },
+      {
+        id: 4,
+        type: "Conference paper",
+        title:
+          "On Library Correctness under Weak Memory Consistency: Specifying and Verifying Concurrent Libraries under Declarative Consistency Models",
+        authors:
+          "Azalea Raad, Marko Doko, Lovro Rožić, Ori Lahav, Viktor Vafeiadis",
+        venue:
+          "Proc. ACM Program. Lang., Vol. 3, No. POPL, Article 68 (January 2019), 31 pages",
+        year: 2019,
+        doi: "10.1145/3290381",
+      },
+    ],
   },
   "d3-ct-talk-4": {
     title: "Functorial Type Theory: Univalent Foundations for Mathematics",

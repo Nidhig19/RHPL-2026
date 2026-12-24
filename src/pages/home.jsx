@@ -99,7 +99,7 @@ const Home = () => {
             <img
               src={iitdCseLogo}
               alt="Department of Computer Science and Engineering, IIT Delhi"
-              className="h-16 sm:h-20 w-auto max-w-full object-contain"
+              className="h-16 sm:h-20 w-auto max-w-full object-contain sm:-translate-y-[12%]"
             />
           </a>
         </div>
