@@ -19,33 +19,37 @@ const WINNERS = [
     title: 'PastaLean: Deterministic Transpilation from Python to Lean for Verification',
     presenters: [{ name: 'Anirudh Gupta', institution: 'IISc, Bengaluru' }],
     photo: '/winners/first.jpg',
-    link: 'http://localhost:5173/rhpl2026/schedule/presentation-006',
+    link: '/schedule/presentation-006',
   },
     {
     place: 1,
     title: 'Constraint-Guided Synthesis of Image-Integrated QR Codes',
     presenters: [{ name: 'Siddhi Sandesh Pevekar', institution: ' IIT Bombay' }],
     photo: '/winners/first.jpg',
-    link: 'http://localhost:5173/rhpl2026/schedule/presentation-001',
+    link: '/schedule/presentation-001',
   },
   {
     place: 2,
     title: 'Sound Bounds-Check Elision in the Naga WebGPU Compiler',
     presenters: [{ name: 'Bhuvan B', institution: 'Dayananda Sagar College of Engineering, Bengaluru' }],
     photo: '/winners/second.jpg',
-    link: 'http://localhost:5173/rhpl2026/schedule/presentation-019',
+    link: '/schedule/presentation-019',
   },
   {
     place: 3,
     title: 'DiagonaLean: Formalising Undecidability in Lean 4',
     presenters: [{ name: 'Akhilesh Balaji', institution: 'Ashoka University' }],
     photo: '/winners/third.jpg',
-    link: 'http://localhost:5173/rhpl2026/schedule/presentation-002',
+    link: '/schedule/presentation-002',
   },
 ];
 
 const HONORABLE_MENTIONS = [
-  // { title: 'Poster title', presenters: [{ name: 'Name', institution: 'Institute' }], link: '' },
+  { 
+    title: 'Multi-Level Obfuscation from MLIR to LLVM',
+    presenters: [{ name: 'Deval Gupta', institution: ' Point Blank' }], 
+    link: '/schedule/presentation-005' 
+  },
 ];
 
 /* medal accents, used sparingly: the prize pill, the photo frame and the 1st-place card border */
@@ -69,20 +73,20 @@ const Medal = () => (
   </svg>
 );
 
-const PillLink = ({ to, children }) => (
+const PosterButton = ({ to, children = 'Poster details' }) => (
   <Link
     to={to}
-    className="inline-flex items-center gap-2 rounded-full border border-[#0e1b38]/70 px-3.5 py-1.5 text-sm font-medium text-[#0e1b38] transition-colors hover:bg-[#0e1b38] hover:text-white"
+    className="group/btn inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold !text-white hover:!text-white visited:!text-white bg-[#0e6ba8] hover:bg-[#06152c] rounded transition-colors cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e6ba8] focus-visible:ring-offset-2"
   >
     {children}
-    <span className="flex w-4 h-4 items-center justify-center rounded-full bg-current" aria-hidden="true">
-      <svg viewBox="0 0 10 10" className="w-2.5 h-2.5"><path d="M3.5 2l3 3-3 3" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-    </span>
+    <svg viewBox="0 0 16 16" className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" aria-hidden="true">
+      <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   </Link>
 );
 
 const Photo = ({ w, cfg }) => (
-  <div className={`relative w-full max-w-[10rem] md:max-w-[13rem] aspect-[4/5] rounded-xl overflow-hidden bg-slate-100 ring-2 ring-offset-4 ring-offset-white ${cfg.frame}`}>
+  <div className={`relative shrink-0 w-24 sm:w-32 md:w-36 aspect-[4/5] rounded-xl overflow-hidden bg-slate-100 ring-2 ring-offset-[3px] ring-offset-white ${cfg.frame}`}>
     {w.photo ? (
       <img
         src={w.photo}
@@ -92,7 +96,7 @@ const Photo = ({ w, cfg }) => (
       />
     ) : null}
     <div
-      className="w-full h-full items-center justify-center bg-gradient-to-br from-[#0e1b38] to-[#0e6ba8] text-4xl font-bold text-white/90"
+      className="w-full h-full items-center justify-center bg-gradient-to-br from-[#0e1b38] to-[#0e6ba8] text-2xl sm:text-3xl font-bold text-white/90"
       style={{ display: w.photo ? 'none' : 'flex' }}
     >
       {initials(w.presenters)}
@@ -107,7 +111,7 @@ const WinnerCard = ({ w }) => {
   return (
     <article className={`group rhpl-rise rounded-2xl border bg-white ${cfg.card}`} style={{ animationDelay: `${(w.place - 1) * 0.12}s` }}>
       {/* header: prize pill + poster title */}
-      <header className="px-6 pt-6 pb-5 sm:px-8">
+      <header className="px-6 pt-5 pb-4 sm:px-8">
         <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-[0.16em] uppercase ring-1 ${cfg.pill}`}>
           <Medal /> {cfg.label}
         </span>
@@ -116,46 +120,30 @@ const WinnerCard = ({ w }) => {
         </h3>
       </header>
 
-      <div className="grid border-t border-slate-200 md:grid-cols-[15rem_1fr]">
-        {/* left: photo + names */}
-        <div className="flex flex-col items-center md:items-start px-6 py-6 sm:px-8 md:border-r border-slate-200">
-          <Photo w={w} cfg={cfg} />
-          <div className="mt-5 text-center md:text-left">
+      {/* body: photo beside presenter details */}
+      <div className="relative overflow-hidden flex items-center gap-5 sm:gap-7 border-t border-slate-200 px-6 py-6 sm:px-8">
+        {/* large faint place numeral, bottom-right */}
+        <span className="pointer-events-none select-none absolute -bottom-8 right-6 text-[8rem] font-black leading-none text-slate-100 hidden md:block" aria-hidden="true">
+          {w.place}
+        </span>
+        <Photo w={w} cfg={cfg} />
+        <div className="relative min-w-0 flex-1">
+          <Label>{people.length > 1 ? 'Presented by' : 'Presenter'}</Label>
+          <div className="mt-1.5 space-y-1.5">
             {people.map((p) => (
-              <div key={p.name} className="text-lg font-bold text-[#0e1b38] leading-tight">{p.name}</div>
+              <div key={p.name}>
+                <div className="text-lg sm:text-xl font-bold text-[#0e1b38] leading-tight">{p.name}</div>
+                {(!sameInstitution || p === people[people.length - 1]) && (
+                  <div className="mt-0.5 text-sm sm:text-base text-slate-600">{p.institution.trim()}</div>
+                )}
+              </div>
             ))}
           </div>
-        </div>
-
-        {/* right: details */}
-        <div className="relative overflow-hidden px-6 pb-7 md:py-6 sm:px-8 space-y-5">
-          {/* large faint place numeral, bottom-right */}
-          <span className="pointer-events-none select-none absolute -bottom-10 right-4 text-[10rem] font-black leading-none text-slate-100 hidden md:block" aria-hidden="true">
-            {w.place}
-          </span>
-          <div className="relative">
-            <Label>{people.length > 1 && !sameInstitution ? 'Institutions' : 'Institution'}</Label>
-            {sameInstitution ? (
-              <p className="mt-1.5 text-slate-700">{people[0].institution}</p>
-            ) : (
-              <ul className="mt-1.5 space-y-0.5 text-slate-700">
-                {people.map((p) => (
-                  <li key={p.name}><span className="font-medium text-[#0e1b38]">{p.name}</span> · {p.institution}</li>
-                ))}
-              </ul>
-            )}
-          </div>
           {w.summary ? (
-            <div className="relative max-w-2xl">
-              <Label>About the work</Label>
-              <p className="mt-1.5 text-slate-700 leading-relaxed">{w.summary}</p>
-            </div>
+            <p className="mt-3 max-w-2xl text-slate-700 leading-relaxed">{w.summary}</p>
           ) : null}
           {w.link ? (
-            <div className="relative">
-              <Label>See the poster</Label>
-              <div className="mt-2"><PillLink to={w.link}>Poster details</PillLink></div>
-            </div>
+            <div className="mt-4"><PosterButton to={w.link} /></div>
           ) : null}
         </div>
       </div>
@@ -165,7 +153,7 @@ const WinnerCard = ({ w }) => {
 
 const HonorableMentions = () => (
   <article className="rhpl-rise rounded-2xl border border-slate-200 bg-white" style={{ animationDelay: '0.36s' }}>
-    <header className="px-6 pt-6 pb-5 sm:px-8">
+    <header className="px-6 pt-5 pb-4 sm:px-8">
       <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold tracking-[0.16em] uppercase text-slate-600 ring-1 ring-slate-200">
         <svg viewBox="0 0 16 16" className="w-3.5 h-3.5" aria-hidden="true"><path d="M8 1.5l1.9 4 4.3.5-3.2 3 .9 4.3L8 11.2l-3.9 2.1.9-4.3-3.2-3 4.3-.5z" fill="currentColor" /></svg>
         Honorable Mentions
@@ -176,19 +164,19 @@ const HonorableMentions = () => (
       {HONORABLE_MENTIONS.map((m, i) => (
         <li key={m.title} className="flex gap-4 px-6 py-5 sm:px-8">
           <span className="pt-0.5 text-sm font-semibold text-[#b43d00] tabular-nums">{i + 1}</span>
-          <div className="min-w-0 flex-1 sm:flex sm:items-start sm:justify-between sm:gap-6">
+          <div className="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between sm:gap-6">
             <div>
               <div className="font-bold text-[#0e1b38] leading-snug">{m.title}</div>
               <div className="mt-1 text-sm text-slate-600">
                 {m.presenters.map((p, j) => (
                   <span key={p.name}>
                     {j > 0 && <span className="mx-1.5 text-slate-300">|</span>}
-                    {p.name}<span className="text-slate-400">, {p.institution}</span>
+                    {p.name}<span className="text-slate-400">, {p.institution.trim()}</span>
                   </span>
                 ))}
               </div>
             </div>
-            {m.link ? <div className="mt-3 sm:mt-0 shrink-0"><PillLink to={m.link}>Poster details</PillLink></div> : null}
+            {m.link ? <div className="mt-3 sm:mt-0 shrink-0"><PosterButton to={m.link} /></div> : null}
           </div>
         </li>
       ))}
@@ -216,7 +204,7 @@ const Winners = () => (
 
       <div className="mt-10 space-y-6">
         {WINNERS.slice().sort((a, b) => a.place - b.place).map((w) => (
-          <WinnerCard key={w.place} w={w} />
+          <WinnerCard key={`${w.place}-${w.title}`} w={w} />
         ))}
         {HONORABLE_MENTIONS.length > 0 && <HonorableMentions />}
       </div>
@@ -261,3 +249,4 @@ const Poster_competition = () => {
 };
 
 export default Poster_competition;
+

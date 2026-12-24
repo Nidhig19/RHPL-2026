@@ -1,6 +1,7 @@
 
 import { Link } from 'react-router-dom';
 import tcsLogo from '../images/tcs_research_logo.png';
+import iitdCseLogo from '../images/IITD_CSE_logo.jpg';
 
 const Home = () => {
   return (
@@ -86,12 +87,19 @@ const Home = () => {
         <hr className="border-t border-black pb-4" />
         {/* <h2 className="pt-8 text-[22px] font-bold">Sponsors</h2> */}
 
-        <div className="pt-4">
-          <a href="https://www.tcs.com/what-we-do/research" target="_blank" rel="noopener noreferrer" className="inline-block w-fit">
+        <div className="pt-4 flex flex-col items-center gap-6 sm:flex-row sm:flex-wrap sm:justify-start sm:gap-x-14 sm:gap-y-6">
+          <a href="https://www.tcs.com/what-we-do/research" target="_blank" rel="noopener noreferrer" className="inline-block w-fit shrink-0">
             <img
               src={tcsLogo}
               alt="TCS Research"
-              className="h-16 w-auto object-contain"
+              className="h-12 sm:h-16 w-auto max-w-full object-contain"
+            />
+          </a>
+          <a href="https://www.cse.iitd.ac.in/" target="_blank" rel="noopener noreferrer" className="inline-block w-fit shrink-0">
+            <img
+              src={iitdCseLogo}
+              alt="Department of Computer Science and Engineering, IIT Delhi"
+              className="h-16 sm:h-20 w-auto max-w-full object-contain"
             />
           </a>
         </div>

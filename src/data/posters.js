@@ -116,7 +116,7 @@ export const posters = [
   {
     id: "presentation-005",
     title:
-      "Obfuscation as a Service: Multi-Level Obfuscation from MLIR to LLVM",
+      "Multi-Level Obfuscation from MLIR to LLVM",
     type: "Poster",
     speaker: "Deval Gupta",
     speakerWebsite:"https://www.linkedin.com/in/devalgupta4/",

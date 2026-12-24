@@ -16,7 +16,7 @@ const Organizers = () => {
        <h1 className="text-[27px] font-bold">Organizers</h1>
        <hr className="border-black pb-4"/>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2">
-            {organizers.map(({ name, affiliation, href, role }, i) => (
+            {organizers.map(({ name, affiliation, href, role }) => (
               <div key={name}
                 className="flex items-start gap-3 px-4 py-1 rounded-lg
                 hover:bg-[#f2f4f6] transition-colors group">

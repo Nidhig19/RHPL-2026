@@ -1,5 +1,5 @@
 // src/data/trackBTalks.js
-import { trackBTalkCatalog } from "./trackBTalkCatalog";
+import { trackBTalkCatalog } from "./trackBTalkCatalog_Abstracts";
 import { buildSchedule } from "./scheduleBuilder";
 
 // HOW TO EDIT THE SCHEDULE

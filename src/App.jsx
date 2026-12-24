@@ -7,7 +7,7 @@ import Home from './pages/home.jsx';
 import Venue from './pages/venue.jsx';
 import Local_Information from './pages/local_information.jsx';
 import Submit_proposal from './pages/submit_proposal.jsx';
-import Poster_competition from './pages/winners_poster_competition.jsx';
+import Poster_competition from './pages/winners_evaluators_poster_competition.jsx';
 import Accepted_Proposals from './pages/accepted_proposals.jsx'
 import Contact from './pages/contact.jsx';
 import Previous_Editions from './pages/prev_editions.jsx';
